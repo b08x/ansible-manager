@@ -1,0 +1,64 @@
+{
+  "stage": "interview",
+  "title": "Port the Mistral Vibe family (see MIGRATION.md map) to OpenGAP as ansible-manager",
+  "goalSlug": "port-ansible-manager-to-opengap",
+  "questions": [
+    {
+      "id": "verification",
+      "prompt": "How should the finished port be verified?",
+      "description": "The `opengap` CLI (0.5.0 gitagent) is installed locally, so schema validation is available.",
+      "answerMode": "multi-custom",
+      "recommendedAnswer": "opengap validate (root and every sub-agent), a script checking SKILL.md frontmatter/size and workflow YAML shape against SPECIFICATION.md, and a dry `opengap export --format system-prompt` smoke test.",
+      "recommendedOptionIds": ["validate", "lint", "export"],
+      "options": [
+        { "id": "validate", "label": "opengap validate (root + sub-agents)" },
+        { "id": "lint", "label": "Scripted check: skill frontmatter/size + workflow YAML shape" },
+        { "id": "export", "label": "opengap export --format system-prompt smoke test" },
+        { "id": "variants", "label": "Check variant configs map every capability used by agents" }
+      ],
+      "required": true
+    },
+    {
+      "id": "source-handling",
+      "prompt": "What should happen to the original ~/.vibe files and the repo's template scaffold?",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Treat ~/.vibe as read-only source of truth (never modify). Overwrite the template placeholders in this repo (agent.yaml, SOUL.md, RULES.md, DUTIES.md, AGENTS.md, remove example-skill) with ansible-manager content. Do not port .bak/.~ backup files or non-ansible agents.",
+      "recommendedOptionIds": ["readonly"],
+      "options": [
+        { "id": "readonly", "label": "Read-only source; overwrite template placeholders; skip backups/other agents" },
+        { "id": "keep-template", "label": "Keep template files alongside new content" }
+      ],
+      "required": true
+    },
+    {
+      "id": "content-policy",
+      "prompt": "How aggressively should prompts and skills be trimmed during normalization?",
+      "description": "Applies to the 26 KB root family prompt and the 14-19 KB skills.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Preserve every behavioral rule, phase gate and handoff contract; trim only duplicated prose, runtime-specific tool chatter and stale examples. Record what was removed or moved in a short MIGRATION.md.",
+      "recommendedOptionIds": ["preserve"],
+      "options": [
+        { "id": "preserve", "label": "Preserve behavior; trim redundancy; log changes in MIGRATION.md" },
+        { "id": "aggressive", "label": "Aggressively condense for brevity" },
+        { "id": "verbatim", "label": "Move verbatim, no trimming" }
+      ],
+      "required": true
+    },
+    {
+      "id": "extras",
+      "prompt": "Anything else in scope or out of scope?",
+      "description": "Candidates: knowledge/ index, memory/, hooks/, compliance/ artifacts, README.",
+      "answerMode": "multi-custom",
+      "recommendedAnswer": "Include README.md and MIGRATION.md; leave knowledge/, memory/, hooks/ and compliance/ minimal or empty unless the Vibe configs already imply them.",
+      "recommendedOptionIds": ["readme", "migration"],
+      "options": [
+        { "id": "readme", "label": "README.md" },
+        { "id": "migration", "label": "MIGRATION.md (mapping + trim log)" },
+        { "id": "compliance", "label": "compliance/ artifacts" },
+        { "id": "hooks", "label": "hooks/" },
+        { "id": "knowledge", "label": "knowledge/ index" }
+      ],
+      "required": false
+    }
+  ]
+}

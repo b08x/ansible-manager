@@ -1,0 +1,212 @@
+{
+  "decision": "submitted",
+  "stage": "facts",
+  "note": "Recovered from stdout truncated at 8192 bytes; factsMarkdown field omitted",
+  "result": {
+    "stage": "facts",
+    "title": "Port the Mistral Vibe family (see MIGRATION.md map) to OpenGAP as ansible-manager",
+    "goalSlug": "port-ansible-manager-to-opengap",
+    "facts": [
+      {
+        "id": "fact-1",
+        "text": "The repo root is a valid OpenGAP agent named `ansible-manager`; `opengap validate` passes with no errors.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-2",
+        "text": "The template placeholders (`my-agent` name, example skill, placeholder SOUL/RULES/DUTIES/AGENTS content) are replaced with ansible-manager content.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-3",
+        "text": "The root `SOUL.md` holds ansible-manager's identity, `RULES.md` holds its hard must-always/must-never constraints, `PROMPT.md` holds default task framing, and no file keeps the old 26 KB prompt whole.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-4",
+        "text": "Seven phase sub-agents exist as full directories: `agents/ansible-scout`, `ansible-specifier`, `ansible-implementer`, `ansible-cleaner`, `ansible-hardener`, `ansible-qa`, `ansible-architect`. Each has `agent.yaml`, `SOUL.md`, `RULES.md` and `DUTIES.md`.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-5",
+        "text": "`agents/ansible-builder` exists as a full sub-agent directory under its original name.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-6",
+        "text": "No file or directory name in the repo contains `ansible-manager`, and every reference to the old name is replaced with `ansible-manager` or the new sub-agent name.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-7",
+        "text": "Root `DUTIES.md` declares the segregation-of-duties roles and conflict matrix, and each sub-agent's `DUTIES.md` states its role, allowed actions, prohibited actions and handoff targets.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-8",
+        "text": "`workflows/` contains a structured YAML pipeline in the SPECIFICATION.md list-form `steps` shape (`id`, `action`, `depends_on`, `conditions`) covering Scout \u2192 Specifier \u2192 Implementer \u2192 Cleaner \u2192 Hardener \u2192 QA \u2192 Architect, plus a narrative `.md` for the discovery gate.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-9",
+        "text": "Every workflow file extension and field was checked against the official OpenGAP spec before it was written, and the check is recorded in `MIGRATION.md`.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-10",
+        "text": "Five skills exist under `skills/`: `git-commit`, `sift-graph`, `ansible-patterns-anti-patterns`, `ist-gray-iac-ansible`, `ansible-builder`. Each has a `SKILL.md` with valid frontmatter (`name` matching the directory, `description`).",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-11",
+        "text": "Vibe-only skill frontmatter keys (`user-invocable`, `allowed-tools`, `compatibility: Mistral Vibe 3.0+`) are not in the neutral `SKILL.md` files; they are moved to variant config or `metadata`.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-12",
+        "text": "Each `SKILL.md` body is about 5 KB or less; long catalogs and tables from `sift-graph` and `ansible-patterns-anti-patterns` live in `references/`.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-13",
+        "text": "The `sift-graph` `output/` run artifacts are not copied into the repo.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-14",
+        "text": "Skill scripts, references and examples from the source skills that the skills still need are carried over and still referenced correctly.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-15",
+        "text": "`config/mistral-vibe.yaml` maps each abstract capability (read, write, edit, search, shell, delegate, ask-user, todo) to Vibe tool names (`read_file`, `write_file`, `edit`, `bash`, `agents.spawn`, `todo`, `ask_user_question`) and carries per-tool permissions.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-16",
+        "text": "`config/antigravity-cli.yaml` maps each abstract capability to Antigravity CLI tool names (`read_file`, `write_file`, `edit_file`, `run_command`, `invoke_subagent`, `ask_question`) and carries `permissions` allow/ask/deny rules in the CLI's `action(target)` syntax.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-17",
+        "text": "The tool names in both variant configs were checked against the Context7 docs for Mistral Vibe and Antigravity CLI, and no unverified tool names are used.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-18",
+        "text": "Every capability an agent or skill depends on has a mapping in both variant configs.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-19",
+        "text": "`tools/*.yaml` MCP-compatible definitions exist for the MCP families the agents use (codebase-memory, context7, deepwiki, ansible, trackboi).",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-20",
+        "text": "Destructive-safety behaviour and read-only phases from the Vibe configs are preserved as RULES.md constraints and `compliance.supervision` settings, and the host-workstation testing boundary from the user rules is retained.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-21",
+        "text": "Every behavioral rule, phase gate and handoff contract in the source prompts appears in the port; only duplicated prose, runtime-specific tool chatter and stale examples are trimmed.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-22",
+        "text": "`MIGRATION.md` records the old-to-new mapping of every agent, prompt and skill, plus what was moved or trimmed and why.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-23",
+        "text": "`README.md` explains the agent layout, the pipeline, and how to use each runtime variant.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": false,
+        "recommendedAutomatedVerification": false
+      },
+      {
+        "id": "fact-24",
+        "text": "`opengap export --format system-prompt` runs without error and its output includes the root identity and rules.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      },
+      {
+        "id": "fact-25",
+        "text": "Nothing under `~/.vibe` is modified, and `.bak`/`~` backup files and non-ansible agents (e.g. typescript-lead, osbuild-*) are not ported.",
+        "accepted": true,
+        "removed": false,
+        "automatedVerification": true,
+        "recommendedAutomatedVerification": true
+      }
+    ]
+  }
+}

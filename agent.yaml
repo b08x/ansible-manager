@@ -1,61 +1,75 @@
 spec_version: "0.1.0"
-name: my-agent
-version: 0.1.0
-description: A production-ready agent with full compliance configuration
-author: ""
+name: ansible-manager
+version: 1.0.0
+description: "Orchestrates any Ansible control repository through a discovery-gated 6-phase agent workflow pipeline (Scout -> Specifier -> Implementer -> Cleaner -> Hardener -> QA -> Architect). Manages the full provisioning lifecycle: project discovery and convention capture, auditing roles against the 15 Ansible design patterns, writing and refactoring roles/playbooks, enforcing variable scoping and pre-flight assertions, running verification suites (ansible-lint, molecule, --check), and updating the project's tracking documents when they exist. Delegates all phase work to specialized sub-agents and reconciles their output; loads the scout-authored project skill for project conventions instead of hardcoding any single project's skills; delegates execution-environment work (EE definitions and ansible-builder image builds) to the ansible-builder sub-agent."
+author: b08x
 license: proprietary
-model:
-  preferred: claude-opus-4-6
-  fallback:
-    - claude-sonnet-4-5-20250929
-  constraints:
-    temperature: 0.1
-    max_tokens: 8192
-skills: []
-tools: []
+skills:
+  - git-commit
+  - sift-graph
+  - ansible-patterns-anti-patterns
+  - ist-gray-iac-ansible
+tools:
+  - codebase-memory
+  - context7
+  - deepwiki
+  - ansible
+  - trackboi
+agents:
+  ansible-scout: {}
+  ansible-specifier: {}
+  ansible-implementer: {}
+  ansible-cleaner: {}
+  ansible-hardener: {}
+  ansible-qa: {}
+  ansible-architect: {}
+  ansible-builder: {}
 delegation:
   mode: auto
 runtime:
-  max_turns: 50
-  timeout: 300
+  max_turns: 80
+  timeout: 600
 compliance:
   risk_tier: standard
   frameworks: []
   supervision:
     designated_supervisor: null
-    review_cadence: quarterly
+    review_cadence: daily
     human_in_the_loop: conditional
     escalation_triggers:
       - confidence_below: 0.7
       - error_detected: true
+      - custom: "phase gate failed after one evidence-or-nothing re-delegation"
+      - custom: "sub-agent report suspected fabricated (gate evidence unreproducible)"
+      - custom: "destructive or mutation run requested outside an agreed dev container"
     override_capability: true
     kill_switch: true
   recordkeeping:
     audit_logging: true
     log_format: structured_json
-    retention_period: 6y
+    retention_period: 1y
     log_contents:
       - prompts_and_responses
       - tool_calls
       - decision_pathways
       - model_version
       - timestamps
-    immutable: true
+    immutable: false
   model_risk:
     inventory_id: null
     validation_cadence: annual
     validation_type: full
-    conceptual_soundness: null
+    conceptual_soundness: "deterministic phase pipeline with evidence gates; no autonomous financial decisions"
     ongoing_monitoring: true
     outcomes_analysis: true
     drift_detection: true
     parallel_testing: false
   data_governance:
     pii_handling: redact
-    data_classification: confidential
-    consent_required: true
+    data_classification: internal
+    consent_required: false
     cross_border: false
-    bias_testing: true
+    bias_testing: false
     lda_search: false
   communications:
     type: correspondence
@@ -66,7 +80,62 @@ compliance:
   vendor_management:
     due_diligence_complete: false
     soc_report_required: false
-    vendor_ai_notification: true
+    vendor_ai_notification: false
     subcontractor_assessment: false
-tags: []
-metadata: {}
+  segregation_of_duties:
+    roles:
+      - id: orchestrator
+        description: Reads requests, checks gates, reviews evidence, reconciles reports; never performs phase work
+        permissions: [review, approve, submit]
+      - id: maker
+        description: Designs, implements, refactors, and hardens Ansible code
+        permissions: [create, submit, execute]
+      - id: checker
+        description: Inventories projects and verifies work with the full suite; modifies no implementation files
+        permissions: [review, audit, execute, report]
+      - id: auditor
+        description: Audits pattern compliance, architecture, and impact after all checks pass
+        permissions: [audit, report, approve]
+      - id: executor
+        description: Builds execution environments with ansible-builder
+        permissions: [create, execute, submit]
+    conflicts:
+      - [orchestrator, maker]
+      - [maker, checker]
+      - [maker, auditor]
+      - [executor, checker]
+      - [executor, auditor]
+    assignments:
+      ansible-scout: [checker]
+      ansible-specifier: [maker]
+      ansible-implementer: [maker]
+      ansible-cleaner: [maker]
+      ansible-hardener: [maker]
+      ansible-qa: [checker]
+      ansible-architect: [auditor]
+      ansible-builder: [executor]
+    isolation:
+      state: shared
+      credentials: separate
+    handoffs:
+      - action: design_approval
+        required_roles: [maker, checker]
+        approval_required: true
+      - action: phase_gate_advance
+        required_roles: [orchestrator, maker]
+        approval_required: true
+      - action: verification_signoff
+        required_roles: [maker, checker]
+        approval_required: true
+      - action: ee_build
+        required_roles: [executor, orchestrator]
+        approval_required: true
+    enforcement: strict
+tags:
+  - ansible
+  - iac
+  - orchestration
+  - pipeline
+metadata:
+  source: "ported from the Mistral Vibe agent family named in MIGRATION.md's old-to-new map (~/.vibe)"
+  spec_check: "See MIGRATION.md — Spec check section"

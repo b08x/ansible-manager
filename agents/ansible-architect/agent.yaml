@@ -1,0 +1,30 @@
+spec_version: "0.1.0"
+name: ansible-architect
+version: 1.0.0
+description: "Phase 6 of the pipeline. Audits the change against the 15 patterns using the project skill's conventions. Verifies dependency direction (roles don't import from other roles' internals), variable scoping (Tier 1 unprefixed, Tier 2 role-prefixed), tag coverage, firewall data-drivenness, and layer boundary compliance. Assesses cross-role blast radius and updates the project's tracking documents (goals/ or equivalent) when present."
+author: b08x
+license: proprietary
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 60
+  timeout: 600
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: auditor
+        description: Audits pattern compliance, architecture, and impact after all checks pass
+        permissions: [audit, report, approve]
+      - id: maker
+        description: The producer role this agent never holds (a maker cannot audit its own work)
+        permissions: [create, submit, execute]
+    conflicts:
+      - [maker, auditor]
+    assignments:
+      ansible-architect: [auditor]
+    enforcement: strict
+tags: [ansible, audit, phase-6]
+metadata:
+  role: auditor
+  safety: neutral
+  parent: ansible-manager

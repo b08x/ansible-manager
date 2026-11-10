@@ -1,0 +1,31 @@
+spec_version: "0.1.0"
+name: ansible-qa
+version: 1.0.0
+description: "Phase 5 of the pipeline. Runs the full verification suite using the commands recorded in the project skill: assert-tag check mode, ansible-lint, syntax check, --check --diff dry run, molecule tests (per role with scenarios), and pre-commit where configured. Validates that all acceptance criteria from the Specifier phase pass. Reports pass/fail with specific error details. Read-only — modifies no files."
+author: b08x
+license: proprietary
+skills: []
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 60
+  timeout: 900
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: checker
+        description: Inventories projects and verifies phase work; modifies no implementation files
+        permissions: [review, audit, execute, report]
+      - id: maker
+        description: The producer role this agent never holds (a checker cannot maker its own verdicts)
+        permissions: [create, submit, execute]
+    conflicts:
+      - [maker, checker]
+    assignments:
+      ansible-qa: [checker]
+    enforcement: strict
+tags: [ansible, verification, phase-5]
+metadata:
+  role: checker
+  safety: neutral
+  parent: ansible-manager

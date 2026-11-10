@@ -1,1 +1,10 @@
+# Knowledge index for ansible-manager.
+# Reference documents the agent can consult. External library docs are loaded from
+# tools/context7.yaml and tools/deepwiki.yaml.
 documents: []
+# Candidate local knowledge to add when this agent runs inside a specific Ansible project:
+# the scout's project-conventions skill is separately generated at runtime and is NOT
+# hardcoded here.
+always_load: []
+metadata:
+  note: "Left minimal by design: no source content implied a knowledge corpus beyond MIGRATION.md/README.md and per-project skills authored at runtime."

@@ -1,0 +1,53 @@
+name: codebase-memory
+description: "Read codebase-memory knowledge-graph MCP tools for graph-verified discovery: list_projects, index_status, detect_changes, check_index_coverage, get_architecture, search_graph, search_code, trace_path, get_code_snippet, query_graph, get_graph_schema. Scout uses these read-only; graph output is provisional until source-verified."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    tool:
+      type: string
+      enum: [list_projects, index_status, detect_changes, check_index_coverage, get_architecture, search_graph, search_code, trace_path, get_code_snippet, query_graph, get_graph_schema]
+      description: Which graph capability to invoke
+    project:
+      type: string
+      description: codebase-memory project name (or absolute repo path) for project-scoped calls
+    query:
+      type: string
+      description: Symbol/pattern query for search_graph and search_code
+    name_pattern:
+      type: string
+      description: Name-qualified pattern for search_graph
+    function_name:
+      type: string
+      description: Function symbol for trace_path
+    direction:
+      type: string
+      enum: [inbound, outbound, both]
+      description: Trace direction for trace_path
+    depth:
+      type: integer
+      description: Trace depth (shallow = 1 per the scout discipline)
+    qualified_name:
+      type: string
+      description: Exact symbol for get_code_snippet
+    paths:
+      type: array
+      items:
+        type: string
+      description: Evidence paths for check_index_coverage
+    cypher:
+      type: string
+      description: Cypher query for query_graph
+  required: [tool]
+output_schema:
+  type: object
+  properties:
+    results:
+      description: Nodes, edges, coverage rows, or architecture summary; includes coverage gaps/missed ranges where applicable
+implementation:
+  type: mcp_server
+  url: stdio://codebase-memory-mcp
+annotations:
+  requires_confirmation: false
+  read_only: true
+  cost: low

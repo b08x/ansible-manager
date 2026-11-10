@@ -1,0 +1,44 @@
+name: ansible
+description: "ansible-dev-tools MCP server (wire name ansible_*): ansible_content_best_practices (upstream role/playbook/naming/variables/Jinja2 guidelines), ansible_ade_environment_info (Ansible version, collections, ADT status), ansible_list_available_tools (dev tooling inventory), ansible_ansible_lint (per-file linting; structured fallback for the terminal ansible-lint), ansible_ansible_navigator (playbook runs through navigator — QA dry-run only). All requests run at 'ask' permission; the mutating server tools (ADE setup, ADT install, playbook execution on controllers) are delegated-only and subject to the phase gates."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    tool:
+      type: string
+      enum: [ansible_content_best_practices, ansible_ade_environment_info, ansible_list_available_tools, ansible_ansible_lint, ansible_ansible_navigator]
+      description: Which ansible-dev-tools capability to invoke
+    query:
+      type: string
+      description: Guideline topic or search term (ansible_content_best_practices)
+    file_path:
+      type: string
+      description: File to lint (ansible_ansible_lint)
+    entry_playbook:
+      type: string
+      description: Playbook path for navigator dry runs (ansible_ansible_navigator)
+    check_mode:
+      type: boolean
+      description: Must be true for any navigator invocation by agent sessions
+    write_mode:
+      type: boolean
+      description: "false default; lint --fix usage belongs to the ansible-cleaner phase, never to the orchestrator"
+  required: [tool]
+output_schema:
+  type: object
+  properties:
+    guidelines:
+      description: Upstream best-practice guidelines and citations (content_best_practices)
+    environment:
+      description: Environment facts — versions, collections, tool status (ade_environment_info, list_available_tools)
+    lint_findings:
+      description: Lint violations with file/line/rule and suggested fixes (ansible_lint)
+    run_output:
+      description: Navigator check-mode run output (ansible_navigator; check-mode/diff only for agent sessions)
+implementation:
+  type: mcp_server
+  url: stdio://ansible-dev-tools
+annotations:
+  requires_confirmation: true
+  read_only: false
+  cost: medium

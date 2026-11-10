@@ -1,0 +1,278 @@
+{
+  "source": "Best_Bad Practices Taxonomies Tables.pdf",
+  "full_text_chars": 18691,
+  "parent_chunks": [
+    {
+      "idx": 0,
+      "text": "Best Practices  \n \nBest Practice 1: Write IaC programs for people, not computers \n \n \n \nBest Practice 2: Don't Repeat Yourself (or Others)  \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nMake names \nconsistent, \ndistinctive, and \nmeaningful \n \n \nName tasks (10) \nUse variables in task \nnames (1)  \nOmit superfluous \ninformation in task names \n(1) \nName variables \nconsistently (2) \nPrefix variables with \ncontext (8) \nS48 \nS50 \nS55 \nS52 \nS51 \nS57 \nS46 \nS53 \nS54 \nName elements uniformly \nfor their system and \ncomponent (1) \nName attributes after the \nprimary recipe (1) \nName cookbook with \ncontext (2) \nName the data bag based \non the names of the \ncookbook use it (1)  \nAlways use uppercase for \nenvironment names (1) \nPrefix private recipes with \nunderscore (1)  \nQualify attributes with \ncookbook\u2019s namespace (1) \nS66 \nS43 \nS41 \nName profiles according \nto the technology stack \nbeing modeled (2)  \nProfiles applicable to a \nspecific OS may be \nnamed accordingly (1) \nName roles with \nnode/machine type (1) \nDo not name Roles after \nspecific technologies (1) \nName modules after \ntechnologies being \nmanaged by them (1)  \nNames in resource type \ndefinitions must have a \nunique variable (1)  \nOnly use numbers, \nlowercase letters, and \nunderscores for variable \nnames (1) \nExplicitly specify \nabsolute namespaces for \nvariables (1)  \n \n \nS38 \nS39 \nS67 \nMake code style \nand formatting \nconsistent \n \n \nUse native YAML syntax \nand conventions (8) \nConsistent quoting (2) \n S46, \nS48 \nS55 \nS52 \nS54 \nS50 \n \nUse standard layout and \ncontent organization for \neach element (1)  \n \nUse Ruby Style for \nRuby-specific Code (3) \n \n \nS41 \nS66 \nS45  \n \nFollow the standard \norder of information \nwhen structuring classes \nand defined resource \ntypes (1) \nUse the recommended \nspacing, indentation, and \nwhitespace for manifests \n(1) \nDefine Array/Hash with \nmultiple elements on \nmultiple lines (1) \nUse backslash as an \nescape character (1) \nExplicitly specify iteration \nover arrays or hashes (1) \n \n \nS67 \nMake \nparameters, \ntheir types, and \ndefaults explicit \n \n \nSpecify module defaults in \ntasks (1) \nAlways mention module \nstate (3)  \nS51 \nS54 \nS46 \n \n \nMetadata should include \nhard module \ndependencies (1) \nReadme file should \ninclude soft \ndependencies (1) \nMust define metadata for \neach module (2)  \nInclude data types of \ninput parameters (1) \nS38 \nS67 \nUse conditionals \nproperly \n \n \n \n \nConditionals (on node \nattributes) with many \nbranches (2) \nDo not use the name of an \nenvironment in conditionals \n(1) \nS44 \nS63 \nS41 \nAvoid complex \nconditional expressions \n(1) \nAvoid mixing conditionals \nwith resource \ndeclarations (1) \nInclude defaults for case \nstatements and selectors \n(1) \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nReuse code \ninstead of \nrewriting it \n \nConfiguration \nComposition (1) \n S28 \nS19 \nWrapper roles (1) \nUse Ansible Galaxy to find \nand share Roles (5) \nS50 \nS49 \nS55 \nWrapper cookbooks (6) \nCreate separate \nlightweight cookbooks for \nS42 \nS41 \nS40 \nUse a single profile \nwrapper module defining \nall profiles (1) \nS39 \nS38 \nS37",
+      "char_count": 3307,
+      "children": []
+    },
+    {
+      "idx": 1,
+      "text": "Best Practice 3: Let the IaC tools do the work \n \nConfiguration \nDiscovery (1) \nEnvironment Template \n(2) \n \nS54 \nS51 \nsharing attributes (1) \nUse a base cookbook for \nconfigurations relevant for \neach node (1)  \nUse providers instead of \nrecipes for writing reusable \ncookbooks (1)  \n \nUse a private common \nrecipe to share resources \namong sub-recipes (1) \n \nCopy and use external \nattributes (1) \nUse a separate attribute \nfile for used external \nattributes (1) \nKeep derived attributes in \na separate attribute file (1) \nAvoid derived attributes in \nattribute files (1) \nPublish cookbooks to \nSupermarket with Stove (1) \n  \nS63 \nS44 \nS66 \nUse sub-profiles for \nspecializations (2) \nHide sub-profiles with a \nsuper profile (2) \nDo not define classes \nand defined resource \ntypes within other \nclasses or defined \nresource types (1) \n \n \nWrap resources to add \nnew functionality to an \nexisting resource (1) \nUse task plans to \norchestrate multiple \ntasks into a workflow (1)  \nWrite puppet code for \ninstalling task \nprerequisites or \ndependencies (1) \nMinimize \nreimplementation of \nplatform independent \nlogic by reusing Puppet \nresources and facter (1) \nUse the archive module \nto copy a large directory \nstructure into place on an \nagent (1) \n \n \nModularize IaC \nprograms \nModularity (5) \nS22 \nS18 \nS8 \nS28  \nDecompose top-level \nplaybooks by their roles \n(1) \nSeparate infrastructure \nconfiguration from \napplication deployment (1) \nUse tags only for \nspeeding and debugging \nplay execution (1)  \nUse roles to group related \ntasks (4)  \nParameterized roles (2) \nDifferent inventory for \ndifferent environments (4) \nLogically group variables \n(3) \nGroup definitions of hosts \nbased on their roles (1) \nS46 \nS47 \nS49 \nS57 \nS55 \nGeneric cookbooks (1) \nRole cookbooks (2) \nLightweight Application \ncookbooks (1) \nRecipe per managed \ncomponent (1) \nDo not use the default \nrecipe (1) \n \n \n \n \nS44 \nS40 \nS43 \nS41 \nModularize Puppet code \nwith roles and profiles (3) \nParameterized profiles \n(2) \nUse role hierarchy for \ndeclaring multilayer \nprofiles (1) \n \nPrefer role-per-node (1) \nRoles shall not contain \nresources (1) \nParameterized tasks (1) \n \n \nSplit modules into public \nand private classes and \ndefined types to separate \nconfigurable behaviors \nfrom protected behaviors \n(1) \n \nKeep component \nmodules generic and \ncohesive (2) \nUse a single class for \nbasic modules (1) \n Use install \nconfig-service pattern for \ncomplex modules (1) \n \nUse separate files for all \nclasses and resource \ntype definitions (1) \n \nParameterized classes \n(1) \nS38 \nS37 \nS39 \nS20 \nS67 \nSelect the right \nmodules for the \njob and use it \ncorrectly \n \n \nUse task-specific modules \ninstead of general \nmodules (6) \n Use template or copy \nmodules instead of \nlineinfile or blockinfile \nmodules (3) \nS49 \nS48 \nS55 \nS51 \n \n \nUse recursive file \npermissions resource \ntype for managing \npermissions, owner, \nand/or group (1) \nUse recursive file \nresource type (recurse \n=>true) only for \nmanaging a small \nnumber of files (1)  \n \nS38 \nS67 \nReuse the tools \nthat the \ncommunity use  \n \n \n \n \nUse Berkshelf to manage \ndependencies (2) \nUse Knife to create data \nbags (1) \nS44 \nS41 \nS42 \nUse puppet development \nkit (4) \nUse a supported Puppet \narchitecture, including a \nPuppet master (1) \nUse Librarian-puppet tool \nto manage modules (2) \nS38 \nS38 \nS62 \nS61 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet",
+      "char_count": 3432,
+      "children": []
+    },
+    {
+      "idx": 2,
+      "text": "Best Practice 4: Make incremental changes \n \n \nBest Practice 5: Prevent avoidable mistakes \n \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nCodify \neverything \nCodify Everything \n(4) \nS22  \nS09 \nS08 \nS14 \n \n \n \n \n \n \nPackage \napplications for \ndeployment \nPackage \napplication for \ndeployment (1) \nS28 \n \n \n \n \n \n \nDo not violate \nimmutability and \nreproducibility of \nyour \ninfrastructure  \nImmutable \nInfrastructure (5) \nReproducible \nImage (1)  \nS21 \nS31 \nS22 \nS10 \nS28 \n \n \n \n \n \n \nDo not violate \nidempotence of \nIaC programs  \n \n \nDon't skipping tasks (1)  \nDo not use non-idempotent \nmodules (1) \nS57 \nS49  \nDeclarative recipes (2) \nUse guards instead of if \nstatements for delaying \nresource action execution \nto runtime (1)  \nS63 \nS41 \nImperative logic in \nclasses (1) \nimperative tasks \nmanaging ad-hoc \nconfigurations (1) \nS38 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nUse a version \ncontrol system  \nVersioning \nEverything (16) \nIncremental \nConfiguration (1) \nS14 \nS29 \nS22 \nS4 \nS6 \nS7 \nS13 \nS61 \nS19 \nS23 \nS26 \nS27 \nS28 \nS32 \nS33 \nS8 \nS28 \nUse semantic \nversioning (1) \n \nS46 \nSemantic versioning (1),  \nPrefer optimistic over \npessimistic version \nconstraints (1) \nNever decrement the \nversion of a cookbook (1) \n \nS41 \nUse semantic versioning \n(1)  \nS67 \nFavor \nversionable \nfunctionalities  \n \n \n \n \nAvoid setting attributes in \nroles (1) \nDo not use roles for setting \na run list (recipes) of node \n(2) \nS42 \nS44 \nS40 \n \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nUse the correct \nquoting style \n \n \nMinimal Consistent \nquoting (2) \nS50 \nS57 \nUse single-quoted strings \nfor values not being \ninterpolated (1) \nUse double quoted strings \nfor variables used in \nwhitespace arrays (1) \nS66 \nS41 \n \nConsistent and \nappropriate quoting of \nstring values (1)  \nAll resource names or \ntitles must be quoted (1) \n \n \nS67 \nAvoid \nunexpected \nbehaviors \nwhenever \npossible \n \n \nHandle errors with \nBuilt-ins handlers (1) \nVerify service state (1)  \nS57 \nS54 \nAlways define a :remove \naction to clean up \nresources created by the \nprovider (1) \nAlways specify resource \naction in each item of \ndata-bag collection (1) \nS41 \nUse one input method \nfor receiving input data \n(1) \nUse task metadata to \nvalidate inputs and \ncontrol its execution (1) \n \nS67 \nUse proper \nvalues  \n \n \nUse a valid 4-digit octal \nvalue or symbol for a File \nMode parameter (1) \nS46 \nDo not use hyphen in \ncookbook and custom \nresource names (1) \nNever use hyphens in the \nnames of cookbooks with \nresource providers (1) \n \nSpecify the file mode as a \nquoted 3- 5 character \nS66 \n \nSpecify File mode \nalways as a 4-digits octal \nvalue (numeric notation) \nor a string (symbolic \nnotation) (2)  \nS67 \nS38",
+      "char_count": 2944,
+      "children": []
+    },
+    {
+      "idx": 3,
+      "text": "Best Practice 6: Plan for unavoidable mistakes \n \n \n \n \nBest Practice 7: Document little but well \n \n \nBest Practice 8: Organize repositories well \n \nstring of its valid octal \nmode (1) \nDo not use static Unix \nStyle paths (1)  \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nWrite tests as \nyou code \nTesting (12) \nS28 \nS7 \nS9 \nS22 \nS6 \nS61 \nS27 \nS17 \nTest Roles with an \nemulated environment (3) \n \nS50 \nS54 \nS57 \nAlways test against the \nlatest version of Chef (1) \nCreate unit and integration \ntests for recipes and \nresources with ChefSpec \nand InSpec (1) \n \nS41 \n \nAll classes, defined \ntypes, and custom \nextensions should have \nassociated testing (1) \nUse dry run mode (2) \n \n \n \nS38 \nS61 \nS62 \nDo not ignore \nerrors  \n \n \nDo not ignore failed Tasks \n(1) \nS57 \n \n \n \n \nUse off-the-shelf \ntesting libraries  \n \n \n \n \n \nTest cookbooks with Test \nKitchen (1) \nCreate unit and integration \ntests for recipes and \nresources with ChefSpec \nand InSpec (1) \n \nS41 \n \n \nMonitors your \nenvironment \nInfrastructure \nQuery Language \n(1) \nMetrics as Code \n(1) \nS28 \nUse tags debugging play \nexecution (1)  \nS47 \n \n \nUse the puppet metrics \ncollector module to \ncollect metrics (1) \nS38 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nCode as \ndocumentation  \nCode as Documentation \n(7) \nS22 \nS7 \nS20 \nS28 \nS9 \n \n \n \n \n \n \nUse document \ntemplates  \n \n \nUse role documentation \ntemplates (2) \nS50 \nS51 \n \n \nUse hash comments (1) \nUse  \nDocumenting modules \nwith Puppet Strings (1) \nS67 \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nModularize \nrepositories \nDecentralized Repository \n(1) \nS32 \n \n \nGit repository per each \ncookbook (1) \nS41 \nUse separate \nrepositories for complex \ncomponent modules (1) \nUse a separate profile \nrepository to delegate \nprofile management to \napplication development \nteams (1) \nPut the Hiera data at the \nmodule level in a \nseparate repository (1) \n \n \nS38",
+      "char_count": 2228,
+      "children": []
+    },
+    {
+      "idx": 4,
+      "text": "Best Practice 9: Separate configuration data from code  \n \n \n \nBest Practice 10: Write secure code \n \nUse standard \nfolder structures  \n \n \nUse the standard Ansible \nproject structure (3) \nUse the standard role \ndirectory structure (2) \nS46 \nS51 \nS57 \nS54 \nUse the standard Chef \ndirectory structure (1)  \n \nUse the standard Chef \ncookbook folder structure \n(1) \nS41 \nUse standard Puppet \nrepository layout and \ncontent (2) \nUse standard Puppet \nmodule layout (1) \nS38 \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nUse \nconfiguration \ndatasource \nConfiguration Data \nSource (1) \nS28 \n \n \nUse a specific recipe to \nrefer to information from a \ndata bag (1) \nMinimize data bag lookups \n(1) \n \nS41 \nUse Hiera to separate \nconfiguration data from \ncode (3) \nUse Hiera data to set \nparameter defaults of \nclasses (1) \nUse Hiera lookups for \nseparate private data \nfrom code in classes (1) \nUse Hiera to assign \nclasses to nodes (1) \nAvoid using calls to Hiera \nfunctions in public \nmodules (1) \nDo not do Hiera lookups \nin component modules \n(1) \nUse Hiera lookups and \nbusiness logic within a \nrole only for dynamic (1) \n \nS67 \nS38 \nS58 \nModularize \nconfiguration \ndata \n \n \nDifferent inventory for \ndifferent environments (4) \nGroup definitions of hosts \nbased on their roles (1) \nS46 \nS57 \nS55 \n \n \nUse Hiera hierarchy only \nfor addressing operating \nsystem differences (2) \nS38 \nS37 \nSelect data \nsources wisely \n \n \n \n \nDo not use data bags to \nstore environment specific \ndata (2)  \nUse data bags instead of \nattributes for storing global \ndata (2) \nAvoid using data bags in \npublic cookbooks (1) \nPrefer environment files \nover databags (1) \nUse environment files for \ncookbook versions and \nRun lists (1) \nUse only one entry in the \nrun list for each node (1) \n \nS41 \nS43 \n \n \nUse \nconfiguration \ntemplates \nConfiguration template (1) \n \n \nS28 \nConfiguration file template \n(3) \n \n \nS49 \nS55 \nAvoid using the node \nobject within configuration \ntemplates (1) \nNever refer to attributes \nfrom multiple cookbooks in \na configuration template \n(1) \nS41 \nUse configuration \ntemplates (2) \nUse template reading \nfunctions that can \nvalidate the templates \nbeing read (1) \n \nS51 \nS38 \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nIsolate secrets \nfrom code \nSecret Isolation (3)  \nS28 \nVaults for Storing Secrets \n(3) \nS55 \nS53 \nS51 \n \nPrefer secret isolation with \na Vault (3)  \n \nS63 \nS41 \nSeparate secrets from \ncode with Hiera (2) \nS61 \nS62 \nProtect your \ndata at rest \nEncrypted Secret (1) \nS28 \n \n \nUse data bags for data to \nbe encrypted (1)  \nUse service discovery tools \ninstead of hard-coded IP \naddresses (1) \n \nS41 \n \n \nUse facts from \ntrusted sources \n \n \n \n \n \n \nUse facts from the \ntrusted facts array \n($trusted) (1) \nS67 \nS38",
+      "char_count": 2980,
+      "children": []
+    },
+    {
+      "idx": 5,
+      "text": "Bad Practices \n \nBad Practice 1: Violation of IaC principles  \n \n \nBad Practice 2: Not writing IaC programs for people \n \n \n \nBad Practice 3: Improper project organization \n \nRefer to facts using the \n$facts hash (2)  \nUse standard \nsecure coding \npractices  \n \n \nUse sudo only where \nnecessary (1) \nSecure logging (1) \n \nS57 \n \n \nExplicitly state if task \nparameters are sensitive \n(1),  \nUse the secure coding \npractices supported by \nthe implementation \nlanguage of tasks (1) \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nNot letting IaC \ndo its work \nNot treating IaC as Code \n(1) \nFancy configuration file \ncopying (1) \nAutomation over \ndocumentation (1) \nData as code (1) \nS28 \n \nOveruse of comments (1)  \nUsing general modules \nshell, command, raw, and \nscript instead task specific \nmodules (2)  \n  \nS65 \nS54 \n \n \nConfiguration data in \ncode (1) \nS34 \nViolating \nIdempotence \n \n \nNon Idempotent roles (2) \nUsing imperative modules \nsuch as shell and \ncommands (2)  \n  \nS65 \nS54 \n \n \nImperative logic in \nclasses (1) \n \nImperative tasks \nmanaging ad-hoc \nconfigurations (1) \nS38 \nViolating \nimmutability and \nreproducibility  \nNon-reproducible image \n(1) \nNon reproducible \nenvironments (2) \nS28 \nS31 \nS6 \n \n \n \n \n \n \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nViolation of \nnaming and \nstyling \nconventions \nIgnoring styling guidelines \n(1) \nS28 \nMixing YAML syntax \nstyles (1) \nSuperfluous information in \ntask names (1) \nS65 \nS51 \n \n \nRoles named after \nspecific technologies (1) \n \nProfiles named after \ngeneric server types (1) \nS38 \nFavor \ncomplexity \n \n \n \nRestart services without \nusing a handler (1) \nChaining handlers (1) \n \nS54 \nComplex  branching logic \n(1) \nNumerous resource \nnotifications (1)  \nS63 \n \n \n \n \nInsufficient \nmodularity \n \n \nSingle one-size-fits-all \nplaybook (2) \nIncluding business logic in \nthe playbooks (3) \nMultiple responsibilities \nroles (3) \nPer-host fine grained \nvariables in inventories (1) \nS47 \nS50, \nS48,  \nS47 \nS65 \nGod recipes (2) \nConditionals (on node \nattributes) with many \nbranches (2) \nCustomize all the things \nusing attributes (1) \n \n \nS63 \nS43 \nEverything in general \nManifests (2) \n \nProfiles containing \nresources from \ncomponent modules (1) \n \n \nS34 \nS38 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSource\ns \nName  \nSource\ns \nImproper \nRepository \n \n \n \n \n \n \n \nEverything in separate \nrepositories (2)  \nMonolithic modules \nrepository (2) \nUsing data-in-modules \nS38 \nS36 \nS30 \nS34 \n\n \nBad Practice 4:  Insecure configure data and coding practices  \n \n \nin the control \nrepository (1) \n \n \nImproper \nVersion Control \nPrivate fork of a \ncommunity module (1) \nVersion control by copy \nand paste (1) \nS28 \nS18 \n \n \nChanging a community \ncookbook (2) \nSetting a server\u2019s run list in \na role (1) \nUsing role attributes (1) \nS40 \nS63 \nS42 \nRoles containing \nresources (1) \nUsing multiple Puppet \nenvironments for a \nsingle infrastructure \n(1) \n \nS38 \nS34 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nHardcoding \nInformation  \nPostponing secret \nisolation (1) \n \nS28 \nHardcoding variables (1) \nS57 \n \n \nHardcoding variables (1) \nS58 \nNot using built-in \nsecurity tools \nand \nmechanisms \ncorrectly  \n \n \n \n \nStoring secrets as \nEncrypted data bags (1)  \nS63 \nUsing facts from the \nunsecure facts array (1) \nDeveloping an autosign \nsystem from scratch (1) \n \nS38",
+      "char_count": 3768,
+      "children": []
+    }
+  ],
+  "child_chunks": [
+    {
+      "parent_idx": 0,
+      "child_idx": 0,
+      "text": "Best Practices  \n \nBest Practice 1: Write IaC programs for people, not computers \n \n \n \nBest Practice 2: Don't Repeat Yourself (or Others)  \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nMake names \nconsistent, \ndistinctive, and \nmeaningful \n \n \nName tasks (10) \nUse variables in task \nnames (1)  \nOmit superfluous \ninformation in task names \n(1) \nName variables \nconsistently (2)",
+      "char_count": 497
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 1,
+      "text": "Prefix variables with \ncontext (8) \nS48 \nS50 \nS55 \nS52 \nS51 \nS57 \nS46 \nS53 \nS54 \nName elements uniformly \nfor their system and \ncomponent (1) \nName attributes after the \nprimary recipe (1) \nName cookbook with \ncontext (2) \nName the data bag based \non the names of the \ncookbook use it (1)  \nAlways use uppercase for \nenvironment names (1) \nPrefix private recipes with \nunderscore (1)  \nQualify attributes with \ncookbook\u2019s namespace (1) \nS66 \nS43 \nS41 \nName profiles according \nto the technology stack",
+      "char_count": 500
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 2,
+      "text": "being modeled (2)  \nProfiles applicable to a \nspecific OS may be \nnamed accordingly (1) \nName roles with \nnode/machine type (1) \nDo not name Roles after \nspecific technologies (1) \nName modules after \ntechnologies being \nmanaged by them (1)  \nNames in resource type \ndefinitions must have a \nunique variable (1)  \nOnly use numbers, \nlowercase letters, and \nunderscores for variable \nnames (1) \nExplicitly specify \nabsolute namespaces for \nvariables (1)  \n \n \nS38 \nS39 \nS67 \nMake code style \nand formatting",
+      "char_count": 505
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 3,
+      "text": "consistent \n \n \nUse native YAML syntax \nand conventions (8) \nConsistent quoting (2) \n S46, \nS48 \nS55 \nS52 \nS54 \nS50 \n \nUse standard layout and \ncontent organization for \neach element (1)  \n \nUse Ruby Style for \nRuby-specific Code (3) \n \n \nS41 \nS66 \nS45  \n \nFollow the standard \norder of information \nwhen structuring classes \nand defined resource \ntypes (1) \nUse the recommended \nspacing, indentation, and \nwhitespace for manifests \n(1) \nDefine Array/Hash with \nmultiple elements on \nmultiple lines (1)",
+      "char_count": 502
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 4,
+      "text": "Use backslash as an \nescape character (1) \nExplicitly specify iteration \nover arrays or hashes (1) \n \n \nS67 \nMake \nparameters, \ntheir types, and \ndefaults explicit \n \n \nSpecify module defaults in \ntasks (1) \nAlways mention module \nstate (3)  \nS51 \nS54 \nS46 \n \n \nMetadata should include \nhard module \ndependencies (1) \nReadme file should \ninclude soft \ndependencies (1) \nMust define metadata for \neach module (2)  \nInclude data types of \ninput parameters (1) \nS38 \nS67 \nUse conditionals \nproperly",
+      "char_count": 495
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 5,
+      "text": "Conditionals (on node \nattributes) with many \nbranches (2) \nDo not use the name of an \nenvironment in conditionals \n(1) \nS44 \nS63 \nS41 \nAvoid complex \nconditional expressions \n(1) \nAvoid mixing conditionals \nwith resource \ndeclarations (1) \nInclude defaults for case \nstatements and selectors \n(1) \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nReuse code \ninstead of \nrewriting it",
+      "char_count": 500
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 6,
+      "text": "Configuration \nComposition (1) \n S28 \nS19 \nWrapper roles (1) \nUse Ansible Galaxy to find \nand share Roles (5) \nS50 \nS49 \nS55 \nWrapper cookbooks (6) \nCreate separate \nlightweight cookbooks for \nS42 \nS41 \nS40 \nUse a single profile \nwrapper module defining \nall profiles (1) \nS39 \nS38 \nS37",
+      "char_count": 286
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 0,
+      "text": "Best Practice 3: Let the IaC tools do the work \n \nConfiguration \nDiscovery (1) \nEnvironment Template \n(2) \n \nS54 \nS51 \nsharing attributes (1) \nUse a base cookbook for \nconfigurations relevant for \neach node (1)  \nUse providers instead of \nrecipes for writing reusable \ncookbooks (1)  \n \nUse a private common \nrecipe to share resources \namong sub-recipes (1) \n \nCopy and use external \nattributes (1) \nUse a separate attribute \nfile for used external \nattributes (1) \nKeep derived attributes in",
+      "char_count": 492
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 1,
+      "text": "a separate attribute file (1) \nAvoid derived attributes in \nattribute files (1) \nPublish cookbooks to \nSupermarket with Stove (1) \n  \nS63 \nS44 \nS66 \nUse sub-profiles for \nspecializations (2) \nHide sub-profiles with a \nsuper profile (2) \nDo not define classes \nand defined resource \ntypes within other \nclasses or defined \nresource types (1) \n \n \nWrap resources to add \nnew functionality to an \nexisting resource (1) \nUse task plans to \norchestrate multiple \ntasks into a workflow (1)  \nWrite puppet code for",
+      "char_count": 507
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 2,
+      "text": "installing task \nprerequisites or \ndependencies (1) \nMinimize \nreimplementation of \nplatform independent \nlogic by reusing Puppet \nresources and facter (1) \nUse the archive module \nto copy a large directory \nstructure into place on an \nagent (1) \n \n \nModularize IaC \nprograms \nModularity (5) \nS22 \nS18 \nS8 \nS28  \nDecompose top-level \nplaybooks by their roles \n(1) \nSeparate infrastructure \nconfiguration from \napplication deployment (1) \nUse tags only for \nspeeding and debugging \nplay execution (1)",
+      "char_count": 499
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 3,
+      "text": "Use roles to group related \ntasks (4)  \nParameterized roles (2) \nDifferent inventory for \ndifferent environments (4) \nLogically group variables \n(3) \nGroup definitions of hosts \nbased on their roles (1) \nS46 \nS47 \nS49 \nS57 \nS55 \nGeneric cookbooks (1) \nRole cookbooks (2) \nLightweight Application \ncookbooks (1) \nRecipe per managed \ncomponent (1) \nDo not use the default \nrecipe (1) \n \n \n \n \nS44 \nS40 \nS43 \nS41 \nModularize Puppet code \nwith roles and profiles (3) \nParameterized profiles \n(2)",
+      "char_count": 491
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 4,
+      "text": "Use role hierarchy for \ndeclaring multilayer \nprofiles (1) \n \nPrefer role-per-node (1) \nRoles shall not contain \nresources (1) \nParameterized tasks (1) \n \n \nSplit modules into public \nand private classes and \ndefined types to separate \nconfigurable behaviors \nfrom protected behaviors \n(1) \n \nKeep component \nmodules generic and \ncohesive (2) \nUse a single class for \nbasic modules (1) \n Use install \nconfig-service pattern for \ncomplex modules (1) \n \nUse separate files for all \nclasses and resource",
+      "char_count": 500
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 5,
+      "text": "type definitions (1) \n \nParameterized classes \n(1) \nS38 \nS37 \nS39 \nS20 \nS67 \nSelect the right \nmodules for the \njob and use it \ncorrectly \n \n \nUse task-specific modules \ninstead of general \nmodules (6) \n Use template or copy \nmodules instead of \nlineinfile or blockinfile \nmodules (3) \nS49 \nS48 \nS55 \nS51 \n \n \nUse recursive file \npermissions resource \ntype for managing \npermissions, owner, \nand/or group (1) \nUse recursive file \nresource type (recurse \n=>true) only for \nmanaging a small \nnumber of files (1)",
+      "char_count": 509
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 6,
+      "text": "S38 \nS67 \nReuse the tools \nthat the \ncommunity use  \n \n \n \n \nUse Berkshelf to manage \ndependencies (2) \nUse Knife to create data \nbags (1) \nS44 \nS41 \nS42 \nUse puppet development \nkit (4) \nUse a supported Puppet \narchitecture, including a \nPuppet master (1) \nUse Librarian-puppet tool \nto manage modules (2) \nS38 \nS38 \nS62 \nS61 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet",
+      "char_count": 418
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 0,
+      "text": "Best Practice 4: Make incremental changes \n \n \nBest Practice 5: Prevent avoidable mistakes \n \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nCodify \neverything \nCodify Everything \n(4) \nS22  \nS09 \nS08 \nS14 \n \n \n \n \n \n \nPackage \napplications for \ndeployment \nPackage \napplication for \ndeployment (1) \nS28 \n \n \n \n \n \n \nDo not violate \nimmutability and \nreproducibility of \nyour \ninfrastructure  \nImmutable \nInfrastructure (5) \nReproducible \nImage (1)  \nS21 \nS31 \nS22 \nS10 \nS28",
+      "char_count": 493
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 1,
+      "text": "Do not violate \nidempotence of \nIaC programs  \n \n \nDon't skipping tasks (1)  \nDo not use non-idempotent \nmodules (1) \nS57 \nS49  \nDeclarative recipes (2) \nUse guards instead of if \nstatements for delaying \nresource action execution \nto runtime (1)  \nS63 \nS41 \nImperative logic in \nclasses (1) \nimperative tasks \nmanaging ad-hoc \nconfigurations (1) \nS38 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource",
+      "char_count": 509
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 2,
+      "text": "s \nUse a version \ncontrol system  \nVersioning \nEverything (16) \nIncremental \nConfiguration (1) \nS14 \nS29 \nS22 \nS4 \nS6 \nS7 \nS13 \nS61 \nS19 \nS23 \nS26 \nS27 \nS28 \nS32 \nS33 \nS8 \nS28 \nUse semantic \nversioning (1) \n \nS46 \nSemantic versioning (1),  \nPrefer optimistic over \npessimistic version \nconstraints (1) \nNever decrement the \nversion of a cookbook (1) \n \nS41 \nUse semantic versioning \n(1)  \nS67 \nFavor \nversionable \nfunctionalities  \n \n \n \n \nAvoid setting attributes in \nroles (1) \nDo not use roles for setting",
+      "char_count": 508
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 3,
+      "text": "a run list (recipes) of node \n(2) \nS42 \nS44 \nS40 \n \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nUse the correct \nquoting style \n \n \nMinimal Consistent \nquoting (2) \nS50 \nS57 \nUse single-quoted strings \nfor values not being \ninterpolated (1) \nUse double quoted strings \nfor variables used in \nwhitespace arrays (1) \nS66 \nS41 \n \nConsistent and \nappropriate quoting of \nstring values (1)",
+      "char_count": 503
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 4,
+      "text": "All resource names or \ntitles must be quoted (1) \n \n \nS67 \nAvoid \nunexpected \nbehaviors \nwhenever \npossible \n \n \nHandle errors with \nBuilt-ins handlers (1) \nVerify service state (1)  \nS57 \nS54 \nAlways define a :remove \naction to clean up \nresources created by the \nprovider (1) \nAlways specify resource \naction in each item of \ndata-bag collection (1) \nS41 \nUse one input method \nfor receiving input data \n(1) \nUse task metadata to \nvalidate inputs and \ncontrol its execution (1) \n \nS67 \nUse proper \nvalues",
+      "char_count": 506
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 5,
+      "text": "Use a valid 4-digit octal \nvalue or symbol for a File \nMode parameter (1) \nS46 \nDo not use hyphen in \ncookbook and custom \nresource names (1) \nNever use hyphens in the \nnames of cookbooks with \nresource providers (1) \n \nSpecify the file mode as a \nquoted 3- 5 character \nS66 \n \nSpecify File mode \nalways as a 4-digits octal \nvalue (numeric notation) \nor a string (symbolic \nnotation) (2)  \nS67 \nS38",
+      "char_count": 398
+    },
+    {
+      "parent_idx": 3,
+      "child_idx": 0,
+      "text": "Best Practice 6: Plan for unavoidable mistakes \n \n \n \n \nBest Practice 7: Document little but well \n \n \nBest Practice 8: Organize repositories well \n \nstring of its valid octal \nmode (1) \nDo not use static Unix \nStyle paths (1)  \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSources \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nWrite tests as \nyou code \nTesting (12) \nS28 \nS7 \nS9 \nS22 \nS6 \nS61 \nS27 \nS17 \nTest Roles with an \nemulated environment (3)",
+      "char_count": 510
+    },
+    {
+      "parent_idx": 3,
+      "child_idx": 1,
+      "text": "S50 \nS54 \nS57 \nAlways test against the \nlatest version of Chef (1) \nCreate unit and integration \ntests for recipes and \nresources with ChefSpec \nand InSpec (1) \n \nS41 \n \nAll classes, defined \ntypes, and custom \nextensions should have \nassociated testing (1) \nUse dry run mode (2) \n \n \n \nS38 \nS61 \nS62 \nDo not ignore \nerrors  \n \n \nDo not ignore failed Tasks \n(1) \nS57 \n \n \n \n \nUse off-the-shelf \ntesting libraries  \n \n \n \n \n \nTest cookbooks with Test \nKitchen (1) \nCreate unit and integration",
+      "char_count": 491
+    },
+    {
+      "parent_idx": 3,
+      "child_idx": 2,
+      "text": "tests for recipes and \nresources with ChefSpec \nand InSpec (1) \n \nS41 \n \n \nMonitors your \nenvironment \nInfrastructure \nQuery Language \n(1) \nMetrics as Code \n(1) \nS28 \nUse tags debugging play \nexecution (1)  \nS47 \n \n \nUse the puppet metrics \ncollector module to \ncollect metrics (1) \nS38 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nCode as \ndocumentation  \nCode as Documentation \n(7) \nS22 \nS7",
+      "char_count": 509
+    },
+    {
+      "parent_idx": 3,
+      "child_idx": 3,
+      "text": "S20 \nS28 \nS9 \n \n \n \n \n \n \nUse document \ntemplates  \n \n \nUse role documentation \ntemplates (2) \nS50 \nS51 \n \n \nUse hash comments (1) \nUse  \nDocumenting modules \nwith Puppet Strings (1) \nS67 \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nModularize \nrepositories \nDecentralized Repository \n(1) \nS32 \n \n \nGit repository per each \ncookbook (1) \nS41 \nUse separate \nrepositories for complex",
+      "char_count": 500
+    },
+    {
+      "parent_idx": 3,
+      "child_idx": 4,
+      "text": "component modules (1) \nUse a separate profile \nrepository to delegate \nprofile management to \napplication development \nteams (1) \nPut the Hiera data at the \nmodule level in a \nseparate repository (1) \n \n \nS38",
+      "char_count": 208
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 0,
+      "text": "Best Practice 9: Separate configuration data from code  \n \n \n \nBest Practice 10: Write secure code \n \nUse standard \nfolder structures  \n \n \nUse the standard Ansible \nproject structure (3) \nUse the standard role \ndirectory structure (2) \nS46 \nS51 \nS57 \nS54 \nUse the standard Chef \ndirectory structure (1)  \n \nUse the standard Chef \ncookbook folder structure \n(1) \nS41 \nUse standard Puppet \nrepository layout and \ncontent (2) \nUse standard Puppet \nmodule layout (1) \nS38 \nS67 \nSub Practice \nCategory",
+      "char_count": 497
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 1,
+      "text": "Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nUse \nconfiguration \ndatasource \nConfiguration Data \nSource (1) \nS28 \n \n \nUse a specific recipe to \nrefer to information from a \ndata bag (1) \nMinimize data bag lookups \n(1) \n \nS41 \nUse Hiera to separate \nconfiguration data from \ncode (3) \nUse Hiera data to set \nparameter defaults of \nclasses (1) \nUse Hiera lookups for \nseparate private data \nfrom code in classes (1)",
+      "char_count": 503
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 2,
+      "text": "Use Hiera to assign \nclasses to nodes (1) \nAvoid using calls to Hiera \nfunctions in public \nmodules (1) \nDo not do Hiera lookups \nin component modules \n(1) \nUse Hiera lookups and \nbusiness logic within a \nrole only for dynamic (1) \n \nS67 \nS38 \nS58 \nModularize \nconfiguration \ndata \n \n \nDifferent inventory for \ndifferent environments (4) \nGroup definitions of hosts \nbased on their roles (1) \nS46 \nS57 \nS55 \n \n \nUse Hiera hierarchy only \nfor addressing operating \nsystem differences (2) \nS38 \nS37 \nSelect data",
+      "char_count": 509
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 3,
+      "text": "sources wisely \n \n \n \n \nDo not use data bags to \nstore environment specific \ndata (2)  \nUse data bags instead of \nattributes for storing global \ndata (2) \nAvoid using data bags in \npublic cookbooks (1) \nPrefer environment files \nover databags (1) \nUse environment files for \ncookbook versions and \nRun lists (1) \nUse only one entry in the \nrun list for each node (1) \n \nS41 \nS43 \n \n \nUse \nconfiguration \ntemplates \nConfiguration template (1) \n \n \nS28 \nConfiguration file template \n(3) \n \n \nS49 \nS55",
+      "char_count": 498
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 4,
+      "text": "Avoid using the node \nobject within configuration \ntemplates (1) \nNever refer to attributes \nfrom multiple cookbooks in \na configuration template \n(1) \nS41 \nUse configuration \ntemplates (2) \nUse template reading \nfunctions that can \nvalidate the templates \nbeing read (1) \n \nS51 \nS38 \nS67 \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nIsolate secrets \nfrom code \nSecret Isolation (3)  \nS28",
+      "char_count": 505
+    },
+    {
+      "parent_idx": 4,
+      "child_idx": 5,
+      "text": "Vaults for Storing Secrets \n(3) \nS55 \nS53 \nS51 \n \nPrefer secret isolation with \na Vault (3)  \n \nS63 \nS41 \nSeparate secrets from \ncode with Hiera (2) \nS61 \nS62 \nProtect your \ndata at rest \nEncrypted Secret (1) \nS28 \n \n \nUse data bags for data to \nbe encrypted (1)  \nUse service discovery tools \ninstead of hard-coded IP \naddresses (1) \n \nS41 \n \n \nUse facts from \ntrusted sources \n \n \n \n \n \n \nUse facts from the \ntrusted facts array \n($trusted) (1) \nS67 \nS38",
+      "char_count": 456
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 0,
+      "text": "Bad Practices \n \nBad Practice 1: Violation of IaC principles  \n \n \nBad Practice 2: Not writing IaC programs for people \n \n \n \nBad Practice 3: Improper project organization \n \nRefer to facts using the \n$facts hash (2)  \nUse standard \nsecure coding \npractices  \n \n \nUse sudo only where \nnecessary (1) \nSecure logging (1) \n \nS57 \n \n \nExplicitly state if task \nparameters are sensitive \n(1),  \nUse the secure coding \npractices supported by \nthe implementation \nlanguage of tasks (1) \nS67 \nSub Practice \nCategory",
+      "char_count": 507
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 1,
+      "text": "Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nNot letting IaC \ndo its work \nNot treating IaC as Code \n(1) \nFancy configuration file \ncopying (1) \nAutomation over \ndocumentation (1) \nData as code (1) \nS28 \n \nOveruse of comments (1)  \nUsing general modules \nshell, command, raw, and \nscript instead task specific \nmodules (2)  \n  \nS65 \nS54 \n \n \nConfiguration data in \ncode (1) \nS34 \nViolating \nIdempotence",
+      "char_count": 492
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 2,
+      "text": "Non Idempotent roles (2) \nUsing imperative modules \nsuch as shell and \ncommands (2)  \n  \nS65 \nS54 \n \n \nImperative logic in \nclasses (1) \n \nImperative tasks \nmanaging ad-hoc \nconfigurations (1) \nS38 \nViolating \nimmutability and \nreproducibility  \nNon-reproducible image \n(1) \nNon reproducible \nenvironments (2) \nS28 \nS31 \nS6 \n \n \n \n \n \n \n \nSub Practice \nCategory  \n Atomic Practices  \n \nIndependent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns",
+      "char_count": 498
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 3,
+      "text": "Violation of \nnaming and \nstyling \nconventions \nIgnoring styling guidelines \n(1) \nS28 \nMixing YAML syntax \nstyles (1) \nSuperfluous information in \ntask names (1) \nS65 \nS51 \n \n \nRoles named after \nspecific technologies (1) \n \nProfiles named after \ngeneric server types (1) \nS38 \nFavor \ncomplexity \n \n \n \nRestart services without \nusing a handler (1) \nChaining handlers (1) \n \nS54 \nComplex  branching logic \n(1) \nNumerous resource \nnotifications (1)  \nS63 \n \n \n \n \nInsufficient \nmodularity",
+      "char_count": 487
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 4,
+      "text": "Single one-size-fits-all \nplaybook (2) \nIncluding business logic in \nthe playbooks (3) \nMultiple responsibilities \nroles (3) \nPer-host fine grained \nvariables in inventories (1) \nS47 \nS50, \nS48,  \nS47 \nS65 \nGod recipes (2) \nConditionals (on node \nattributes) with many \nbranches (2) \nCustomize all the things \nusing attributes (1) \n \n \nS63 \nS43 \nEverything in general \nManifests (2) \n \nProfiles containing \nresources from \ncomponent modules (1) \n \n \nS34 \nS38 \nSub Practice \nCategory  \n Atomic Practices",
+      "char_count": 502
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 5,
+      "text": "Independent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSource\ns \nName  \nSource\ns \nImproper \nRepository \n \n \n \n \n \n \n \nEverything in separate \nrepositories (2)  \nMonolithic modules \nrepository (2) \nUsing data-in-modules \nS38 \nS36 \nS30 \nS34",
+      "char_count": 270
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 6,
+      "text": "Bad Practice 4:  Insecure configure data and coding practices  \n \n \nin the control \nrepository (1) \n \n \nImproper \nVersion Control \nPrivate fork of a \ncommunity module (1) \nVersion control by copy \nand paste (1) \nS28 \nS18 \n \n \nChanging a community \ncookbook (2) \nSetting a server\u2019s run list in \na role (1) \nUsing role attributes (1) \nS40 \nS63 \nS42 \nRoles containing \nresources (1) \nUsing multiple Puppet \nenvironments for a \nsingle infrastructure \n(1) \n \nS38 \nS34 \nSub Practice \nCategory  \n Atomic Practices",
+      "char_count": 506
+    },
+    {
+      "parent_idx": 5,
+      "child_idx": 7,
+      "text": "Independent  \n \nAnsible  \n \nChef  \n \nPuppet  \nName  \nSourc\nes \nName  \nSourc\nes \nName  \nSour\nces \nName  \nSource\ns \nHardcoding \nInformation  \nPostponing secret \nisolation (1) \n \nS28 \nHardcoding variables (1) \nS57 \n \n \nHardcoding variables (1) \nS58 \nNot using built-in \nsecurity tools \nand \nmechanisms \ncorrectly  \n \n \n \n \nStoring secrets as \nEncrypted data bags (1)  \nS63 \nUsing facts from the \nunsecure facts array (1) \nDeveloping an autosign \nsystem from scratch (1) \n \nS38",
+      "char_count": 473
+    }
+  ]
+}

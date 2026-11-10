@@ -1,0 +1,39 @@
+{
+  "config": {
+    "parent_max_chars": 4000,
+    "child_max_chars": 512,
+    "delimiters": "\n\n,\n,.,?,!, ,"
+  },
+  "pdfs": {
+    "Source Table.pdf": {
+      "source": "Source Table.pdf",
+      "full_text_chars": 8297,
+      "parent_count": 3,
+      "child_count": 20
+    },
+    "IaC Sample Definitions .pdf": {
+      "source": "IaC Sample Definitions .pdf",
+      "full_text_chars": 2655,
+      "parent_count": 1,
+      "child_count": 6
+    },
+    "IaC Keywords_Text from IaC Definitions.pdf": {
+      "source": "IaC Keywords_Text from IaC Definitions.pdf",
+      "full_text_chars": 3591,
+      "parent_count": 1,
+      "child_count": 8
+    },
+    "Best_Bad Practices Taxonomies Tables.pdf": {
+      "source": "Best_Bad Practices Taxonomies Tables.pdf",
+      "full_text_chars": 18691,
+      "parent_count": 6,
+      "child_count": 39
+    },
+    "Atomic Best_Bad Practices With Extracts From Sources.pdf": {
+      "source": "Atomic Best_Bad Practices With Extracts From Sources.pdf",
+      "full_text_chars": 91744,
+      "parent_count": 34,
+      "child_count": 211
+    }
+  }
+}

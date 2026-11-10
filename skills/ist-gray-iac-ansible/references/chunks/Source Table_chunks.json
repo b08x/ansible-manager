@@ -1,0 +1,146 @@
+{
+  "source": "Source Table.pdf",
+  "full_text_chars": 8297,
+  "parent_chunks": [
+    {
+      "idx": 0,
+      "text": "Source Table\nStudy\nType\nContent\nLang\nYear\nPC\nNC\nNaC\nLikes\nVenue\nLink\n[S1]\nDoc\nDef\n-\n2017\n-\n-\n-\n-\nMicrosoft\nhttps://docs.microsoft.com/en-us/azure/devops/learn/\nwhat-is-infrastructure-as-code\n[S2]\nBlog\nDef/Featur\nes\n-\n2018\n1\n0\n0\n-\nThorntech\nhttps://www.thorntech.com/2018/04/15-infrastructure\n-as-code-tools/\n[S3]\nBlog\nDef/Featur\nes\n-\n2019\n0\n0\n3\n-\nTechTarget\nhttps://searchitoperations.techtarget.com/definition/In\nfrastructure-as-Code-IAC\n[S4]\nBlog\nDef/Featur\ne\nAdv/Chall\nenges\n-\n2016\n4\n0\n0\n-\nThoughtWorks\nhttps://www.thoughtworks.com/insights/blog/infr\nastructure-code-reason-smile\n[S5]\nTutorial\nFeature/A\ndv\nAnsibl\ne\n2018\n1\n0\n0\n553\nHacker Noon\nhttps://medium.com/hackernoon/infrastructure-a\ns-code-tutorial-e0353b530527\n[S6]\nBlog\nDef/Adv/B\nest\nBad/Featu\nres\n-\n2018\n-\n-\n-\n-\nBMC Software\nhttps://www.bmc.com/blogs/infrastructure-as-co\nde/\n[S7]\nArticle\nDef/Best\nFeatures\n-\n2017\n0\n0\n3\n-\nTechBeacon\nhttps://techbeacon.com/enterprise-it/infrastructur\ne-code-engine-heart-devops\n[S8]\nBlog\nDef/Featur\nes\nChallenge\ns\n-\n2018\n0\n0\n0\n-\nCloudBees\nhttps://rollout.io/blog/infrastructure-as-code/\nhttps://www.cloudbees.com/blog/infrastructure-as-co\nde/\n[S9]\nArticle\nBest\n-\n2018\n0\n0\n0\n1\nDZone\nhttps://dzone.com/articles/what-is-infrastructure-\nas-code-2\n[S10]\nBlog\nDef/Featur\nes\n-\n2018\n-\n-\n-\n-\nIBM\nhttps://www.ibm.com/cloud/blog/chef-ansible-pu\nppet-terraform\n[S11]\nBlog\nFeatures/\nAdv\n-\n2018\n-\n-\n-\n-\nIBM\nhttps://www.ibm.com/cloud/blog/infrastructure-a\ns-code\n[S12]\nBlog\nDef/Featur\nes/Adv\nBest/Chall\nenges\n-\n2018\n-\n-\n-\n-\nRackspace\nhttps://www.rackspace.com/en-gb/blog/infrastructure\n-as-code-seems-easy-but-best-left-to-experts\n\n[S13]\nBlog\nDef/Featur\nes\nBest\n-\n2018\n0\n0\n0\n3\nQualibrate\nhttps://qualibrate.com/blog/devops/infrastructure\n-as-code/\n[S14]\nBlog\nDef/Best/A\ndv\nFeatures\n-\n2018\n0\n0\n0\n-\nIbexLabs\nhttps://www.ibexlabs.com/leverage-iac-with-dev\nops-best-practices/\n[S15]\nBlog\nDef/Adv\n-\n2018\n-\n-\n-\n-\nRed Badger\nhttps://blog.red-badger.com/2018/7/23/whats-inf\nrastructure-as-code-iac\n[S16]\nBlog\nDef/Adv\n-\n2018\n0\n0\n0\n-\nThorntech\nhttps://www.thorntech.com/2018/01/infrastructur\neascodebenefits/\n[S17]\nBlog\nBest/Chall\nenges\nPuppet 2016\n0\n0\n0\n-\nPuppet\nhttps://puppet.com/blog/hitchhikers-guide-to-test\ning-infrastructure-as-and-code/\n[S18]\nBlog\nBest/Feat\nures\nDef/Challe\nnges\n-\n2018\n-\n-\n-\n-\nOVO Energy\nhttps://tech.ovoenergy.com/complexity-in-infrastructu\nre-as-code/\n[S19]\nArticle\nBest/Adv\nFeatures\n-\n2018\n0\n0\n0\n75\nMedium\nhttps://medium.com/tile-engineering/infrastructure-as\n-code-at-tile-da0be83682a2\n[S20]\nBlog\nBest/Def\nChallenge\ns\nPuppet 2018\n-\n-\n-\n-\nServerlessOps\nhttps://www.serverlessops.io/blog/serverless-ops-infr\nastructure-as-code-with-aws-serverless\n[S21]\nBlog\nDef/Challe\nnges\n-\n2018\n-\n-\n-\n-\nThe New Stack\nhttps://thenewstack.io/new-security-challenges-\nwith-infrastructure-as-code-and-immutable-infra\nstructure/\n[S22]\nBlog\nBest/Feat\nure\n-\n2018\n0\n0\n0\n-\nThorn\nTechnologies\nhttps://www.thorntech.com/2018/02/infrastructure-as-\ncode-best-practices/\n[S23]\nArticle\nDef/Adv\n-\n2019\n0\n0\n0\n46\nMedium\nhttps://medium.com/faun/devops-automation-an\nd-iac-c007c3c0d172\n[S24]\nBlog\nDef/Featur\nes/Adv\n-\n2018\n-\n-\n-\n-\nRisk Focus\nhttps://www.linkedin.com/pulse/infrastructure-co\nde-driving-software-delivery-oded-nahum\n[S25]\nBlog\nDef/Featur\nes\nAdv\n-\n2017\n1\n0\n0\n-\nTasktop\nTechnologies\nhttps://www.tasktop.com/blog/software-defined-it-aut\nomation-using-infrastructure-as-code/\n[S26]\nBlog\nDef/Featur\ne/Best\nAdv/Chall\nenges\n-\n2018\n-\n-\n-\n-\nNetwork\nComputing\nhttps://www.networkcomputing.com/networking/i\nntroduction-infrastructure-code",
+      "char_count": 3506,
+      "children": []
+    },
+    {
+      "idx": 1,
+      "text": "[S27]\nBlog\nBest\n-\n2018\n-\n-\n-\n-\nOpenCredo\nhttps://opencredo.com/blogs/self-testing-infrastructur\ne-as-code/\n[S28]\nSlides\nDef/Bad/B\nest\n-\n2015\n-\n-\n-\n-\nSlideShare\nhttps://www.slideshare.net/aestasit/patterns-for-infra\nstructureascode\n[S29]\nArticle\nBad\n-\n2018\n2\n0\n0\n15\nDZone\nhttps://dzone.com/articles/eleven-continuous-deliver\ny-anti-patterns\n[S30]\nBlog\nBest/Bad\n-\n2017\n5\n0\n5\n483\nHacker Noon\nhttps://hackernoon.com/configuration-management-i\ns-an-antipattern-e677e34be64c#.pjuxtl98h\n[S31]\nBlog\nBad/Best\n-\n-\n-\n-\n-\n-\nQualysoft\nhttps://www.qualysoft.com/en/blog/introduction-part-\n1-cicd-antipatterns\n[S32]\nBlog\nFeatures/\nDef\nBest\n-\n2018\n0\n0\n0\n-\nPythian Group\nhttps://blog.pythian.com/look-current-infrastructure-c\node-trends/\n[S33]\nSlides\nBad\nPuppet 2017\n-\n-\n-\n-\nGitHub\nhttps://github.com/beezly/puppet-antipatterns-presen\ntation\n[S34]\nBlog\nBad\nPuppet 2016\n0\n0\n0\n0\npysysops\nhttps://www.pysysops.com/2016/11/10/1123-Puppet-\nAnti-Patterns.html\n[S35]\nBlog\nBest\nPuppet 2016\n0\n0\n0\n0\nblog.danzil.io\nhttp://blog.danzil.io/2016/05/20/puppet-design-patter\nns-factory.html\n[S36]\nBlog\nBest\nPuppet 2014\n2\n1\n1\n0\ngarylarizza\nhttp://garylarizza.com/blog/2014/02/17/puppet-workfl\now-part-1/\n[S37]\nSlides\nBest/Bad\nPuppet 2016\n0\n0\n0\n3\nSlideShare\nhttps://www.slideshare.net/DavidDanzilio/puppet-des\nign-patterns\n[S38]\nDoc\nBest/Bad\nPuppet 2018\n-\n-\n-\n-\nGitHub\nhttps://github.com/puppetlabs/best-practices\n[S39]\nSlides\nBest\nPuppet 2016\n0\n0\n0\n2\nSlideShare\nhttps://www.slideshare.net/PuppetLabs/puppetconf-2\n016-puppet-best-practices-roles-profiles-gary-larizza\n-puppet\n[S40]\nBlog\nBest/Bad\nChef\n2017\n0\n0\n0\n2\nChef\nhttps://blog.chef.io/chef-101-the-road-to-best-practic\nes/\n[S41]\nDoc\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nGitHub\nhttps://github.com/pulseenergy/chef-style-guide\n[S42]\nBlog\nBest/Bad\nChef\n2015\n5\n0\n0\n19\nLinkedIn\nhttps://www.linkedin.com/pulse/chef-workflows-patter\nns-anti-patterns-virendra-bhalothia\n[S43]\nSlides\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nSlideShare\nhttps://www.slideshare.net/EricKrupnik/chef-cookboo\nk-design-patterns",
+      "char_count": 1992,
+      "children": []
+    },
+    {
+      "idx": 2,
+      "text": "[S44]\nBlog\nBest\nChef\n2015\n0\n0\n0\n0\nRagnarson\nhttps://blog.ragnarson.com/2015/06/01/chef-best-pra\nctices.html\n[S45]\nArticle\nBest/Chall\nenges\nChef\n2017\n0\n0\n0\n4\nMedium\nhttps://medium.com/slalom-technology/testing-your-c\nhef-code-its-all-about-confidence-fd4b9d969a7e\n[S46]\nDoc\nBest\nAnsibl\ne\n2019\n-\n-\n-\n-\nAnsible\nhttps://docs.ansible.com/ansible/2.8/user_guide/play\nbooks_best_practices.html\n[S47]\nBlog\nBad\nAnsibl\ne\n2015\n-\n-\n-\n-\nGitHub\nhttps://leucos.github.io/ansible-files-layout\n[S48]\nBlog\nBest/Feat\nures\nAnsibl\ne\n2016\n-\n-\n-\n-\nAnsible\nhttps://www.ansible.com/blog/ansible-best-practices-\nessentials\n[S49]\nBlog\nBest\nAnsibl\ne\n2018\n-\n-\n-\n-\nNew Relic\nSoftware\nhttps://blog.newrelic.com/engineering/ansible-best-pr\nactices-guide/\n[S50]\nSlides\nBest/Bad\nAnsibl\ne\n2017\n0\n0\n0\n4\nSlideShare\nhttps://www.slideshare.net/jtyr/best-practices-for-ansi\nble-roles-development\n[S51]\nBlog\nBest/Bad\nAnsibl\ne\n2018\n2\n0\n1\n-\nT-Systems\nhttps://blog.t-systems-mms.com/tech-insights/ansible\n-best-practices\n[S52]\nBlog\nBest\nAnsibl\ne\n2018\n0\n0\n0\n-\nWordpress\nhttps://mydbops.wordpress.com/2018/04/07/ansible-\nbest-practices/\n[S53]\nTutorial\nBest\nAnsibl\ne\n2017\n-\n-\n-\n-\nGitHub\nhttps://github.com/enginyoyen/ansible-best-practises\n[S54]\nBlog\nBest/Feat\nures\nAnsibl\ne\n2018\n-\n-\n-\n-\njuliosblog\nhttps://juliosblog.com/ansible-and-ansible-tower-best\n-practices-from-the-field/\n[S55]\nArticle\nBest\nAnsibl\ne\n2018\n-\n-\n-\n-\nInfinityPP.com\nhttps://www.infinitypp.com/ansible/best-practices/\n[S56]\nBlog\nBest\nAnsibl\ne\n2017\n1\n0\n0\n0\nOzNetNerd\nhttps://oznetnerd.com/2017/04/09/anatomy-ansible-p\nlaybook/\n[S57]\nBlog\nBest/Bad\nAnsibl\ne\n2017\n2\n0\n0\n0\nAndreas Sommer\nhttps://andidog.de/blog/2017-04-24-ansible-best-pra\nctices\n[S58]\nBlog\nBest/Bad\nPuppet 2017\n-\n-\n-\n-\nPuppet\nhttps://puppet.com/blog/hiera-data-and-puppet-code-\nyour-path-right-data-decisions/\n[S59]\nBlog\nAdv/Best\nFeatures\n-\n2014\n0\n0\n0\n-\nDevOps\nhttps://devops.com/dark-side-infrastructure-code/\n[S60]\nSlides\nDef/Featur\ne\n-\n2013\n-\n-\n-\n-\nOWASP\nhttps://owasp.org/www-pdf-archive/8-Secure_infrastr\nucture_as_code_-_How_I_built_w3af.org_-_v0.4.pdf\n\nChallenge\ns/Best\n[S61]\nBlog\nBest/Feat\nures\nPuppet 2015\n0\n1\n1\n-\nDevOps\nhttps://devops.com/puppet-best-practices/\n[S62]\nBlog\nBest\nPuppet 2013\n0\n0\n0\n-\nRadiant3\nProductions\nhttp://blog.radiant3.ca/2013/09/17/a-few-puppet-b\nest-practices/\n[S63]\nBlog\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nChef\nhttps://github.com/chef/community-summits/wiki/Sea\nttle2015-Emerging-Anti-Patterns\n[S64]\nBlog\nBest\nPuppet 2013\n2\n-\n8\n-\nglennposton.com\nhttp://www.glennposton.com/posts/puppet_best_prac\ntices__environment_specific_configs\n[S65]\nBlog\nBad\nAnsibl\ne\n2018\nOteemo\nhttps://oteemo.com/organizing-ansible/\n[S66]\nDoc\nBest/Bad\nChef\n2019\nChef.io\nhttps://docs.chef.io/ruby/#patterns-to-follow\n[S67]\nDoc\nBest/Bad\nPuppet 2019\nPuppet.com\nhttps://puppet.com/docs/puppet/7.4/style_guide.html",
+      "char_count": 2794,
+      "children": []
+    }
+  ],
+  "child_chunks": [
+    {
+      "parent_idx": 0,
+      "child_idx": 0,
+      "text": "Source Table\nStudy\nType\nContent\nLang\nYear\nPC\nNC\nNaC\nLikes\nVenue\nLink\n[S1]\nDoc\nDef\n-\n2017\n-\n-\n-\n-\nMicrosoft\nhttps://docs.microsoft.com/en-us/azure/devops/learn/\nwhat-is-infrastructure-as-code\n[S2]\nBlog\nDef/Featur\nes\n-\n2018\n1\n0\n0\n-\nThorntech\nhttps://www.thorntech.com/2018/04/15-infrastructure\n-as-code-tools/\n[S3]\nBlog\nDef/Featur\nes\n-\n2019\n0\n0\n3\n-\nTechTarget\nhttps://searchitoperations.techtarget.com/definition/In\nfrastructure-as-Code-IAC\n[S4]\nBlog\nDef/Featur\ne\nAdv/Chall\nenges\n-\n2016\n4\n0\n0\n-\nThoughtWorks",
+      "char_count": 505
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 1,
+      "text": "https://www.thoughtworks.com/insights/blog/infr\nastructure-code-reason-smile\n[S5]\nTutorial\nFeature/A\ndv\nAnsibl\ne\n2018\n1\n0\n0\n553\nHacker Noon\nhttps://medium.com/hackernoon/infrastructure-a\ns-code-tutorial-e0353b530527\n[S6]\nBlog\nDef/Adv/B\nest\nBad/Featu\nres\n-\n2018\n-\n-\n-\n-\nBMC Software\nhttps://www.bmc.com/blogs/infrastructure-as-co\nde/\n[S7]\nArticle\nDef/Best\nFeatures\n-\n2017\n0\n0\n3\n-\nTechBeacon\nhttps://techbeacon.com/enterprise-it/infrastructur\ne-code-engine-heart-devops\n[S8]\nBlog\nDef/Featur\nes\nChallenge\ns\n-\n2018",
+      "char_count": 510
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 2,
+      "text": "0\n0\n0\n-\nCloudBees\nhttps://rollout.io/blog/infrastructure-as-code/\nhttps://www.cloudbees.com/blog/infrastructure-as-co\nde/\n[S9]\nArticle\nBest\n-\n2018\n0\n0\n0\n1\nDZone\nhttps://dzone.com/articles/what-is-infrastructure-\nas-code-2\n[S10]\nBlog\nDef/Featur\nes\n-\n2018\n-\n-\n-\n-\nIBM\nhttps://www.ibm.com/cloud/blog/chef-ansible-pu\nppet-terraform\n[S11]\nBlog\nFeatures/\nAdv\n-\n2018\n-\n-\n-\n-\nIBM\nhttps://www.ibm.com/cloud/blog/infrastructure-a\ns-code\n[S12]\nBlog\nDef/Featur\nes/Adv\nBest/Chall\nenges\n-\n2018\n-\n-\n-\n-\nRackspace",
+      "char_count": 497
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 3,
+      "text": "https://www.rackspace.com/en-gb/blog/infrastructure\n-as-code-seems-easy-but-best-left-to-experts",
+      "char_count": 96
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 4,
+      "text": "[S13]\nBlog\nDef/Featur\nes\nBest\n-\n2018\n0\n0\n0\n3\nQualibrate\nhttps://qualibrate.com/blog/devops/infrastructure\n-as-code/\n[S14]\nBlog\nDef/Best/A\ndv\nFeatures\n-\n2018\n0\n0\n0\n-\nIbexLabs\nhttps://www.ibexlabs.com/leverage-iac-with-dev\nops-best-practices/\n[S15]\nBlog\nDef/Adv\n-\n2018\n-\n-\n-\n-\nRed Badger\nhttps://blog.red-badger.com/2018/7/23/whats-inf\nrastructure-as-code-iac\n[S16]\nBlog\nDef/Adv\n-\n2018\n0\n0\n0\n-\nThorntech\nhttps://www.thorntech.com/2018/01/infrastructur\neascodebenefits/\n[S17]\nBlog\nBest/Chall\nenges\nPuppet 2016\n0\n0",
+      "char_count": 510
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 5,
+      "text": "0\n-\nPuppet\nhttps://puppet.com/blog/hitchhikers-guide-to-test\ning-infrastructure-as-and-code/\n[S18]\nBlog\nBest/Feat\nures\nDef/Challe\nnges\n-\n2018\n-\n-\n-\n-\nOVO Energy\nhttps://tech.ovoenergy.com/complexity-in-infrastructu\nre-as-code/\n[S19]\nArticle\nBest/Adv\nFeatures\n-\n2018\n0\n0\n0\n75\nMedium\nhttps://medium.com/tile-engineering/infrastructure-as\n-code-at-tile-da0be83682a2\n[S20]\nBlog\nBest/Def\nChallenge\ns\nPuppet 2018\n-\n-\n-\n-\nServerlessOps\nhttps://www.serverlessops.io/blog/serverless-ops-infr",
+      "char_count": 482
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 6,
+      "text": "astructure-as-code-with-aws-serverless\n[S21]\nBlog\nDef/Challe\nnges\n-\n2018\n-\n-\n-\n-\nThe New Stack\nhttps://thenewstack.io/new-security-challenges-\nwith-infrastructure-as-code-and-immutable-infra\nstructure/\n[S22]\nBlog\nBest/Feat\nure\n-\n2018\n0\n0\n0\n-\nThorn\nTechnologies\nhttps://www.thorntech.com/2018/02/infrastructure-as-\ncode-best-practices/\n[S23]\nArticle\nDef/Adv\n-\n2019\n0\n0\n0\n46\nMedium\nhttps://medium.com/faun/devops-automation-an\nd-iac-c007c3c0d172\n[S24]\nBlog\nDef/Featur\nes/Adv\n-\n2018\n-\n-\n-\n-\nRisk Focus",
+      "char_count": 498
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 7,
+      "text": "https://www.linkedin.com/pulse/infrastructure-co\nde-driving-software-delivery-oded-nahum\n[S25]\nBlog\nDef/Featur\nes\nAdv\n-\n2017\n1\n0\n0\n-\nTasktop\nTechnologies\nhttps://www.tasktop.com/blog/software-defined-it-aut\nomation-using-infrastructure-as-code/\n[S26]\nBlog\nDef/Featur\ne/Best\nAdv/Chall\nenges\n-\n2018\n-\n-\n-\n-\nNetwork\nComputing\nhttps://www.networkcomputing.com/networking/i\nntroduction-infrastructure-code",
+      "char_count": 400
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 0,
+      "text": "[S27]\nBlog\nBest\n-\n2018\n-\n-\n-\n-\nOpenCredo\nhttps://opencredo.com/blogs/self-testing-infrastructur\ne-as-code/\n[S28]\nSlides\nDef/Bad/B\nest\n-\n2015\n-\n-\n-\n-\nSlideShare\nhttps://www.slideshare.net/aestasit/patterns-for-infra\nstructureascode\n[S29]\nArticle\nBad\n-\n2018\n2\n0\n0\n15\nDZone\nhttps://dzone.com/articles/eleven-continuous-deliver\ny-anti-patterns\n[S30]\nBlog\nBest/Bad\n-\n2017\n5\n0\n5\n483\nHacker Noon\nhttps://hackernoon.com/configuration-management-i\ns-an-antipattern-e677e34be64c#.pjuxtl98h\n[S31]\nBlog\nBad/Best\n-\n-\n-\n-\n-\n-",
+      "char_count": 511
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 1,
+      "text": "Qualysoft\nhttps://www.qualysoft.com/en/blog/introduction-part-\n1-cicd-antipatterns\n[S32]\nBlog\nFeatures/\nDef\nBest\n-\n2018\n0\n0\n0\n-\nPythian Group\nhttps://blog.pythian.com/look-current-infrastructure-c\node-trends/\n[S33]\nSlides\nBad\nPuppet 2017\n-\n-\n-\n-\nGitHub\nhttps://github.com/beezly/puppet-antipatterns-presen\ntation\n[S34]\nBlog\nBad\nPuppet 2016\n0\n0\n0\n0\npysysops\nhttps://www.pysysops.com/2016/11/10/1123-Puppet-\nAnti-Patterns.html\n[S35]\nBlog\nBest\nPuppet 2016\n0\n0\n0\n0\nblog.danzil.io",
+      "char_count": 475
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 2,
+      "text": "http://blog.danzil.io/2016/05/20/puppet-design-patter\nns-factory.html\n[S36]\nBlog\nBest\nPuppet 2014\n2\n1\n1\n0\ngarylarizza\nhttp://garylarizza.com/blog/2014/02/17/puppet-workfl\now-part-1/\n[S37]\nSlides\nBest/Bad\nPuppet 2016\n0\n0\n0\n3\nSlideShare\nhttps://www.slideshare.net/DavidDanzilio/puppet-des\nign-patterns\n[S38]\nDoc\nBest/Bad\nPuppet 2018\n-\n-\n-\n-\nGitHub\nhttps://github.com/puppetlabs/best-practices\n[S39]\nSlides\nBest\nPuppet 2016\n0\n0\n0\n2\nSlideShare\nhttps://www.slideshare.net/PuppetLabs/puppetconf-2",
+      "char_count": 490
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 3,
+      "text": "016-puppet-best-practices-roles-profiles-gary-larizza\n-puppet\n[S40]\nBlog\nBest/Bad\nChef\n2017\n0\n0\n0\n2\nChef\nhttps://blog.chef.io/chef-101-the-road-to-best-practic\nes/\n[S41]\nDoc\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nGitHub\nhttps://github.com/pulseenergy/chef-style-guide\n[S42]\nBlog\nBest/Bad\nChef\n2015\n5\n0\n0\n19\nLinkedIn\nhttps://www.linkedin.com/pulse/chef-workflows-patter\nns-anti-patterns-virendra-bhalothia\n[S43]\nSlides\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nSlideShare\nhttps://www.slideshare.net/EricKrupnik/chef-cookboo",
+      "char_count": 495
+    },
+    {
+      "parent_idx": 1,
+      "child_idx": 4,
+      "text": "k-design-patterns",
+      "char_count": 17
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 0,
+      "text": "[S44]\nBlog\nBest\nChef\n2015\n0\n0\n0\n0\nRagnarson\nhttps://blog.ragnarson.com/2015/06/01/chef-best-pra\nctices.html\n[S45]\nArticle\nBest/Chall\nenges\nChef\n2017\n0\n0\n0\n4\nMedium\nhttps://medium.com/slalom-technology/testing-your-c\nhef-code-its-all-about-confidence-fd4b9d969a7e\n[S46]\nDoc\nBest\nAnsibl\ne\n2019\n-\n-\n-\n-\nAnsible\nhttps://docs.ansible.com/ansible/2.8/user_guide/play\nbooks_best_practices.html\n[S47]\nBlog\nBad\nAnsibl\ne\n2015\n-\n-\n-\n-\nGitHub\nhttps://leucos.github.io/ansible-files-layout\n[S48]\nBlog\nBest/Feat\nures\nAnsibl\ne",
+      "char_count": 511
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 1,
+      "text": "2016\n-\n-\n-\n-\nAnsible\nhttps://www.ansible.com/blog/ansible-best-practices-\nessentials\n[S49]\nBlog\nBest\nAnsibl\ne\n2018\n-\n-\n-\n-\nNew Relic\nSoftware\nhttps://blog.newrelic.com/engineering/ansible-best-pr\nactices-guide/\n[S50]\nSlides\nBest/Bad\nAnsibl\ne\n2017\n0\n0\n0\n4\nSlideShare\nhttps://www.slideshare.net/jtyr/best-practices-for-ansi\nble-roles-development\n[S51]\nBlog\nBest/Bad\nAnsibl\ne\n2018\n2\n0\n1\n-\nT-Systems\nhttps://blog.t-systems-mms.com/tech-insights/ansible\n-best-practices\n[S52]\nBlog\nBest\nAnsibl\ne\n2018\n0\n0\n0\n-",
+      "char_count": 502
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 2,
+      "text": "Wordpress\nhttps://mydbops.wordpress.com/2018/04/07/ansible-\nbest-practices/\n[S53]\nTutorial\nBest\nAnsibl\ne\n2017\n-\n-\n-\n-\nGitHub\nhttps://github.com/enginyoyen/ansible-best-practises\n[S54]\nBlog\nBest/Feat\nures\nAnsibl\ne\n2018\n-\n-\n-\n-\njuliosblog\nhttps://juliosblog.com/ansible-and-ansible-tower-best\n-practices-from-the-field/\n[S55]\nArticle\nBest\nAnsibl\ne\n2018\n-\n-\n-\n-\nInfinityPP.com\nhttps://www.infinitypp.com/ansible/best-practices/\n[S56]\nBlog\nBest\nAnsibl\ne\n2017\n1\n0\n0\n0\nOzNetNerd",
+      "char_count": 472
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 3,
+      "text": "https://oznetnerd.com/2017/04/09/anatomy-ansible-p\nlaybook/\n[S57]\nBlog\nBest/Bad\nAnsibl\ne\n2017\n2\n0\n0\n0\nAndreas Sommer\nhttps://andidog.de/blog/2017-04-24-ansible-best-pra\nctices\n[S58]\nBlog\nBest/Bad\nPuppet 2017\n-\n-\n-\n-\nPuppet\nhttps://puppet.com/blog/hiera-data-and-puppet-code-\nyour-path-right-data-decisions/\n[S59]\nBlog\nAdv/Best\nFeatures\n-\n2014\n0\n0\n0\n-\nDevOps\nhttps://devops.com/dark-side-infrastructure-code/\n[S60]\nSlides\nDef/Featur\ne\n-\n2013\n-\n-\n-\n-\nOWASP\nhttps://owasp.org/www-pdf-archive/8-Secure_infrastr",
+      "char_count": 506
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 4,
+      "text": "ucture_as_code_-_How_I_built_w3af.org_-_v0.4.pdf",
+      "char_count": 48
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 5,
+      "text": "Challenge\ns/Best\n[S61]\nBlog\nBest/Feat\nures\nPuppet 2015\n0\n1\n1\n-\nDevOps\nhttps://devops.com/puppet-best-practices/\n[S62]\nBlog\nBest\nPuppet 2013\n0\n0\n0\n-\nRadiant3\nProductions\nhttp://blog.radiant3.ca/2013/09/17/a-few-puppet-b\nest-practices/\n[S63]\nBlog\nBest/Bad\nChef\n2015\n-\n-\n-\n-\nChef\nhttps://github.com/chef/community-summits/wiki/Sea\nttle2015-Emerging-Anti-Patterns\n[S64]\nBlog\nBest\nPuppet 2013\n2\n-\n8\n-\nglennposton.com\nhttp://www.glennposton.com/posts/puppet_best_prac\ntices__environment_specific_configs\n[S65]\nBlog",
+      "char_count": 508
+    },
+    {
+      "parent_idx": 2,
+      "child_idx": 6,
+      "text": "Bad\nAnsibl\ne\n2018\nOteemo\nhttps://oteemo.com/organizing-ansible/\n[S66]\nDoc\nBest/Bad\nChef\n2019\nChef.io\nhttps://docs.chef.io/ruby/#patterns-to-follow\n[S67]\nDoc\nBest/Bad\nPuppet 2019\nPuppet.com\nhttps://puppet.com/docs/puppet/7.4/style_guide.html",
+      "char_count": 240
+    }
+  ]
+}

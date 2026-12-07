@@ -1,173 +1,164 @@
-# Ansible-Specific Atomic Practices from ISTGrayIAC
+# Ansible Practices — Current Documentation Edition
 
-Extracted from *Best_Bad Practices Taxonomies Tables.pdf* and *Atomic Best_Bad Practices With Extracts From Sources.pdf*.
+Verified 2 December 2026 against the current official Ansible documentation (`docs.ansible.com/projects/ansible/latest`, via Context7 libraries `/websites/ansible_projects_ansible` and `/ansible/ansible`), the ansible-lint documentation, the ansible-core 2.19 and 2.20 porting guides, and current practitioner and engineering sources. This is the skill's canonical practice catalogue. Verification history and rationale live in `verification-background.md`; the verbatim verification documents live in `sources/`.
 
-Source IDs (S46–S57) are Ansible-specific sources from the Source Table.
+## Status Legend
 
----
+| Status | Meaning |
+| --- | --- |
+| Confirmed | Validated by the current documentation |
+| Updated | Still valid, but details or syntax changed |
+| New | Current guidance with no legacy equivalent |
+| Deprecated | Legacy guidance invalidated by current releases |
+| Disputed | Conflicts with official guidance; treat as opinion |
 
-## BP1: Write IaC for People, Not Computers
+## 1. Project and Layout
 
-### Name tasks (10 sources)
-**Sources:** S48, S50, S55, S52, S51, S57, S46, S53, S54
-- **S48** (Ansible.com, 2018): "It is possible to leave off the 'name' for a given task, though it is recommended to provide a description about why something is being done instead. This name is shown when the playbook is run"
-- **S50** (SlideShare, 2017): "Always name your plays and tasks. Adding a name with a human meaningful description better communicates the intent to users when running a play."
-- **S55** (InfinityPP.com, 2018): "A Task name should indicate its purpose very clearly. If someone else runs our playbook, the name needs to indicate the purpose and the action of the task very clearly to the End Users."
-- **S51** (New Relic, 2018): "Try to be expressive when writing task names. Include as much information as necessary. A good way to do this is to use variables in your task names."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Version control | Keep playbooks, roles, inventory, and variable files in git or another VCS, with meaningful commit messages, to preserve an audit trail of infrastructure changes. | Confirmed |
+| Standard project layout | Separate inventory per environment, `group_vars/` and `host_vars/` directories, a master `site.yml`, and top-level playbooks per tier. Alternative layout for larger environments: `inventories/production/`, `inventories/staging/`, each holding that environment's hosts and `group_vars`/`host_vars` for total separation of inventory variables. | Confirmed |
+| Standard role structure | `tasks/`, `handlers/`, `templates/`, `files/`, `vars/`, `defaults/`, `meta/` (at least one required, each with a `main.yml` entry point), plus optional `library/`, `module_utils/`, and plugin directories. `ansible-galaxy init` generates the documented layout including `README.md` and `tests/`. | Confirmed |
+| Semantic versioning | Applies to Galaxy content; Git tags matching the Semantic Version format import as installable versions. Pin at install time, for example `ansible-galaxy role install geerlingguy.apache,3.2.0`. | Confirmed |
+| Run ansible-lint before execution | ansible-lint encodes community best practices as tiered rule profiles with automatic fixes and editor integration; wire it into CI and pre-commit (Red Hat CoP `automation-good-practices` ships hooks). | New |
+| Use collections and FQCN | Reference every module by fully qualified collection name, for example `ansible.builtin.copy`, to avoid ambiguity and conflicts; ansible-lint's `fqcn` rule enforces it. ansible-core ships only `ansible.builtin` — everything else lives in collections. | New |
 
-### Use variables in task names (1 source)
-**Sources:** S51
-- **S51**: "For example if you want to determine the host a task is currently running against, you can include a variable in your task name."
+## 2. Playbook
 
-### Omit superfluous information in task names (1 source)
-**Sources:** S51
-- **S51**: "On the other hand, do not include superfluous information in the task name. For example, the module name is already shown in the output, so there is no need to repeat it in the task name."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Separate top-level playbooks by tier | Keep `site.yml` short by importing tier playbooks (`webservers.yml`) with `ansible.builtin.import_playbook`; run the whole infrastructure or a subset explicitly. Bare `include:` has been removed. | Updated |
+| Separate configuration from deployment | Keep OS configuration in separate playbooks from application deployment; use situational plays for rollouts. Playbooks orchestrate roles; business logic belongs in roles, filters, or plugins. | Confirmed |
+| Use block, rescue, and always | Blocks group tasks logically; `rescue` runs on task error; `always` runs regardless — structured error handling instead of blanket `ignore_errors`. Use `any_errors_fatal` where a partial rollout must not continue. | New |
+| Use check mode for dry runs | `check_mode` avoids changes on the target and reports what would have been done; run playbooks in check mode before applying. | New |
+| Use serial for rolling updates | Control how many machines in a batch are updated at once when updating a webserver farm. | Confirmed |
+| Avoid `state: latest` | ansible-lint rule 403 flags package installs with `latest`; pin package versions in production playbooks. | New |
+| Use module_defaults | Apply shared parameter defaults to a group of tasks, reducing repetition without hardcoding values in each task. | New |
+| Use tags for execution control | Tags control and debug play execution; tag `pre_tasks`, `post_tasks`, and role dependencies too, since they are subject to tag filtering. Do not use tags for control flow or conditional logic. | Confirmed |
+| Keep it simple | Do not combine every Ansible feature at once; if something feels complicated, it probably is — simplify it. | Confirmed |
 
-### Name variables consistently (2 sources)
-**Sources:** S48, S50
-- **S48**: "Use a consistent naming convention for variables throughout your playbooks and roles."
-- **S50**: "Name variables consistently across all roles and playbooks."
+## 3. Role
 
-### Prefix variables with context (8 sources)
-**Sources:** S48, S50, S55, S52, S51, S57, S46, S53
-- **S48**: "Prefix variables with the role or component they belong to (e.g., `mysql_root_password`, `apache_port`)."
-- **S50**: "Use prefixes like `app_`, `db_`, `web_` to indicate the scope of the variable."
-- **S55**: "Variable names should be prefixed with their role name to avoid conflicts."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Use roles to group related tasks | Roles load tasks, handlers, variables, and dependencies automatically; the official documentation is emphatic that roles should be used. Split responsibilities into well-parameterized roles rather than one role installing multiple services (one role for nginx, another for php-fpm). Wrapper roles adjust variables of, and add tasks on top of, other roles. | Confirmed |
+| Handler namespacing in roles | Role handlers are inserted into global play scope; notify a role handler as `role_name : handler_name` to avoid conflicts. Handlers notified within the roles section are flushed at the end of the tasks section. | New |
+| One responsibility per role | Dependencies, not accretion, compose stacks. Avoid kitchen-sink "common" roles: the catch-all common role becomes the role nobody dares to change; split cross-cutting configuration into small, purpose-specific roles (minority practitioner view that refines, rather than overturns, the use-roles principle). | New |
+| Test roles in emulated environments | Molecule is the current community-standard harness for roles and collections, run in CI. Use containers across distributions; use VMs for low-level actions such as kernel parameters and bootloader settings. | Updated |
+| Maintain role metadata | `meta/main.yml` carries role dependencies and optional Galaxy metadata (required for Galaxy upload, not for play use); keep a `README.md` per role explaining purpose, variables, dependencies, and example usage. | Confirmed |
 
-### Minimal Consistent quoting (2 sources)
-**Sources:** S55, S53
-- **S55**: "Decide for one quoting style and use it consistently: double quotes (`dest: "/etc/some.conf"`), single quotes (`dest: '/etc/some.conf'`) plus decision if you quote things that don't need it (`dest: /etc/some.conf`). Keep in mind that `dest: {{ var }}` is not possible (must be quoted), and that `mode: 0755` (chmod) will give an unexpected result (no octal number support)."
+## 4. Task and Handler
 
----
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Always name plays, tasks, and blocks | Names are optional but extremely useful; Ansible shows the name of each named entity in output, and names support `--start-at-task` and targeted runs. Use variables in task names for context; omit superfluous text (the module name is already shown). | Confirmed |
+| Always mention the state | The `state` parameter is optional for many modules but should always be present (`state: present`) to make intent explicit. | Confirmed |
+| Quote file modes or use symbolic modes | Modes are octal: quote the string (`mode: '0644'`) or use a symbolic mode (`u=rw,g=r,o=r`); `preserve` is also supported. An unquoted decimal value produces wrong permissions (CVE-2020-1736 background), and a leading zero is documented as unreliable in loops and some other circumstances. Specifying `mode` is the best way to ensure correct permissions on created files. | Updated |
+| Do not swallow failures with ignore_errors | `ignore_errors` suppresses all errors, including unexpected ones, and risks leaving hosts broken. Assert expected outcomes with `failed_when` and `changed_when` instead. | Confirmed |
+| Handle errors with built-in keywords | `failed_when` overrides a task's failed status; `changed_when` overrides its changed status; `block`/`rescue`/`always` provide structured error handling. When `failed_when` suppresses an error in ansible-core 2.20 and later, the registered result's `exception` key is renamed `failed_when_suppressed_exception`. | Updated |
+| Use handlers for service restarts | Handlers run at the end of a play and only when notified by tasks reporting `changed`; notifications are buffered until flushed, so idempotent re-runs do not restart services. Do not restart services inline. Use `listen` groups rather than chaining handlers that notify each other; `flush_handlers` forces immediate execution. | Updated |
+| Verify service state after tasks | Verify that a started service actually works, for example by registering an `ansible.builtin.uri` result and evaluating it with `failed_when`, or with `wait_for`. | Confirmed |
+| Use no_log for sensitive output | `no_log: true` prevents task results — arguments, return values, and loop results — from being logged. | Confirmed |
+| Access facts through the ansible_facts dictionary | Prefer `ansible_facts['distribution']` over injected variables such as `ansible_distribution`. `INJECT_FACTS_AS_VARS` is deprecated in ansible-core 2.20 and its default changes to `False` in 2.24, at which point injected access stops working. | New |
+| Use become only where necessary | Apply privilege escalation at the narrowest scope needed (task or block), not globally. The legacy `sudo`/`sudo_user` keywords are superseded by `become`/`become_user`. | Updated |
+| Use group_by for OS variance | Create dynamic groups keyed on the operating system, then target those groups in subsequent plays. Reference the fact through `ansible_facts['distribution']`, not an injected variable. | Updated |
 
-## BP2: Don't Repeat Yourself
+## 5. Module
 
-### Decompose top-level playbooks by their roles (1 source)
-**Sources:** S22
-- **S22**: "Break down large playbooks into smaller, focused roles. Each role should have a single responsibility."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Prefer task-specific modules over command modules | `command`, `shell`, `raw`, and `script` are catch-alls with no desired-state logic; use them sparingly and as a last resort. The shell module's own documentation directs writers to `ansible.builtin.command` unless shell is explicitly required. Task-specific modules are idempotent and often OS-agnostic. | Confirmed |
+| Use FQCN for every module reference | Fully qualified collection names ensure an action uses code from the correct namespace, avoiding ambiguity and conflicts. | New |
+| Restore idempotency in command tasks | When command modules are unavoidable, register results and use `changed_when`, `failed_when`, or the `creates` parameter so tasks report status accurately. Non-idempotent roles that report `changed` on every run make handler notifications fire spuriously and defeat check mode. | Confirmed |
+| Manage whole files rather than patching lines | Prefer `template` or `copy` over `lineinfile` or `blockinfile` for files wholly owned by automation; use the `ansible_managed` variable in templates to mark ownership. Default preference, not a prohibition: `lineinfile` remains idiomatic for single lines with anchored regexes, and `blockinfile` for marked blocks. | Confirmed |
+| Preserve file times where change reporting matters | The documented idempotent pattern is `state: touch` with `modification_time: preserve` and `access_time: preserve`. | New |
+| Never interpolate unsanitized variables into shell or command | Sanitize any variable passed to `shell` with the `quote` filter to prevent injection. | Confirmed |
 
-### Separate infrastructure configuration from application deployment (1 source)
-**Sources:** S18
-- **S18**: "Keep infrastructure provisioning (servers, networks, load balancers) separate from application deployment (code, configs, services)."
+## 6. Variable
 
-### Use tags only for speeding and debugging play execution (1 source)
-**Sources:** S47
-- **S47**: "Tags should only be used for speeding up play execution (--tags) or debugging (--skip-tags). Do not use tags for control flow or conditional logic."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Prefix variables with role context | Role variables should be prefixed with the role name (for example `mysql_database_name`) because Ansible has no namespace scoping for role variables. Name variables consistently across roles and playbooks. | Confirmed |
+| Group variables logically | Use `group_vars/` and `host_vars/` per environment; per-role files such as `group_vars/webservers/nginx.yml` load automatically. Avoid per-host variables unless needed; avoid `hash_behavior: merge`. | Confirmed |
+| Use the defaults/vars precedence split | Keep overridable, low-precedence values in `roles/x/defaults/main.yml` (overridable by inventory or command line) and fixed, high-precedence values in `roles/x/vars/main.yml`, rather than hardcoding values in tasks — a change then touches exactly one location. | Confirmed |
+| Indirect sensitive variables through vault | In `group_vars/`, create a vars file and a vault file; sensitive values live only in the vault file, prefixed `vault_`, while the vars file references the `vault_` variables. This keeps grep usable on unencrypted files. | Confirmed |
+| Use templates for configuration files | Use `.j2` templates rather than embedded strings; use consistent YAML quoting (remember `dest: "{{ var }}"` must be quoted). | Confirmed |
 
-### Use Ansible Galaxy to find and share Roles (5 sources)
-**Sources:** S48, S50, S55, S52, S51
-- **S48**: "Before writing a role from scratch, check Ansible Galaxy for existing roles that solve your problem."
-- **S50**: "Share your roles on Ansible Galaxy to contribute back to the community."
-- **S55**: "Use `ansible-galaxy init` to create standardized role structure."
+## 7. Inventory
 
----
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Use a different inventory per environment | Separate inventory files for staging and production, selected with `-i`, prevent accidental cross-environment targeting. | Confirmed |
+| Group hosts by role and location | Define groups by host purpose (webservers, dbservers) and by geography or datacenter, using group children for aggregation. | Confirmed |
+| Use dynamic inventory plugins | Inventory plugins such as `amazon.aws.aws_ec2` discover hosts automatically; tag-based groups load matching group variables automatically. Do not manage cloud inventory in static files or legacy dynamic inventory scripts. | Updated |
 
-## BP3: Let the IaC Tools Do the Work
+## 8. Security and Secrets
 
-*(Mostly language-agnostic; Ansible-specific entries limited)*
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Encrypt sensitive data with ansible-vault | Vault-encrypt secret-bearing variable files, strings, and variables; keep the vault password out of version control. | Confirmed |
+| Use secret providers | The vault password can be supplied by an executable script (`ScriptVaultSecret`); the newest ansible-core releases also support secret input files — YAML files or executables whose declared secrets are automatically registered and masked from all Ansible output. | New |
+| Never commit vault passwords or plaintext secrets | Vault password files must remain outside the repository. | Confirmed |
 
-### Configuration Discovery (1 source)
-**Sources:** S54
-- **S54**: "Use `setup` module / `gather_facts` to discover system configuration instead of hardcoding values."
+## 9. Testing and Validation
 
-### Environment Template (2 sources)
-**Sources:** S54, S51
-- **S54**: "Use Jinja2 templates for configuration files that vary by environment."
-- **S51**: "Template files should be in `templates/` directory with `.j2` extension."
+| Practice | Current guidance | Status |
+| --- | --- | --- |
+| Test roles with Molecule | The community-standard test harness for roles and collections, run in CI across distributions (containers) and for low-level actions (VMs). | Updated |
+| Validate content against ansible-core 2.19 templating changes | ansible-core 2.19 introduced significant templating changes that surface previously undetected problematic behaviors; validate playbooks and roles before upgrading. | New |
+| Run ansible-lint and yamllint | Mechanical style enforcement with tiered profiles and automatic fixes; wire into CI and pre-commit hooks. | New |
+| Target supported Python versions | ansible-core 2.20 requires Python 3.12+ on the control node and Python 3.9+ on managed nodes. | New |
 
----
+## 10. Bad Practices (current view)
 
-## BP4: Make Incremental Changes
+| Bad practice | Current view | Status |
+| --- | --- | --- |
+| Overuse of shell, command, raw, and script | Still the canonical anti-pattern; prefer modules with desired-state semantics and make command tasks explicitly idempotent. | Confirmed |
+| Unquoted or decimal file modes | Quote the octal string, use a leading-zero octal value, or use a symbolic mode; unquoted decimals are the hazard. | Updated |
+| Bare include statements | Removed syntax; use `ansible.builtin.import_playbook`, `include_tasks`, or `import_tasks`. | Deprecated |
+| Package installs with `state: latest` | Flagged by ansible-lint rule 403; unpinned package versions are not reproducible. | New |
+| One-size-fits-all playbook | Split playbooks into logically related parts; tier playbooks keep deployments fast and targeted. | Confirmed |
+| Multiple responsibilities in a single role | A role should do one thing; dependencies, not accretion, compose stacks. | Confirmed |
+| Kitchen-sink common roles | The catch-all common role becomes the role nobody dares to change; split cross-cutting configuration into small, purpose-specific roles. | New |
+| Business logic in playbooks | Playbooks should orchestrate roles; logic belongs in roles, filters, or plugins. | Confirmed |
+| Restarting services without handlers | Inline restarts defeat handler batching and idempotency guarantees. | Confirmed |
+| Chaining handlers | Handlers notifying handlers are brittle; the `listen` keyword groups handlers that should run together. | Updated |
+| Blanket ignore_errors | Obscures real failures; use `failed_when` and `block`/`rescue` instead. | Confirmed |
+| Hardcoded variables and secrets in code | Values buried in tasks bypass variable precedence and cannot be overridden per environment; secrets outside ansible-vault are stored in plaintext. Use the vault_ indirection pattern. | Confirmed |
+| Missing no_log on sensitive parameters | Task parameters appear in verbose logging output unless `no_log` is set — the documented information-disclosure control. | Confirmed |
+| Non-idempotent roles | Roles reporting `changed` on every run make handler notifications fire spuriously and defeat check mode. | Confirmed |
+| Fine-grained per-host variable sprawl | Use host variables only when necessary; avoid `hash_behavior: merge`. | Confirmed |
+| Injected fact variables | Accessing facts as bare top-level variables such as `ansible_distribution` is deprecated; use the `ansible_facts` dictionary. The injection default flips to off in ansible-core 2.24. | New |
+| Mixing YAML styles | Consistency remains best practice; ansible-lint and yamllint enforce uniform style mechanically. | Confirmed |
+| Using tags for control flow | Tags are for execution speed and debugging, not conditional logic. | Confirmed |
+| Overuse of comments | Disputed. Official guidance encourages generous use of whitespace and comments; descriptive task names and sparing, purposeful comments are the safe reading of both positions. | Disputed |
 
-### Incremental Configuration (1 source)
-**Sources:** S28
-- **S28**: "Many packages will already be on the system in their default state. Instead of duplicating the default state in your code, you can only define an incremental change."
+## 11. Migration and Compatibility Gates
 
-### Configuration Data Source (1 source)
-**Sources:** S28
-- **S28**: "Keep configuration data (e.g., user names, server IPs) in a suitable data storage (database). Useful when number of managed items exceeds certain amount."
+- **ansible-core 2.19** — significant templating changes surface previously undetected problems. Run a validation pass on existing playbooks and roles before upgrading.
+- **ansible-core 2.20** — requires Python 3.12+ on the control node and 3.9+ on managed nodes; `INJECT_FACTS_AS_VARS` deprecated; `failed_when`-suppressed exceptions are recorded under `failed_when_suppressed_exception` instead of `exception`.
+- **ansible-core 2.24** — `INJECT_FACTS_AS_VARS` default changes to `False`; injected fact-variable access stops working. Audit for `ansible_distribution`-style access beforehand.
+- **Documentation relocation** — maintained entry point: `docs.ansible.com/projects/ansible/latest/`, with a community migration to Read the Docs underway; legacy `docs.ansible.com/ansible/2.8/...` URLs are unmaintained archives. Legacy best-practices text is preserved at `ansible-doc.readthedocs.io`.
+- **Module ecosystem** — ansible-core ships only `ansible.builtin`; all other functionality lives in collections referenced by FQCN. Pre-collections "batteries-included" claims no longer apply.
 
----
+## 12. Verified Current Sources
 
-## BP5: Prevent Avoidable Mistakes
+| ID | Source |
+| --- | --- |
+| C1 | Context7 mirror of current Ansible project documentation (`/websites/ansible_projects_ansible`) |
+| C2 | Context7 mirror of ansible-core source and module docs (`/ansible/ansible`) |
+| D1 | Ansible Best Practices (Read the Docs edition) — `ansible-doc.readthedocs.io/en/latest/rst/playbooks_best_practices.html` |
+| D2 | Ansible Community Documentation, General tips — `docs.ansible.com/projects/ansible/latest/tips_tricks/ansible_tips_tricks.html` |
+| D3 | Ansible Community Documentation, Roles — `docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_reuse_roles.html` |
+| D4 | Ansible Community Documentation, Handlers — `docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_handlers.html` |
+| D5 | Ansible Community Documentation, playbook guide — `docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html` |
+| D6 | Ansible Galaxy Developer Guide — `docs.ansible.com/projects/ansible/latest/galaxy/dev_guide.html` |
+| D7 | ansible-lint fqcn rule — `docs.ansible.com/projects/lint/rules/fqcn/` |
+| D8 | ansible-lint overview — `ansible.github.io/vscode-ansible/python-tools/ansible-lint/` |
+| D9 | ansible-core 2.20 Porting Guide — `docs.ansible.com/projects/ansible-core/devel/porting_guides/porting_guide_core_2.20.html` |
+| D10 | ansible-core 2.19 Porting Guide — `docs.ansible.com/projects/ansible-core/2.20/porting_guides/porting_guide_core_2.19.html` |
+| M1 | Practitioner essay, common roles considered harmful — `mcorbin.fr/pages/ansible-common` |
+| M2 | Red Hat CoP automation-good-practices — `github.com/redhat-cop/automation-good-practices` |
+| M3 | telekom-mms/ansible-bad-and-good-practices — `github.com/telekom-mms/ansible-bad-and-good-practices` |
 
-### Codify Everything (4 sources)
-**Sources:** S22, S9, S8, S14
-- **S22**: "All infrastructure specifications should be explicitly coded in the configuration files, which act as the single source of truth."
-- **S14**: "Seamless deployment of the infrastructure solely based on the configuration files. No manual adjustments should be needed (ideally)."
-
-### Versioning Everything (16 sources)
-**Sources:** S14, S29, S22, S4, S6, S7, S13, S61, S19, S23, S26, S27, S28, S32, S33, S8
-- **S14**: "These configuration files will be version-controlled. Because all configuration details are written in code, any changes to the codebase can be managed, tracked, and reconciled."
-- **S28**: "Code branching and merging best practices - increase developer collaboration and ensure that updates to your IaC code are properly managed."
-- **S22**: "Pull Request (PR) reviews. Every single configuration, documentation, test case and script needs to be checked-in."
-
-### Immutable Infrastructure (5 sources)
-**Sources:** S21, S31, S22, S10, S28
-- **S21**: "In order to make any update or fix the software, new servers built from the base image with the modifications are deployed and the old servers are deprovisioned."
-- **S22**: "No more one-offs and configuration drift."
-
-### Idempotence (Ansible-specific: 2 sources)
-**Sources:** S57, S49
-- **S57**: "Don't skip tasks. Do not use non-idempotent modules (e.g., `command`, `shell` without `creates`/`removes`)."
-- **S49**: "Use declarative modules (apt, yum, service, copy, template) instead of shell/command when possible."
-
-### Vaults for Storing Secrets (3 sources)
-**Sources:** S50, S54, S57
-- **S50**: "The more you use Ansible, more tasks become automated. You will reach a point, that things such as SSL configuration, database passwords needs to be automated. This is where Ansible provides the vault module so you could safely save these data and automate it without any risks."
-- **S54**: "Vault lets you encrypt important data that can be safely saved in your version control system or transfer to another system."
-- **S57**: "It is most likely that you will have a password or certificates in your repository. It is not a good practice to put them in a repository as plain text. You can use ansible-vault to encrypt sensitive data."
-
----
-
-## BP6: Plan for Unavoidable Mistakes
-
-### Testing (12 sources total, 3 Ansible-specific)
-**Sources:** S28, S7, S9, S22, S6, S61, S27, S17
-- **S28**: "Test roles with Vagrant. You should be able to perform unit testing in each role in a CI model. A convenient way to test roles is by using containers. This will allow you to test the role across multiple distributions. Virtual machines are recommended to test roles when the role is performing low level actions like bootloader setting, kernel parameters, firewall settings."
-- **S50** (Ansible-specific): "Test Roles with an emulated environment (3). Test roles with Vagrant. Use containers. Virtual machines for low-level actions."
-- **S54**: "Use Molecule for role testing. Test across multiple distributions."
-- **S57**: "Do not ignore failed Tasks. Always test against the latest version of Ansible."
-
-### Use off-the-shelf testing libraries
-**Sources:** S47
-- **S47**: "Use tags debugging play execution. Use `ansible-lint` for static analysis."
-
-### Infrastructure Query Language (1 source)
-**Sources:** S28
-- **S28**: "Use Ansible's `debug` module and `ansible-inventory` for querying infrastructure state."
-
----
-
-## BP7: Document Little But Well
-
-### Code as Documentation
-**Sources:** S28, S48, S50, S55, S52, S51, S57, S46
-- **S48**: "Well-written playbooks with clear task names and comments serve as documentation."
-- **S50**: "README per role explaining purpose, variables, dependencies, and example usage."
-
----
-
-## BP8: Organize Repositories Well
-
-**Sources:** S28, S48, S50, S55, S52, S51, S57, S46
-- Standard role structure: `tasks/`, `handlers/`, `templates/`, `files/`, `vars/`, `defaults/`, `meta/`, `tests/`
-- Separate inventories per environment: `inventories/prod`, `inventories/staging`, `inventories/dev`
-- Use `group_vars/` and `host_vars/` for environment-specific variables
-
----
-
-## Bad Practices (Ansible-Relevant)
-
-From *Atomic Best_Bad Practices With Extracts From Sources.pdf*:
-
-- **Hardcoding secrets** — Plain text passwords in vars/files (S50, S54, S57)
-- **Ignoring task failures** — Using `ignore_errors: yes` without justification (S57)
-- **Non-idempotent modules** — `command`/`shell` without `creates`/`removes` (S57, S49)
-- **No task names** — Unnamed tasks make output unreadable (S48, S50, S55)
-- **Inconsistent variable naming** — No prefixes, mixed styles (S48, S50, S55, S52, S51, S57, S46, S53)
-- **Monolithic playbooks** — Not using roles (S22, S18)
-- **No version control** — Manual changes not tracked (S14, S22, S28)
-- **No testing** — Roles deployed without Molecule/Vagrant tests (S50, S54, S57)
-- **Inconsistent quoting** — Mixed single/double quotes, unquoted templates (S55, S53)
-- **Using tags for control flow** — Tags should only be for speed/debug (S47)
+Re-verify this catalogue against the latest documentation before the 2027 milestones.

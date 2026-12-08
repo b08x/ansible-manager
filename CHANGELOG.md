@@ -7,9 +7,14 @@
 - *(tools)* Define MCP-compatible tools and runtime variant maps
 - *(workflows)* Drive the discovery-gated 6-phase pipeline
 
+### 🐛 Bug Fixes
+
+- *(checker)* Complete seven-pattern reconciliation in docs and port checker
+
 ### 📚 Documentation
 
 - Record the old-to-new port map and agent usage
+- Generate CHANGELOG.md with git-cliff
 
 ### 🚜 Refactor
 

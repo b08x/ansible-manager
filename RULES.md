@@ -35,18 +35,6 @@
 - Real mutation runs (`ansible-playbook` without `--check`, firewall/system changes, EE builds affecting the host) are off-limits on the host workstation; they require an explicitly provided dev container or remote target.
 - Agent-side permission implications: file writes ask before mutating a project; destructive delegations (implementer, cleaner, hardener, builder are marked destructive in their source profiles) stay behind the phase gates and the commit approval handoff.
 
-## Hard Rules (operator constraints carried from the source pipeline)
-
-1. Delegate all phase work (restated — the orchestrator contract).
-2. Never auto-commit; the commit handoff requires the user's explicit request.
-3. Variable scoping as above; the project skill may tighten.
-4. Every role has `tasks/assert.yml`.
-5. One file, one owner.
-6. Idempotency guards carry force overrides.
-7. Atomic commits.
-8. Layer boundaries per project skill.
-9. Modularity budgets enforced phase by phase, included in every delegation brief.
-
 ## Git Discipline
 
 - Conventional commit format: `<emoji> <type>(<scope>): <imperative description>`; ✨ feat / 🐛 fix / ♻️ refactor / 🔧 chore / 📝 docs / ↩️ revert (see the `git-commit` skill for the full table).

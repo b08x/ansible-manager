@@ -39,13 +39,37 @@ Every change flows through discovery plus six gated phases; the orchestrator del
 |-------|-----------|------|------|
 | 0 | `ansible-scout` | Inventories the project, authors the project-conventions skill | Skill exists, reflects the repo, human reviewed |
 | 1 | `ansible-specifier` | Designs roles/playbooks: variable schema, tags, Gherkin criteria, task breakdown | Human approves design |
-| 2 | `ansible-implementer` | Writes production code per the 15 patterns | `--syntax-check`, `--tags assert --check`, `ansible-lint` pass |
+| 2 | `ansible-implementer` | Writes production code per the seven essential patterns | `--syntax-check`, `--tags assert --check`, `ansible-lint` pass |
 | 3 | `ansible-cleaner` | Refactors to patterns and modularity budgets, zero behavior change | Zero new violations; check mode still passes |
 | 4 | `ansible-hardener` | Adds `tasks/assert.yml`, idempotency force-overrides, layer-boundary checks | `--tags assert --check` passes |
 | 5 | `ansible-qa` | Runs the full suite from the project skill (lint, syntax, `--check --diff`, molecule, pre-commit, budgets) | All applicable checks pass |
 | 6 | `ansible-architect` | Audits patterns, scoping, dependency direction, blast radius; updates tracking docs | Zero violations; impact documented |
 
 Cross-cutting: `ansible-builder` handles execution-environment work (EE definitions, `ansible-builder create/build`, image verification) whenever it arises.
+
+### Entry phases and routing
+
+The full pipeline remains the default. A request may instead enter at a named phase — `discover`, `design`, `implement`, `clean`, `harden`, `verify`, `audit`, `builder` — and the orchestrator runs only that phase and its required downstream path (discovery runs first whenever the project skill is missing or stale; design approval gates implementation; QA's verdict gates audit). No kanban cards are created for phases outside the selected route. See `workflows/ansible-manager-pipeline.yaml` `routing:` for the exact paths and the gate conditions.
+
+### Context loading
+
+Default context is deliberately lean: the root loads orchestration policy only; each phase agent lists the concise skills it needs (`ansible-patterns-anti-patterns` index, `ist-gray-iac-ansible`, `sift-graph` for discovery/audit, `ansible-builder` for EE work), resolved through `agents/<name>/skills/` symlinks to the canonical `skills/`. `git-commit` loads only on an explicitly requested commit. The full 7-pattern catalog and the v1→v2 migration record live in `skills/ansible-patterns-anti-patterns/references/` and load on demand.
+
+## Model Routing Matrix
+
+Each agent manifest specifies a primary model (`antigravity-cli`), runtime fallbacks (`antigravity-cli` / `mistral-vibe` / `codex`), and deterministic generation constraints:
+
+| Agent | Role / Phase | `antigravity-cli` (Preferred / Fallback) | `mistral-vibe` Fallback | `codex` Fallback | Constraints (`temp` / `max_tokens`) |
+|-------|--------------|------------------------------------------|-------------------------|------------------|-------------------------------------|
+| `ansible-manager` | orchestrator | `Gemini 4 Hydrogen (High)` / `(Medium)` | `mistral-large-latest` | `gpt-6.2-astra` | `0.2` / `16384` |
+| `ansible-scout` | checker (phase-0) | `Gemini 4 Hydrogen (Low)` / `(Medium)` | `mistral-medium-latest` | `gpt-6.1-sol` | `0.1` / `8192` |
+| `ansible-specifier` | maker (phase-1) | `Gemini 4 Hydrogen (High)` / `(Medium)` | `mistral-large-latest` | `gpt-6.2-astra` | `0.2` / `16384` |
+| `ansible-implementer` | maker (phase-2) | `Gemini 4 Hydrogen (Medium)` / `(High)` | `codestral-latest` | `gpt-6.1-terra` | `0.1` / `16384` |
+| `ansible-cleaner` | maker (phase-3) | `Gemini 4 Hydrogen (Medium)` / `(High)` | `codestral-latest` | `gpt-6.1-terra` | `0.1` / `16384` |
+| `ansible-hardener` | maker (phase-4) | `Gemini 4 Hydrogen (Medium)` / `(High)` | `codestral-latest` | `gpt-6.1-terra` | `0.1` / `16384` |
+| `ansible-qa` | checker (phase-5) | `Gemini 4 Hydrogen (Low)` / `(Medium)` | `mistral-medium-latest` | `gpt-6.1-sol` | `0.0` / `8192` |
+| `ansible-architect` | auditor (phase-6) | `Gemini 4 Hydrogen (High)` / `(Medium)` | `mistral-large-latest` | `codex-auto-review` | `0.1` / `16384` |
+| `ansible-builder` | executor (cross-cutting) | `Gemini 4 Hydrogen (Medium)` / `(High)` | `codestral-latest` | `gpt-6.1-terra` | `0.1` / `12288` |
 
 Work is tracked on a trackboi kanban board whose columns mirror the pipeline. The orchestrator is the sole board writer: sub-agents report evidence in their replies, the orchestrator reproduces the gate command, and only then does a card move. Blockers pause every downstream card. An unreproducible sub-agent claim is a gate failure — one evidence-or-nothing re-delegation, then it goes to the user.
 

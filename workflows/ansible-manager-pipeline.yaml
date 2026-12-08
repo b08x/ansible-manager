@@ -12,6 +12,21 @@ inputs:
     type: string
     required: false
     description: "Path of the scout-authored project-conventions skill; when absent, discovery must run first"
+  - name: entry_phase
+    type: string
+    required: false
+    description: "Optional explicit entry phase: discover|design|implement|clean|harden|verify|audit|builder. Omitted = full pipeline. The orchestrator classifies the request when absent (see PROMPT.md decision order)."
+routing:
+  description: "Each route lists the steps that run. Discovery always runs first on any route when project_skill_path is absent or stale. Gate steps are blocking: a false/missing approval output stops the route before dependent steps."
+  full: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, verify, audit, reconcile]
+  discover: [discover, discovery_gate]
+  design: [discover, discovery_gate, specify, design_gate]
+  implement: [discover, discovery_gate, specify, design_gate, distill_cards, implement, reconcile]
+  clean: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, reconcile]
+  harden: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, reconcile]
+  verify: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, verify, reconcile]
+  audit: [full]
+  builder: []  # cross-cutting on-demand route: delegate ansible-builder directly, no pipeline steps
 steps:
   - id: discover
     action: "Inventory the target project, author the project-conventions skill, and report conventions, gaps, and the recommended entry phase"
@@ -25,9 +40,11 @@ steps:
       - ${{ steps.discover.outputs.project_skill != 'missing' }}
     outputs: [discovery_approved]
   - id: specify
-    action: "Translate the request into a role/playbook design with Tier 1/Tier 2 variable schema, tag and handler plans, data-driven firewall, distro strategy, Gherkin acceptance criteria, and a determined task breakdown"
+    action: "Translate the request into a role/playbook design with Tier 1/Tier 2 variable schema, tag and handler plans, distro strategy, Gherkin acceptance criteria, and a determined task breakdown"
     agent: ansible-specifier
     depends_on: [discovery_gate]
+    conditions:
+      - ${{ steps.discovery_gate.outputs.discovery_approved == true }}
     outputs: [design_document, acceptance_criteria, task_breakdown]
   - id: design_gate
     action: "Gate check — the design document is complete, criteria testable, budgets respected, and the human has reviewed and approved it"
@@ -40,6 +57,8 @@ steps:
     action: "Distill the determined task breakdown into kanban cards (one card per discrete task, columns mirroring the pipeline), then delegate cards as phase work"
     agent: ansible-manager
     depends_on: [design_gate]
+    conditions:
+      - ${{ steps.design_gate.outputs.design_approved == true }}
     outputs: [cards]
   - id: implement
     action: "Write production Ansible code per the approved design (dispatcher pattern, scoped variables, tags, backups, handlers, distro vars) and verify with syntax-check, assert --check, and lint"
@@ -47,7 +66,7 @@ steps:
     depends_on: [distill_cards]
     outputs: [implementation, verification_results]
   - id: clean
-    action: "Refactor against the 15 patterns and modularity budgets, eliminating duplication and violations while keeping behavior invariant"
+    action: "Refactor against the seven essential patterns and modularity budgets, eliminating duplication and violations while keeping behavior invariant"
     agent: ansible-cleaner
     depends_on: [implement]
     outputs: [refactor_report]
@@ -64,7 +83,7 @@ steps:
     conditions:
       - ${{ steps.harden.outputs.hardening_report != 'missing' }}
   - id: audit
-    action: "Audit the change against the 15 patterns, dependency direction, variable scoping, tag coverage, patch-boundaries; assess blast radius; update tracking documents when present"
+    action: "Audit the change against the seven essential patterns, dependency direction, variable scoping, tag coverage, patch-boundaries; assess blast radius; update tracking documents when present"
     agent: ansible-architect
     depends_on: [verify]
     conditions:
@@ -77,6 +96,7 @@ steps:
     outputs: [reconcile_report]
 error_handling:
   on_gate_failure: "Return the card to the responsible phase with specific feedback; re-delegate once with an evidence-or-nothing brief; a second failure or unreproducible claim stops the route and is escalated to the user"
+  on_approval_denied: "A false, missing, stale, or malformed discovery_approved/design_approved output blocks all dependent steps; stop the route and return the reason to the user — do not delegate downstream phases"
   on_blocker: "Pause every downstream card, comment the blocker on the card, and resolve it before anything downstream is delegated"
   on_stale_project_facts: "Route back to the discover step to refresh the project skill"
   on_unexpected_phase_finding: "If a later phase finds a problem from an earlier phase, route back to that phase"

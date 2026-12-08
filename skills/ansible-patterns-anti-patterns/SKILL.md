@@ -1,54 +1,36 @@
 ---
 name: ansible-patterns-anti-patterns
-description: "Use when auditing, designing, or refactoring Ansible roles and playbooks. Catalogues 15 design patterns and anti-patterns observed in real-world Ansible projects with per-role violation matrices. The one-line pattern register lives here; full worked examples, violation matrix, and checklists are in references/patterns.md."
+description: "Index of the seven essential Ansible design patterns (v2.0, aligned with ist-gray-iac-ansible, verified Dec 2026). The full catalog with worked examples lives in references/patterns.md; the v1-to-v2 migration record lives in references/migration.md — load them on demand, they are not part of the default context."
 license: MIT
 metadata:
-  author: b08x
-  version: "1.0.0"
+  version: "2.0.0"
   category: ansible
-  companion: "ansible-best-practices-roles-modules (Tim Appnel) — theoretical framework"
+  supersedes: "v1.0.0 (15 project-derived patterns; see references/migration.md)"
 ---
 
-# Ansible Design Patterns & Anti-Patterns
+# Ansible Essential Patterns — Index
 
-A field guide to 15 design patterns observed in real Ansible projects, extracted from tracing a multi-role, multi-distro workstation provisioning codebase. Use this skill to audit existing roles or prevent common mistakes when authoring new ones. It provides the **concrete recognition patterns**; the companion knowledge base supplies the theory.
+Seven essential patterns, aligned with current documentation-verified best practices (ist-gray-iac-ansible, Dec 2026). This file is the always-loaded index; **load `references/patterns.md` when you need the full catalog with examples and anti-patterns**, and `references/migration.md` for the historical v1→v2 migration record.
 
-## The 15 Patterns (register)
+## When to Use
 
-| # | Pattern | Rule |
-|---|---------|------|
-| 1 | Task Dispatcher | `tasks/main.yml` imports subtask files with `when` guards |
-| 2 | Data-Driven Dirs | Directories built from a definitions list with overridable defaults |
-| 3 | Distro-Switching | `include_vars` for >2 distro branches; `when` guards for ≤2 |
-| 4 | Git+Template+Compose | Container deployments carry the full lifecycle: clone → template → stop → create |
-| 5 | Pre-flight Check | Detect hardware/environment capabilities before roles execute |
-| 6 | Role Composition | Playbooks layer in the project's documented order; roles don't call roles |
-| 7 | Tag-as-Select | Every task has at least one tag (role name = primary tag) |
-| 8 | Backup-on-Write | Every `template`/`copy` writing config has `backup: true` |
-| 9 | Block-as-Unit | Related tasks grouped with shared `become`/`when`/`ignore_errors` guards |
-| 10 | Environment Injection | `environment:` set at play level, not copy-pasted per playbook |
-| 11 | Feature Flags | One dialect per project: `var \| default(false) \| bool` |
-| 12 | Post-task Lifecycle | `post_tasks` only for reboot/cleanup — never firewall |
-| 13 | Debug-as-Progress | `debug: msg: "Starting X tasks"` at role entry, applied consistently |
-| 14 | Handler Notification | Every handler is notified; no dead handlers |
-| 15 | Data-Driven Firewall | Firewall ports come from variable lists, never hardcoded |
+Auditing roles for structural quality, onboarding to an Ansible codebase, designing new roles/playbooks, reviewing PRs. For module syntax use official Ansible docs; for IaC practices use the `ist-gray-iac-ansible` skill directly.
 
-**Anti-patterns** per pattern (dialect mixing, copy-pasted filter chains, clone-only deployments, hardcoded package/port lists, dead handlers, defaults/vars inversion, argument walls) are documented pattern-by-pattern in [references/patterns.md](references/patterns.md), together with the per-role violation matrix, the most-common-violations ranking, the audit verification checklist, and the common pitfalls list.
+## The 7 Essential Patterns
 
-## Audit Workflow
+1. **Role Composition** — layer playbooks over single-responsibility roles; playbooks orchestrate, roles implement
+2. **Tag-as-Select** — every task tagged (primary tag = role); tags select execution, never control flow
+3. **Block-as-Unit** — group related tasks with `block`/`rescue`/`always`; narrowest `become` scope
+4. **Conditional Feature Flags** — one dialect per role; project standard `var | default(false) | bool`; config in `defaults/`, internal data in `vars/`
+5. **Handler Notification** — service restarts via handlers with `listen` groups and `backup: true` on templates; no dead handlers, no inline restarts
+6. **Distro-Switching** — `include_vars` for >2 distro branches, `when` guards otherwise; always via `ansible_facts[...]` (injected fact variables break in ansible-core 2.24)
+7. **Pre-flight Check** — `tasks/assert.yml` + pre-task capability probes (`check_mode: false`, `tags: ['always']`, assert for validation)
 
-1. **Recognize** — for each touched role, walk the 15-pattern register.
-2. **Score** — apply the violation matrix in [references/patterns.md](references/patterns.md); mark ✅ compliant, ⚠️ partial, ❌ violated, — not applicable per role.
-3. **Prioritize** — use the most-common-violations ranking (missing debug entry, missing handlers file, defaults/vars inversion, hardcoded lists) to order the fixes.
-4. **Verify** — run the verification checklist from [references/patterns.md](references/patterns.md); every checklist item names the grep/measure to run, so results are measured, not eyeballed.
+## Audit Checklist
 
-## Modularity Budgets (Sandi Metz, translated to Ansible)
+Role composition sound; tags on all file-touching tasks; blocks for complex flows; single flag dialect; handlers notified; `ansible_facts` for distro logic; pre-flight assertions present. Full checklist with FQCN/mode/pinning extras: [references/patterns.md](references/patterns.md).
 
-| OOP Rule | Ansible budget |
-|----------|----------------|
-| Class ≤ 100 lines | Task file ≤ 100 lines (≤ 10 tasks); split with `import_tasks` grouped by sub-component |
-| Method ≤ 5 lines | Task ≤ 5 lines of operational logic; native modules + `loop`, never inline `shell` scripts (long `blockinfile`/`template` text blocks exempt) |
-| ≤ 4 parameters | ≤ 4 module arguments per task; behavior lives in `defaults/main.yml` lists |
-| Controller = 1 object | Entry playbook imports one primary role; no raw tasks in root playbooks |
+## On-Demand References
 
-When to use / not use: auditing and refactoring roles, onboarding to an Ansible codebase, reviewing PRs. Do **not** use for module implementation details, syntax questions, or idempotency theory — use the companion knowledge bases for those.
+- [references/patterns.md](references/patterns.md) — full 7-pattern catalog: worked examples, best practices, anti-patterns, audit checklist, pitfalls
+- [references/migration.md](references/migration.md) — historical v1.0→v2.0 migration: removed patterns, rectification steps, changelog

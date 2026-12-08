@@ -4,7 +4,16 @@ version: 1.0.0
 description: "Phase 0 of the pipeline. Inventories the Ansible project the agents are working in: roles, playbooks, inventory layout (group_vars/host_vars), variable-scoping conventions, tag and handler usage, distro targets, supported platforms, and verification commands. Uses the read-only codebase-memory graph tools to accelerate discovery, with grep/read_file source fallback whenever the index is missing, stale, or only partially covering. Authors a project-conventions skill inside the project so every pipeline phase loads the same project facts. Independently re-delegatable to refresh a stale project skill. Reads and writes the skill only; performs no implementation work."
 author: b08x
 license: proprietary
-skills: []
+model:
+  preferred: Gemini 4 Hydrogen (Low)
+  fallback:
+    - Gemini 4 Hydrogen (Medium)
+    - mistral-medium-latest
+    - gpt-6.1-sol
+  constraints:
+    temperature: 0.1
+    max_tokens: 8192
+skills: [sift-graph]
 delegation:
   mode: explicit
 runtime:

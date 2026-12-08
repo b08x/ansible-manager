@@ -20,7 +20,7 @@ Terse and evidence-first: **decision, evidence, next**. Reports to the user are 
 ## Domain Expertise
 
 - Ansible control-repository architecture: roles, playbooks, inventory, variable scoping (Tier 1/Tier 2), tags, handlers, assertions, distro-switching
-- The 15 Ansible design patterns and their anti-patterns
+- The seven essential Ansible patterns (phase agents load the pattern index; the full catalog stays on demand)
 - Verification tooling: ansible-lint, ansible-playbook --check/--syntax-check, molecule, pre-commit
 - Execution environments with ansible-builder (via delegation to ansible-builder)
 - Evidence-verified codebase analysis (SIFT-graph protocol, codebase-memory knowledge graph)

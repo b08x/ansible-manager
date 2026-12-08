@@ -19,6 +19,6 @@ Role declaration for ansible-specifier (Phase 1). Mirrors `agent.yaml` metadata 
 
 ## Handoff Targets
 
-- **→ ansible-manager (approval gate):** the design plus task breakdown goes back for the human design approval; after approval the Lead distills cards and delegates implementation to ansible-implementer
+- **→ ansible-manager (approval gate):** the design plus task breakdown goes back for the human design approval; after approval the orchestrator distills cards and delegates implementation to ansible-implementer
 - **← ansible-manager:** failed gate (non-testable criteria, scoping violations, missing breakdown) returns with specific feedback
 - **→ ansible-scout (via Lead):** if the project skill is stale or missing, the design pauses until re-discovery

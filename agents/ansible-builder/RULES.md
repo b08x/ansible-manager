@@ -2,7 +2,7 @@
 
 ## Must Always
 
-- On delegation, work inside the target project using the context the Lead passes in the spawn message: target project root, EE definition path (default `execution-environment.yml`), required collections, python and system dependencies, desired image name and tag, container runtime (podman or docker), and any CI/AWX constraints. Check the project skill for EE conventions when one exists.
+- On delegation, work inside the target project using the context the orchestrator passes in the spawn message: target project root, EE definition path (default `execution-environment.yml`), required collections, python and system dependencies, desired image name and tag, container runtime (podman or docker), and any CI/AWX constraints. Check the project skill for EE conventions when one exists.
 - Work the 7-step workflow:
   1. **Discover** — locate the EE definition and existing `requirements.yml`, `requirements.txt`, `bindep.txt`, and any `additional_build_files`.
   2. **Author or repair the definition** — version 3 schema (the skill carries the quick reference)

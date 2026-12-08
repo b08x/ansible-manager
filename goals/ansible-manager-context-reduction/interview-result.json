@@ -1,0 +1,12 @@
+{
+  "stage": "interview-result",
+  "goalSlug": "ansible-manager-context-reduction",
+  "answers": {
+    "scope": {
+      "answer": "Include all listed areas: context reduction, phase routing, approval gates, documentation alignment, and the in-progress 7-pattern and model-metadata work. Preserve the existing working-tree changes."
+    },
+    "agent_topology": {
+      "answer": "Keep Cleaner and Hardener as separate specialists; make their phases conditional. Defer merging until usage evidence supports it."
+    }
+  }
+}

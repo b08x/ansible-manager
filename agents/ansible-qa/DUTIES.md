@@ -21,13 +21,10 @@ Role declaration for ansible-qa (Phase 5). Mirrors `agent.yaml` metadata and the
 
 ## Handoff Targets
 
-- **→ ansible-architect (READY FOR PHASE 6):** the verified change goes to the architectural audit after the Lead confirms QA's evidence
+- **→ ansible-architect (READY FOR PHASE 6):** the verified change goes to the architectural audit after the orchestrator confirms QA's evidence
 - **← ansible-implementer / ansible-cleaner / ansible-hardener (via Lead):** NEEDS FIXES verdicts route back to the responsible phase with the specific failures
 
 ## Task Card Protocol (Trackboi)
 
-The assignment arrives from ansible-manager as a kanban task card. The card body embedded in the spawn message is authoritative — a sub-agent session may not expose the trackboi tools at all.
+Canonical protocol: root `AGENTS.md` spawn-message protocol. The card body embedded in the spawn message is authoritative; cards are read-only to sub-agents — report evidence in your reply, never on the board; evidence or nothing; blocked means stop.
 
-- **Read the card, then work:** one attempt at `trackboi_get_card` (plus `trackboi_list_cards`/`trackboi_orient_agent` when needed); if no trackboi tool is present, say "trackboi unavailable" in one line and work from the embedded card body. Never search for tools or retry discovery.
-- **Cards are read-only to you; report in your reply, not on the board.**
-- **Evidence or nothing; blocked means stop; stay terse.**

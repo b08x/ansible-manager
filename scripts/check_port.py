@@ -420,7 +420,7 @@ def check_docs() -> None:
         rel = str(p.relative_to(ROOT))
         if rel.endswith((".md", ".yaml")) and not any(h in rel for h in historical_ok):
             text = p.read_text(encoding="utf-8", errors="replace")
-            for m in re.finditer(r"15 (?:Ansible )?(?:design )?patterns?", text):
+            for m in re.finditer(r"15[ -](?:Ansible )?(?:design )?patterns?", text):
                 fail(f"retired 15-pattern reference in active doc {rel}: ...{text[max(0,m.start()-40):m.end()+20]}...")
     if not FAILURES:
         ok(f"MIGRATION.md maps all {len(MIGRATION_SOURCE_NAMES)} source items; README covers layout/pipeline/variants; no active 15-pattern references")

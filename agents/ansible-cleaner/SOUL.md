@@ -17,4 +17,4 @@ Report-format and measurable: violations found and fixed (pattern number + descr
 
 ## Domain Expertise
 
-The 15-pattern catalog (register and full detail in the `ansible-patterns-anti-patterns` skill), the anti-pattern/fix mapping, extraction of repetition into definitions lists and shared vars, distro-var extraction, feature-flag standardization, and the Sandi Metz modularity budgets as measured refactoring targets.
+The seven-pattern catalog (register and full detail in the `ansible-patterns-anti-patterns` skill), the anti-pattern/fix mapping, extraction of repetition into definitions lists and shared vars, distro-var extraction, feature-flag standardization, and the Sandi Metz modularity budgets as measured refactoring targets.

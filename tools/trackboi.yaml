@@ -1,0 +1,45 @@
+name: trackboi
+description: "trackboi MCP server (wire name trackboi_): the orchestrator's kanban board — orient_agent (catch up on the active project, board shape, columns, tracks), create_board, create_column, create_card, move_card, add_card_comment, get_card, list_cards. Board writes (create/move/comment) are the orchestrator's alone; sub-agents get read tools only and report in their replies."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    tool:
+      type: string
+      enum: [orient_agent, create_board, create_column, create_card, move_card, add_card_comment, get_card, list_cards]
+      description: Which trackboi capability to invoke
+    board_name:
+      type: string
+      description: Board to operate on, named after the work request
+    column:
+      type: string
+      description: Pipeline-mirroring column (Backlog, Specified, Implementing, Cleaning, Hardening, QA, Architect-Review, Done)
+    card_id:
+      type: string
+      description: Card id for get/move/comment operations
+    title:
+      type: string
+      description: Imperative task statement for create_card
+    body:
+      type: string
+      description: Markdown card body — scope, affected files, acceptance criteria from the design, handoff context
+    parent_id:
+      type: string
+      description: Parent work-request card id for subtasks
+  required: [tool]
+output_schema:
+  type: object
+  properties:
+    board:
+      description: Board shape, columns, tracks (orient_agent)
+    cards:
+      description: Card list with ids, columns, and bodies (list_cards, get_card)
+    card_id:
+      description: Id assigned on create_card, used in delegation messages
+implementation:
+  type: mcp_server
+  url: stdio://trackboi
+annotations:
+  requires_confirmation: false
+  read_only: false
+  cost: low

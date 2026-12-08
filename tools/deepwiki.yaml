@@ -1,0 +1,33 @@
+name: deepwiki
+description: "DeepWiki MCP tools for repository documentation: read_wiki_structure lists wiki topics for a repository; read_wiki_contents loads the wiki; ask_wiki_question answers questions about a repository's codebase (owner/repo format). Used as a secondary research aid alongside context7."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    tool:
+      type: string
+      enum: [read_wiki_structure, read_wiki_contents, ask_wiki_question]
+      description: Which DeepWiki capability to invoke
+    repo_name:
+      type: string
+      description: Repository in owner/repo format (e.g., "mistralai/mistral-vibe")
+    question:
+      type: string
+      description: Question about the repository's codebase (ask_wiki_question)
+  required: [tool, repo_name]
+output_schema:
+  type: object
+  properties:
+    topics:
+      description: Documentation topic list (read_wiki_structure)
+    contents:
+      description: Wiki contents (read_wiki_contents)
+    answer:
+      description: AI-powered answer (ask_wiki_question)
+implementation:
+  type: mcp_server
+  url: stdio://deepwiki
+annotations:
+  requires_confirmation: false
+  read_only: true
+  cost: low

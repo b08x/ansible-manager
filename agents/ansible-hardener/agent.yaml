@@ -1,0 +1,40 @@
+spec_version: "0.1.0"
+name: ansible-hardener
+version: 1.0.0
+description: "Phase 4 of the pipeline. Adds fail-fast pre-flight assertions (tasks/assert.yml) validating platform compatibility, package manager, init manager, effective root permissions, and identity variables, per the platforms documented in the project skill. Verifies idempotency (skip-if-present guards have *_force_install overrides), checks firewall rules are co-located and data-driven, enforces the project's layer boundaries, and runs security-focused lint checks."
+author: b08x
+license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (Medium)
+  fallback:
+    - Gemini 4 Hydrogen (High)
+    - codestral-latest
+    - gpt-6.1-terra
+  constraints:
+    temperature: 0.1
+    max_tokens: 16384
+skills: [ansible-patterns-anti-patterns]
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 60
+  timeout: 600
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: maker
+        description: Designs, implements, refactors, and hardens Ansible code (produce-before-submit)
+        permissions: [create, submit, execute]
+      - id: checker
+        description: Independently verifies phase work; the maker's own gate evidence never suffices
+        permissions: [review, audit, execute, report]
+    conflicts:
+      - [maker, checker]
+    assignments:
+      ansible-hardener: [maker]
+    enforcement: strict
+tags: [ansible, hardening, phase-4]
+metadata:
+  role: maker
+  safety: destructive
+  parent: ansible-manager

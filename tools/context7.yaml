@@ -1,0 +1,37 @@
+name: context7
+description: "Context7 MCP tools for library documentation lookups: resolve-library-id maps a library name to a Context7-compatible ID; query-docs retrieves up-to-date docs and code examples for a scoped concept. Used by the scout (graph discipline docs), the architect (pattern baselines), and ansible-builder (/ansible/ansible-builder EE reference)."
+version: 1.0.0
+input_schema:
+  type: object
+  properties:
+    tool:
+      type: string
+      enum: [resolve-library-id, query-docs]
+      description: Which Context7 capability to invoke
+    library_name:
+      type: string
+      description: Official library name for resolve-library-id (e.g., "ansible-builder")
+    library_id:
+      type: string
+      description: Context7-compatible ID for query-docs (e.g., "/ansible/ansible-builder")
+    query:
+      type: string
+      description: A single scoped documentation concept
+    language:
+      type: string
+      description: Language to rank examples for
+  required: [tool]
+output_schema:
+  type: object
+  properties:
+    resolution:
+      description: Ranked library IDs with descriptions (resolve-library-id)
+    docs:
+      description: Documentation excerpts and code examples with source URLs (query-docs)
+implementation:
+  type: mcp_server
+  url: stdio://context7
+annotations:
+  requires_confirmation: false
+  read_only: true
+  cost: low

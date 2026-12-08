@@ -1,0 +1,50 @@
+{
+  "source": "IaC Sample Definitions .pdf",
+  "full_text_chars": 2655,
+  "parent_chunks": [
+    {
+      "idx": 0,
+      "text": "IaC Sample Definitions \n \nSource Definitions \n[S01] \n... is the management of infrastructure (...) in a descriptive model, using the same \nversioning as DevOps team uses for source code. ..., an IaC model generates the \nsame environment every time it is applied. ... a key DevOps practice and is used in \nconjunction with continuous delivery. .... Teams avoid manual configuration of \nenvironments and enforce consistency by representing the desired state of their \nenvironments via code. \n[S03] \n\u2026 is a type of IT setup wherein developers or operations teams automatically \nmanage and provision the technology stack for an application through software, \nrather than using a manual process ... \u2026 referred to as programmable or \nsoftware-defined infrastructure.\u2026 uses higher-level or descriptive language to code \nmore versatile and adaptive provisioning and deployment processes. ... closely \nresembles software design practices... \n[S04] \nInfrastructure as code, or programmable infrastructure, means writing code (\u2026 a \nhigh level language or any descriptive language) to manage configurations and \nautomate provisioning of infrastructure in addition to deployments. \u2026 not simply \nwriting scripts, but involves using tested and proven software development practices \n\u2026 write code to provision and manage your server, in addition to automating \nprocesses. \n[S09] \n... a method of provisioning IT infrastructure that combines automation with \nvirtualization. ..., configurations are managed and provisioned through \nmachine-readable definition files that generate service components. \u2026 a much more \nreliable and flexible approach to scripting or the manual setup ... \n[S21] \n... is the concept of deploying and configuring IT infrastructure in an automated way \nby using machine-readable blueprints rather than manually ... IaC speeds up \ninfrastructure deployment and allows for rapid iteration. \u2026 also eliminates \u2026 \n(snowflakes) and builds consistency and repeatability to the infrastructure \ndevelopment/deployment process. ... IaC allows teams to embrace proven software \ndevelopment practices and bring them into the infrastructure world. \n\n \n[S24] \n... is the ability to programmatically manage and provision an entire technology stack \nthrough software or code, rather than using manual and complex processes and \noutdated documentation for configuring hardware devices and operating system \ncomponents. ... Infrastructure changes become repeatable processes with \u2026 \nminimal manual user interventions. \nKief \nMorris \nInfrastructure as code is an approach to managing IT infrastructure for the age of \ncloud, microservices, and continuous delivery.",
+      "char_count": 2653,
+      "children": []
+    }
+  ],
+  "child_chunks": [
+    {
+      "parent_idx": 0,
+      "child_idx": 0,
+      "text": "IaC Sample Definitions \n \nSource Definitions \n[S01] \n... is the management of infrastructure (...) in a descriptive model, using the same \nversioning as DevOps team uses for source code. ..., an IaC model generates the \nsame environment every time it is applied. ... a key DevOps practice and is used in \nconjunction with continuous delivery. .... Teams avoid manual configuration of \nenvironments and enforce consistency by representing the desired state of their \nenvironments via code. \n[S03]",
+      "char_count": 495
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 1,
+      "text": "\u2026 is a type of IT setup wherein developers or operations teams automatically \nmanage and provision the technology stack for an application through software, \nrather than using a manual process ... \u2026 referred to as programmable or \nsoftware-defined infrastructure.\u2026 uses higher-level or descriptive language to code \nmore versatile and adaptive provisioning and deployment processes. ... closely \nresembles software design practices... \n[S04]",
+      "char_count": 441
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 2,
+      "text": "Infrastructure as code, or programmable infrastructure, means writing code (\u2026 a \nhigh level language or any descriptive language) to manage configurations and \nautomate provisioning of infrastructure in addition to deployments. \u2026 not simply \nwriting scripts, but involves using tested and proven software development practices \n\u2026 write code to provision and manage your server, in addition to automating \nprocesses. \n[S09] \n... a method of provisioning IT infrastructure that combines automation with",
+      "char_count": 500
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 3,
+      "text": "virtualization. ..., configurations are managed and provisioned through \nmachine-readable definition files that generate service components. \u2026 a much more \nreliable and flexible approach to scripting or the manual setup ... \n[S21] \n... is the concept of deploying and configuring IT infrastructure in an automated way \nby using machine-readable blueprints rather than manually ... IaC speeds up \ninfrastructure deployment and allows for rapid iteration. \u2026 also eliminates \u2026",
+      "char_count": 473
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 4,
+      "text": "(snowflakes) and builds consistency and repeatability to the infrastructure \ndevelopment/deployment process. ... IaC allows teams to embrace proven software \ndevelopment practices and bring them into the infrastructure world.",
+      "char_count": 225
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 5,
+      "text": "[S24] \n... is the ability to programmatically manage and provision an entire technology stack \nthrough software or code, rather than using manual and complex processes and \noutdated documentation for configuring hardware devices and operating system \ncomponents. ... Infrastructure changes become repeatable processes with \u2026 \nminimal manual user interventions. \nKief \nMorris \nInfrastructure as code is an approach to managing IT infrastructure for the age of \ncloud, microservices, and continuous delivery.",
+      "char_count": 506
+    }
+  ]
+}

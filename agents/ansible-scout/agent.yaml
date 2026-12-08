@@ -1,0 +1,40 @@
+spec_version: "0.1.0"
+name: ansible-scout
+version: 1.0.0
+description: "Phase 0 of the pipeline. Inventories the Ansible project the agents are working in: roles, playbooks, inventory layout (group_vars/host_vars), variable-scoping conventions, tag and handler usage, distro targets, supported platforms, and verification commands. Uses the read-only codebase-memory graph tools to accelerate discovery, with grep/read_file source fallback whenever the index is missing, stale, or only partially covering. Authors a project-conventions skill inside the project so every pipeline phase loads the same project facts. Independently re-delegatable to refresh a stale project skill. Reads and writes the skill only; performs no implementation work."
+author: b08x
+license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (Low)
+  fallback:
+    - Gemini 4 Hydrogen (Medium)
+    - mistral-medium-latest
+    - gpt-6.1-sol
+  constraints:
+    temperature: 0.1
+    max_tokens: 8192
+skills: [sift-graph]
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 40
+  timeout: 300
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: checker
+        description: Inventories projects and verifies phase work; modifies no implementation files
+        permissions: [review, audit, execute, report]
+      - id: maker
+        description: The producer role this agent never holds (a checker cannot maker its own verdicts)
+        permissions: [create, submit, execute]
+    conflicts:
+      - [maker, checker]
+    assignments:
+      ansible-scout: [checker]
+    enforcement: strict
+tags: [ansible, discovery, phase-0]
+metadata:
+  role: checker
+  safety: neutral
+  parent: ansible-manager

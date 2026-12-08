@@ -1,0 +1,104 @@
+name: ansible-manager-pipeline
+description: "Discovery-gated 6-phase agent workflow pipeline for any Ansible control repository: Scout discovers and authors the project skill; Specifier designs; Implementer writes; Cleaner refactors; Hardener secures; QA verifies; Architect audits and governs. Every phase has a gate — work does not proceed until the gate passes. The orchestrator delegates all steps and reproduces gate evidence before advancing."
+version: 1.0.0
+inputs:
+  - name: request
+    type: string
+    required: true
+  - name: project_root
+    type: string
+    required: true
+  - name: project_skill_path
+    type: string
+    required: false
+    description: "Path of the scout-authored project-conventions skill; when absent, discovery must run first"
+  - name: entry_phase
+    type: string
+    required: false
+    description: "Optional explicit entry phase: discover|design|implement|clean|harden|verify|audit|builder. Omitted = full pipeline. The orchestrator classifies the request when absent (see PROMPT.md decision order)."
+routing:
+  description: "Each route lists the steps that run. Discovery always runs first on any route when project_skill_path is absent or stale. Gate steps are blocking: a false/missing approval output stops the route before dependent steps."
+  full: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, verify, audit, reconcile]
+  discover: [discover, discovery_gate]
+  design: [discover, discovery_gate, specify, design_gate]
+  implement: [discover, discovery_gate, specify, design_gate, distill_cards, implement, reconcile]
+  clean: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, reconcile]
+  harden: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, reconcile]
+  verify: [discover, discovery_gate, specify, design_gate, distill_cards, implement, clean, harden, verify, reconcile]
+  audit: [full]
+  builder: []  # cross-cutting on-demand route: delegate ansible-builder directly, no pipeline steps
+steps:
+  - id: discover
+    action: "Inventory the target project, author the project-conventions skill, and report conventions, gaps, and the recommended entry phase"
+    agent: ansible-scout
+    outputs: [project_skill, inventory_summary, entry_phase_recommendation]
+  - id: discovery_gate
+    action: "Gate check — the project skill exists, is nonempty, reflects the repository, and the human has reviewed it (re-discovery via ansible-scout when conventions drift)"
+    agent: ansible-manager
+    depends_on: [discover]
+    conditions:
+      - ${{ steps.discover.outputs.project_skill != 'missing' }}
+    outputs: [discovery_approved]
+  - id: specify
+    action: "Translate the request into a role/playbook design with Tier 1/Tier 2 variable schema, tag and handler plans, distro strategy, Gherkin acceptance criteria, and a determined task breakdown"
+    agent: ansible-specifier
+    depends_on: [discovery_gate]
+    conditions:
+      - ${{ steps.discovery_gate.outputs.discovery_approved == true }}
+    outputs: [design_document, acceptance_criteria, task_breakdown]
+  - id: design_gate
+    action: "Gate check — the design document is complete, criteria testable, budgets respected, and the human has reviewed and approved it"
+    agent: ansible-manager
+    depends_on: [specify]
+    conditions:
+      - ${{ steps.specify.outputs.design_document != 'missing' }}
+    outputs: [design_approved]
+  - id: distill_cards
+    action: "Distill the determined task breakdown into kanban cards (one card per discrete task, columns mirroring the pipeline), then delegate cards as phase work"
+    agent: ansible-manager
+    depends_on: [design_gate]
+    conditions:
+      - ${{ steps.design_gate.outputs.design_approved == true }}
+    outputs: [cards]
+  - id: implement
+    action: "Write production Ansible code per the approved design (dispatcher pattern, scoped variables, tags, backups, handlers, distro vars) and verify with syntax-check, assert --check, and lint"
+    agent: ansible-implementer
+    depends_on: [distill_cards]
+    outputs: [implementation, verification_results]
+  - id: clean
+    action: "Refactor against the seven essential patterns and modularity budgets, eliminating duplication and violations while keeping behavior invariant"
+    agent: ansible-cleaner
+    depends_on: [implement]
+    outputs: [refactor_report]
+  - id: harden
+    action: "Add pre-flight assertions, verify idempotency force-overrides, check firewall co-location and data-drivenness, enforce layer boundaries, run security lint"
+    agent: ansible-hardener
+    depends_on: [clean]
+    outputs: [hardening_report]
+  - id: verify
+    action: "Run the full verification suite from the project skill: assert --check, syntax-check, ansible-lint, --check --diff, molecule, pre-commit, modularity budget measurements"
+    agent: ansible-qa
+    depends_on: [harden]
+    outputs: [qa_report, qa_verdict]
+    conditions:
+      - ${{ steps.harden.outputs.hardening_report != 'missing' }}
+  - id: audit
+    action: "Audit the change against the seven essential patterns, dependency direction, variable scoping, tag coverage, patch-boundaries; assess blast radius; update tracking documents when present"
+    agent: ansible-architect
+    depends_on: [verify]
+    conditions:
+      - ${{ steps.verify.outputs.qa_verdict == 'READY FOR PHASE 6' }}
+    outputs: [audit_report, tracking_updates]
+  - id: reconcile
+    action: "Reproduce the collected gate evidence, present the reconcile report (what changed, phase, verification, compliance, impact, next steps) and the board state; commit only on explicit user request"
+    agent: ansible-manager
+    depends_on: [audit]
+    outputs: [reconcile_report]
+error_handling:
+  on_gate_failure: "Return the card to the responsible phase with specific feedback; re-delegate once with an evidence-or-nothing brief; a second failure or unreproducible claim stops the route and is escalated to the user"
+  on_approval_denied: "A false, missing, stale, or malformed discovery_approved/design_approved output blocks all dependent steps; stop the route and return the reason to the user — do not delegate downstream phases"
+  on_blocker: "Pause every downstream card, comment the blocker on the card, and resolve it before anything downstream is delegated"
+  on_stale_project_facts: "Route back to the discover step to refresh the project skill"
+  on_unexpected_phase_finding: "If a later phase finds a problem from an earlier phase, route back to that phase"
+cross_cutting:
+  - "ansible-builder (executor): delegate whenever execution-environment work arises in any phase — EE definitions, dependency files, ansible-builder create/build, image verification with ansible --version"

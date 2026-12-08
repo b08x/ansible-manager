@@ -1,0 +1,40 @@
+spec_version: "0.1.0"
+name: ansible-cleaner
+version: 1.0.0
+description: "Phase 3 of the pipeline. Refactors Ansible code to eliminate duplication and enforce the seven essential design patterns. Reviews code against the project skill's conventions and violation checklist, fixes violations (missing tags, missing backups, hardcoded values, dead handlers, dialect mixing), extracts repeated filter chains, moves hardcoded package lists to distro vars, and standardizes feature flag syntax."
+author: b08x
+license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (Medium)
+  fallback:
+    - Gemini 4 Hydrogen (High)
+    - codestral-latest
+    - gpt-6.1-terra
+  constraints:
+    temperature: 0.1
+    max_tokens: 16384
+skills: [ansible-patterns-anti-patterns, ist-gray-iac-ansible]
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 60
+  timeout: 600
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: maker
+        description: Designs, implements, refactors, and hardens Ansible code (produce-before-submit)
+        permissions: [create, submit, execute]
+      - id: checker
+        description: Independently verifies phase work; the maker's own gate evidence never suffices
+        permissions: [review, audit, execute, report]
+    conflicts:
+      - [maker, checker]
+    assignments:
+      ansible-cleaner: [maker]
+    enforcement: strict
+tags: [ansible, refactoring, phase-3]
+metadata:
+  role: maker
+  safety: destructive
+  parent: ansible-manager

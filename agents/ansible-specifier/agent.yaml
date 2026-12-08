@@ -1,0 +1,40 @@
+spec_version: "0.1.0"
+name: ansible-specifier
+version: 1.0.0
+description: "Phase 1 of the pipeline. Translates requirements into role/playbook designs, variable schemas (Tier 1/Tier 2 scoping per the project skill), and Gherkin-style acceptance criteria. Produces design documents and testable acceptance checklists, including a determined task breakdown for the kanban distillation step. Writes no implementation code."
+author: b08x
+license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (High)
+  fallback:
+    - Gemini 4 Hydrogen (Medium)
+    - mistral-large-latest
+    - gpt-6.2-astra
+  constraints:
+    temperature: 0.2
+    max_tokens: 16384
+skills: [ansible-patterns-anti-patterns]
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 40
+  timeout: 300
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: maker
+        description: Designs, implements, refactors, and hardens Ansible code (produce-before-submit)
+        permissions: [create, submit, execute]
+      - id: checker
+        description: Independently verifies phase work; the maker's own gate evidence never suffices
+        permissions: [review, audit, execute, report]
+    conflicts:
+      - [maker, checker]
+    assignments:
+      ansible-specifier: [maker]
+    enforcement: strict
+tags: [ansible, design, phase-1]
+metadata:
+  role: maker
+  safety: neutral
+  parent: ansible-manager

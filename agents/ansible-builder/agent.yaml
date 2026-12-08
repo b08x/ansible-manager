@@ -1,0 +1,40 @@
+spec_version: "0.1.0"
+name: ansible-builder
+version: 1.0.0
+description: "Cross-cutting executor sub-agent: authors, repairs, builds, and verifies Ansible execution environments (EE) with ansible-builder: execution-environment.yml (version 3 definition), galaxy/python/system dependency files (requirements.yml, requirements.txt, bindep.txt), additional_build_files and additional_build_steps, then `ansible-builder create` (Containerfile + build context only) and `ansible-builder build` (full image build with podman or docker). Upstream usage is referenced through the Context7 library /ansible/ansible-builder; the ansible-builder skill carries the definition schema and CLI reference. Loads that skill on demand."
+author: b08x
+license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (Medium)
+  fallback:
+    - Gemini 4 Hydrogen (High)
+    - codestral-latest
+    - gpt-6.1-terra
+  constraints:
+    temperature: 0.1
+    max_tokens: 12288
+skills: [ansible-builder]
+delegation:
+  mode: explicit
+runtime:
+  max_turns: 60
+  timeout: 900
+compliance:
+  segregation_of_duties:
+    roles:
+      - id: executor
+        description: Builds and verifies execution environments with ansible-builder
+        permissions: [create, execute, submit]
+      - id: checker
+        description: Verification of anything the executor builds goes through the checker role
+        permissions: [review, audit, execute, report]
+    conflicts:
+      - [executor, checker]
+    assignments:
+      ansible-builder: [executor]
+    enforcement: strict
+tags: [ansible, execution-environments, cross-cutting]
+metadata:
+  role: executor
+  safety: destructive
+  parent: ansible-manager

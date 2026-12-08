@@ -1,0 +1,109 @@
+# Mistral Vibe variant config for ansible-manager.
+# Maps each abstract capability (from config/default.yaml) to Mistral Vibe tool names.
+# Tool names verified against Context7 /mistralai/mistral-vibe (README + builtins SKILL):
+# read_file, write_file, edit, bash, todo, ask_user_question, agents.spawn (subagent tool,
+# qualified agents_spawn), enabled_tools/disabled_tools filtering, [tools.<name>]
+# permission = "always"|"ask", allowlist, and MCP connectors as wildcard patterns.
+# NOTE: Vibe has no dedicated search tool — code search runs through bash (rg/grep); there is no
+# task tool (subagents spawn via agents.spawn).
+variant: mistral-vibe
+version: "3.0+"
+
+capabilities:
+  read: read_file
+  write: write_file
+  edit: edit
+  search: bash            # no dedicated search tool; rg/grep through the shell
+  shell: bash
+  delegate: agents.spawn
+  ask-user: ask_user_question
+  todo: todo
+
+enabled_tools:
+  - read_file
+  - write_file
+  - edit
+  - bash
+  - todo
+  - skill
+  - agents.spawn
+  - ask_user_question
+  - connector_web_search_*
+  - codebase_memory_mcp_*
+  - context7_*
+  - connector_deepwiki_*
+  - ansible_*
+  - trackboi_*
+
+disabled_tools: []
+
+per_tool_permissions:
+  read_file:
+    permission: always
+  write_file:
+    permission: ask
+  edit:
+    permission: ask
+  bash:
+    permission: ask
+    allowlist:
+      - ansible-playbook
+      - ansible-lint
+      - ansible
+      - ansible-galaxy
+      - ansible-navigator
+      - ansible-builder
+      - molecule
+      - podman
+      - docker
+      - git
+      - ls
+      - cat
+      - echo
+      - fd
+      - sd
+      - choose
+      - grep
+      - rg
+      - tree
+      - wc
+      - head
+      - tail
+      - stat
+      - pwd
+      - which
+      - whoami
+      - python3
+      - pytest
+      - pre-commit
+      - shellcheck
+      - yamllint
+  todo:
+    permission: always
+  skill:
+    permission: always
+  agents.spawn:
+    permission: always
+  ask_user_question:
+    permission: always
+  connector_web_search_*:
+    permission: ask
+  codebase_memory_mcp_*:
+    permission: ask
+  context7_*:
+    permission: ask
+  connector_deepwiki_*:
+    permission: ask
+  ansible_*:
+    permission: ask
+  trackboi_*:
+    permission: always
+
+subagent_spawn:
+  tool: agents.spawn
+  message_protocol: "Task card: <card-id>. <Distilled task body.>"
+  wait_for: child_completion   # review output against the phase gate before proceeding
+
+notes: >-
+  Vibe-only skill frontmatter keys (user-invocable, allowed-tools, compatibility: Mistral Vibe 3.0+)
+  live here and in skill metadata, not in the runtime-neutral SKILL.md files.

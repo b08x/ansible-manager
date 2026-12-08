@@ -1,0 +1,62 @@
+{
+  "source": "IaC Keywords_Text from IaC Definitions.pdf",
+  "full_text_chars": 3591,
+  "parent_chunks": [
+    {
+      "idx": 0,
+      "text": "IaC Keywords/text from Definitions\nOperational Tasks\n(Purpose)\nInfrastructure\nProvision (Construct, Build, Generate,launches), Manage, Destroy (Teardown),\nConfigure,\nSoftware/Platform\nInstall, configure, uninstall, generates software components, apply a consistent\nconfiguration\nApplications\nProvisioning, Managing , Deploying, Redeploy, Configuring , destroying\napply a consistent configuration\nupdating of a configuration file on the server\nconstruct your infrastructure\ngenerates software components\ngenerates the same environment every time it is applied\nentire infrastructure is defined\nstates the desired state\nautomatically launches cloud foundations\nenvironment description and version the configuration model\nexecutes the model to configure target environments.\nprovisions and tears down environments based on IaC definitions.\nInfrastructure changes become repeatable processes\nrepresenting the desired state of their environments via code.\nBuilding infrastructure\nClone infrastructure\nVersion infrastructure\nrolled back infrastructure\ninfrastructure Iteration\nreplace (Every configuration, every machine)\nroll your environment back to its previous state\nsystem and application configurations\nOrchestration\nprovision the server instances themselves (orchestration) vs configuring those servers\n(configuration)\nInfrastructure\n(Object)\nVirtualization\nAuditable Infrastructure\nVirtual networks\nVirtual machines\nIT infrastructure\nImmutable Infrastructure\ncloud computing\nIdempotence\ninfrastructure (networks, virtual machines, load balancers, and connection topology)\nprogrammable infrastructure\nsoftware-defined infrastructure is a pre-requisite for IaC\nInfrastructure management functions can now be emulated in code.\nDesired Outcome\nfor Operation\nRepeatability\nReliability\u00a0\nVersion Controlled\u00a0\nInfrastructure as a service\nmanage your infrastructure environment the same way you maintain your software\ncode for releases.\nConfiguration change tracking\nusing the same versioning as DevOps team uses for source code\nmuch more reliable and flexible approach to scripting or the manual setup\nIdempotence\nto make changes, they edit the source, not the target.\nhigh level language\n\ninfrastructure management through a software-defined layer.\nInfrastructure changes become repeatable processes\nduplicate an exact environment\nconsistent, higher quality infrastructure build with improved ongoing management\ncapabilities.\nReproducibility\nMeans\nsource code (not via UI or commands)\ndeclarative manner\nMachine-readable definition files\ndescriptive model\nenvironment description and the configuration model\nhigh level language\ndeclarative and imperative\nautomation scripts\nhuman-readable templating language\nprocedural style language\nAutomation tools\nTransparency\nMethods\nHaving development and production environments be as-close-as-possible\nAutomation\napply a consistent configuration to a broad range of endpoint\nbridging the gap between Dev and Op\nensures parity of test and integration environments across locations and organizations\nenables exploration and experimentation for design evolution\nDevOps\ncontinuous delivery\nturning IT Service Management strategies into DevOps\u00a0processes.\nThe focus of service management and control systems therefore shifts to managing\nthe automation tooling and definition files.\u00a0\nrelease pipeline\nautomated workflow\nCI-CD\nwhat solved\nenvironment drift\u00a0\nconfiguration drift\nsnowflake infrastructure\nTeams/Actors\nnetworking teams,systems admins,developers ,security folks ,DevOps folks\nboth operations and development teams\n(change the responsibility of teams)",
+      "char_count": 3590,
+      "children": []
+    }
+  ],
+  "child_chunks": [
+    {
+      "parent_idx": 0,
+      "child_idx": 0,
+      "text": "IaC Keywords/text from Definitions\nOperational Tasks\n(Purpose)\nInfrastructure\nProvision (Construct, Build, Generate,launches), Manage, Destroy (Teardown),\nConfigure,\nSoftware/Platform\nInstall, configure, uninstall, generates software components, apply a consistent\nconfiguration\nApplications\nProvisioning, Managing , Deploying, Redeploy, Configuring , destroying\napply a consistent configuration\nupdating of a configuration file on the server\nconstruct your infrastructure\ngenerates software components",
+      "char_count": 502
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 1,
+      "text": "generates the same environment every time it is applied\nentire infrastructure is defined\nstates the desired state\nautomatically launches cloud foundations\nenvironment description and version the configuration model\nexecutes the model to configure target environments.\nprovisions and tears down environments based on IaC definitions.\nInfrastructure changes become repeatable processes\nrepresenting the desired state of their environments via code.\nBuilding infrastructure\nClone infrastructure",
+      "char_count": 491
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 2,
+      "text": "Version infrastructure\nrolled back infrastructure\ninfrastructure Iteration\nreplace (Every configuration, every machine)\nroll your environment back to its previous state\nsystem and application configurations\nOrchestration\nprovision the server instances themselves (orchestration) vs configuring those servers\n(configuration)\nInfrastructure\n(Object)\nVirtualization\nAuditable Infrastructure\nVirtual networks\nVirtual machines\nIT infrastructure\nImmutable Infrastructure\ncloud computing\nIdempotence",
+      "char_count": 492
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 3,
+      "text": "infrastructure (networks, virtual machines, load balancers, and connection topology)\nprogrammable infrastructure\nsoftware-defined infrastructure is a pre-requisite for IaC\nInfrastructure management functions can now be emulated in code.\nDesired Outcome\nfor Operation\nRepeatability\nReliability\u00a0\nVersion Controlled\u00a0\nInfrastructure as a service\nmanage your infrastructure environment the same way you maintain your software\ncode for releases.\nConfiguration change tracking",
+      "char_count": 469
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 4,
+      "text": "using the same versioning as DevOps team uses for source code\nmuch more reliable and flexible approach to scripting or the manual setup\nIdempotence\nto make changes, they edit the source, not the target.\nhigh level language",
+      "char_count": 222
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 5,
+      "text": "infrastructure management through a software-defined layer.\nInfrastructure changes become repeatable processes\nduplicate an exact environment\nconsistent, higher quality infrastructure build with improved ongoing management\ncapabilities.\nReproducibility\nMeans\nsource code (not via UI or commands)\ndeclarative manner\nMachine-readable definition files\ndescriptive model\nenvironment description and the configuration model\nhigh level language\ndeclarative and imperative\nautomation scripts",
+      "char_count": 484
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 6,
+      "text": "human-readable templating language\nprocedural style language\nAutomation tools\nTransparency\nMethods\nHaving development and production environments be as-close-as-possible\nAutomation\napply a consistent configuration to a broad range of endpoint\nbridging the gap between Dev and Op\nensures parity of test and integration environments across locations and organizations\nenables exploration and experimentation for design evolution\nDevOps\ncontinuous delivery",
+      "char_count": 453
+    },
+    {
+      "parent_idx": 0,
+      "child_idx": 7,
+      "text": "turning IT Service Management strategies into DevOps\u00a0processes.\nThe focus of service management and control systems therefore shifts to managing\nthe automation tooling and definition files.\u00a0\nrelease pipeline\nautomated workflow\nCI-CD\nwhat solved\nenvironment drift\u00a0\nconfiguration drift\nsnowflake infrastructure\nTeams/Actors\nnetworking teams,systems admins,developers ,security folks ,DevOps folks\nboth operations and development teams\n(change the responsibility of teams)",
+      "char_count": 469
+    }
+  ]
+}

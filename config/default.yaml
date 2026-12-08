@@ -1,2 +1,26 @@
+# Runtime-neutral defaults for ansible-manager.
+# Abstract capability vocabulary used by SOUL/RULES/workflows and mapped per runtime in
+# mistral-vibe.yaml and antigravity-cli.yaml. Every capability an agent or skill depends on
+# resolves here, and both variant configs must define it too.
 log_level: info
 compliance_mode: true
+
+capabilities:
+  read: "read-only file access within the target project"
+  write: "create new files within the target project"
+  edit: "modify existing files within the target project"
+  search: "code search (graph tools preferred; grep/ripgrep fallback)"
+  shell: "execute allowlisted shell commands (check-mode and read-only discovery only)"
+  delegate: "spawn a phase sub-agent with a full-context task message and await its reply"
+  ask-user: "present a question or approval gate to the user"
+  todo: "maintain the orchestrator's task list for the current request"
+
+capability_permissions:
+  read: allow
+  search: allow
+  delegate: allow
+  ask-user: allow
+  todo: allow
+  write: ask        # file writes mutate the project — approval gate
+  edit: ask         # file edits mutate the project — approval gate
+  shell: ask        # execution allowlisted: ansible*-lint, check-mode commands, git read ops

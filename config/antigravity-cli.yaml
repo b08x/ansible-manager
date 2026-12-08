@@ -1,0 +1,74 @@
+# Antigravity CLI variant config for ansible-manager.
+# Map each abstract capability (from config/default.yaml) to Antigravity CLI tool names and
+# permission rules. Tool names verified against Context7 /websites/antigravity_google_cli:
+# the agent-facing tool set observed in headless events and subagent frontmatter is
+# view_file, write_to_file, replace_file_content, grep_search, run_command, invoke_subagent,
+# ask_permission; the permission-action namespace is read_file, write_file, command, read_url,
+# execute_url, mcp (rules of the form action(target) with no space before the parenthesis;
+# precedence deny > ask > allow). The facts.md provisional names edit_file and ask_question do
+# not appear in the docs and were replaced by the verified replace_file_content and ask_permission;
+# see MIGRATION.md, "Spec check" and "Tool-name verification".
+variant: antigravity-cli
+
+capabilities:
+  read: view_file           # plus the read_file permission action for path access
+  write: write_to_file      # write_file permission action covers path grants
+  edit: replace_file_content
+  search: grep_search
+  shell: run_command
+  delegate: invoke_subagent
+  ask-user: ask_permission
+  todo: run_command         # no dedicated list tool; task list kept via command/git memos
+                            # documented limitation, not an unverified tool name
+
+# Custom subagent frontmatter tool list (exact names; misspellings hang the subagent process):
+# view_file, replace_file_content, grep_search, run_command
+tools:
+  - view_file
+  - write_to_file
+  - replace_file_content
+  - grep_search
+  - run_command
+  - invoke_subagent
+  - ask_permission
+
+subagent_spawn:
+  tool: invoke_subagent
+  message_protocol: "Task card: <card-id>. <Distilled task body.>"
+  command_execution_policy: sandbox
+
+permissions:
+  allow:
+    - read_file(/)                    # recursive read in the workspace root
+    - command(git status)
+    - command(git diff)
+    - command(git log)
+    - command(ansible-lint)           # lint passes run ask-free once approved per target
+    - command(regex:ansible-playbook .* --syntax-check)
+    - command(regex:ansible-playbook .* --check.*)
+    - command(regex:ansible-playbook .* --tags assert --check)
+    - command(wc )                    # modularity budget measurements
+    - command(grep)
+    - command(ls)
+    - command(cat)
+    - command(head )
+    - command(tail )
+    - command(which)
+    - command(yamllint)
+    - mcp(codebase-memory/*)
+    - mcp(context7/*)
+    - mcp(deepwiki/*)
+  ask:
+    - write_file(*)                   # file writes/edits pause for approval
+    - command(*)                      # everything not allowlisted pauses
+    - mcp(trackboi/*)                 # board writes allowed for the orchestrator after ask
+    - mcp(ansible/*)                  # ansible server tools all at ask
+    - execute_url(*)
+    - read_url(*)
+  deny:
+    - command(rm -rf)
+    - command(sudo)
+    - command(regex:ansible-playbook *((?!--check.*).*)$)   # real mutation runs — never on the host
+    - write_file(.git/)
+    - write_file(/home/*/.ssh)
+    - write_file(~)

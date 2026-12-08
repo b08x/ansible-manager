@@ -1,0 +1,196 @@
+{
+  "id": "2026-12-07-145312",
+  "generated_at": "2026-12-07T19:53:12.948017068Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview-of-ansible-manager-and-its-purpose",
+      "title": "Overview of ansible-manager and Its Purpose",
+      "file": "1-overview-of-ansible-manager-and-its-purpose.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-setting-up-and-running-the-pipeline",
+      "title": "Quick Start: Setting Up and Running the Pipeline",
+      "file": "2-quick-start-setting-up-and-running-the-pipeline.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-configuring-runtimes-mistral-vibe-antigravity-cli-and-defaults",
+      "title": "Configuring Runtimes: Mistral Vibe, Antigravity CLI, and Defaults",
+      "file": "3-configuring-runtimes-mistral-vibe-antigravity-cli-and-defaults.md",
+      "section": "Get Started",
+      "group": "Runtime Configuration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "4-mapping-abstract-capabilities-to-runtime-tools",
+      "title": "Mapping Abstract Capabilities to Runtime Tools",
+      "file": "4-mapping-abstract-capabilities-to-runtime-tools.md",
+      "section": "Get Started",
+      "group": "Runtime Configuration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "5-validation-and-testing-using-opengap-validate-and-check_port-py",
+      "title": "Validation and Testing: Using `opengap validate` and `check_port.py`",
+      "file": "5-validation-and-testing-using-opengap-validate-and-check_port-py.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-the-discovery-gated-6-phase-pipeline-scout-to-architect",
+      "title": "The Discovery-Gated 6-Phase Pipeline: Scout to Architect",
+      "file": "6-the-discovery-gated-6-phase-pipeline-scout-to-architect.md",
+      "section": "Deep Dive",
+      "group": "Core Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "7-role-of-the-orchestrator-delegation-evidence-verification-and-reconciliation",
+      "title": "Role of the Orchestrator: Delegation, Evidence Verification, and Reconciliation",
+      "file": "7-role-of-the-orchestrator-delegation-evidence-verification-and-reconciliation.md",
+      "section": "Deep Dive",
+      "group": "Core Architecture",
+      "level": "Advanced"
+    },
+    {
+      "slug": "8-sub-agent-responsibilities-scout-specifier-implementer-cleaner-hardener-qa-architect-and-builder",
+      "title": "Sub-Agent Responsibilities: Scout, Specifier, Implementer, Cleaner, Hardener, QA, Architect, and Builder",
+      "file": "8-sub-agent-responsibilities-scout-specifier-implementer-cleaner-hardener-qa-architect-and-builder.md",
+      "section": "Deep Dive",
+      "group": "Core Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-segregation-of-duties-roles-conflicts-and-handoffs",
+      "title": "Segregation of Duties: Roles, Conflicts, and Handoffs",
+      "file": "9-segregation-of-duties-roles-conflicts-and-handoffs.md",
+      "section": "Deep Dive",
+      "group": "Design Principles",
+      "level": "Advanced"
+    },
+    {
+      "slug": "10-modularity-budgets-and-the-15-ansible-design-patterns",
+      "title": "Modularity Budgets and the 15 Ansible Design Patterns",
+      "file": "10-modularity-budgets-and-the-15-ansible-design-patterns.md",
+      "section": "Deep Dive",
+      "group": "Design Principles",
+      "level": "Advanced"
+    },
+    {
+      "slug": "11-variable-scoping-tier-1-and-tier-2-rules",
+      "title": "Variable Scoping: Tier 1 and Tier 2 Rules",
+      "file": "11-variable-scoping-tier-1-and-tier-2-rules.md",
+      "section": "Deep Dive",
+      "group": "Design Principles",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "12-structured-workflow-steps-gates-and-conditions-in-ansible-manager-pipeline-yaml",
+      "title": "Structured Workflow: Steps, Gates, and Conditions in `ansible-manager-pipeline.yaml`",
+      "file": "12-structured-workflow-steps-gates-and-conditions-in-ansible-manager-pipeline-yaml.md",
+      "section": "Deep Dive",
+      "group": "Workflow and Execution",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "13-discovery-gate-narrative-workflow-and-human-review",
+      "title": "Discovery Gate: Narrative Workflow and Human Review",
+      "file": "13-discovery-gate-narrative-workflow-and-human-review.md",
+      "section": "Deep Dive",
+      "group": "Workflow and Execution",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-error-handling-gate-failures-blockers-and-stale-project-facts",
+      "title": "Error Handling: Gate Failures, Blockers, and Stale Project Facts",
+      "file": "14-error-handling-gate-failures-blockers-and-stale-project-facts.md",
+      "section": "Deep Dive",
+      "group": "Workflow and Execution",
+      "level": "Advanced"
+    },
+    {
+      "slug": "15-mcp-compatible-tools-ansible-codebase-memory-context7-deepwiki-and-trackboi",
+      "title": "MCP-Compatible Tools: ansible, codebase-memory, context7, deepwiki, and trackboi",
+      "file": "15-mcp-compatible-tools-ansible-codebase-memory-context7-deepwiki-and-trackboi.md",
+      "section": "Deep Dive",
+      "group": "Tools and Skills",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-runtime-neutral-skills-git-commit-sift-graph-ansible-patterns-anti-patterns-ist-gray-iac-ansible-and-ansible-builder",
+      "title": "Runtime-Neutral Skills: git-commit, sift-graph, ansible-patterns-anti-patterns, ist-gray-iac-ansible, and ansible-builder",
+      "file": "16-runtime-neutral-skills-git-commit-sift-graph-ansible-patterns-anti-patterns-ist-gray-iac-ansible-and-ansible-builder.md",
+      "section": "Deep Dive",
+      "group": "Tools and Skills",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "17-hooks-and-scripts-session-start-error-handling-and-port-integrity-checks",
+      "title": "Hooks and Scripts: Session Start, Error Handling, and Port Integrity Checks",
+      "file": "17-hooks-and-scripts-session-start-error-handling-and-port-integrity-checks.md",
+      "section": "Deep Dive",
+      "group": "Tools and Skills",
+      "level": "Beginner"
+    },
+    {
+      "slug": "18-compliance-framework-risk-tier-supervision-and-segregation-of-duties",
+      "title": "Compliance Framework: Risk Tier, Supervision, and Segregation of Duties",
+      "file": "18-compliance-framework-risk-tier-supervision-and-segregation-of-duties.md",
+      "section": "Deep Dive",
+      "group": "Compliance and Governance",
+      "level": "Advanced"
+    },
+    {
+      "slug": "19-audit-logging-and-recordkeeping-policies",
+      "title": "Audit Logging and Recordkeeping Policies",
+      "file": "19-audit-logging-and-recordkeeping-policies.md",
+      "section": "Deep Dive",
+      "group": "Compliance and Governance",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-migration-from-mistral-vibe-to-opengap-spec-checks-and-schema-conformance",
+      "title": "Migration from Mistral Vibe to OpenGAP: Spec Checks and Schema Conformance",
+      "file": "20-migration-from-mistral-vibe-to-opengap-spec-checks-and-schema-conformance.md",
+      "section": "Deep Dive",
+      "group": "Migration and Porting",
+      "level": "Advanced"
+    },
+    {
+      "slug": "21-old-to-new-name-mapping-and-port-inventory",
+      "title": "Old-to-New Name Mapping and Port Inventory",
+      "file": "21-old-to-new-name-mapping-and-port-inventory.md",
+      "section": "Deep Dive",
+      "group": "Migration and Porting",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "22-git-discipline-atomic-commits-conventional-format-and-pre-commit-workflows",
+      "title": "Git Discipline: Atomic Commits, Conventional Format, and Pre-Commit Workflows",
+      "file": "22-git-discipline-atomic-commits-conventional-format-and-pre-commit-workflows.md",
+      "section": "Deep Dive",
+      "group": "Best Practices",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "23-idempotency-and-force-overrides-in-ansible-roles",
+      "title": "Idempotency and Force Overrides in Ansible Roles",
+      "file": "23-idempotency-and-force-overrides-in-ansible-roles.md",
+      "section": "Deep Dive",
+      "group": "Best Practices",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "24-check-mode-by-default-safety-boundaries-for-host-workstations",
+      "title": "Check-Mode by Default: Safety Boundaries for Host Workstations",
+      "file": "24-check-mode-by-default-safety-boundaries-for-host-workstations.md",
+      "section": "Deep Dive",
+      "group": "Best Practices",
+      "level": "Beginner"
+    }
+  ]
+}

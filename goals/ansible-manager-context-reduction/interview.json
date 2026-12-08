@@ -1,0 +1,20 @@
+{
+  "stage": "interview",
+  "title": "Ansible Manager complexity and context reduction",
+  "goalSlug": "ansible-manager-context-reduction",
+  "questions": [
+    {
+      "id": "agent_topology",
+      "prompt": "How should this implementation treat the existing specialist agents?",
+      "description": "The current stack keeps Cleaner and Hardener as distinct maker phases. Combining them reduces handoffs but broadens each agent's task and changes the established phase model.",
+      "answerMode": "single-custom",
+      "recommendedAnswer": "Keep all specialists and their segregation-of-duties boundaries for this pass. Make phases selectable/conditional, then revisit merging Cleaner and Hardener using evidence from real runs.",
+      "recommendedOptionIds": ["preserve_defer_merge"],
+      "options": [
+        { "id": "preserve_defer_merge", "label": "Keep agents; defer merging" },
+        { "id": "merge_cleaner_hardener", "label": "Merge Cleaner + Hardener now" }
+      ],
+      "required": true
+    }
+  ]
+}

@@ -1,354 +1,216 @@
-# Ansible Design Patterns & Anti-Patterns — Full Catalog
+# The 7 Essential Patterns — Full Catalog
 
-> Long-form reference extracted from the source skill. The compact register lives in [SKILL.md](../SKILL.md).
+On-demand reference for the `ansible-patterns-anti-patterns` skill. Load this file when a phase needs worked examples, best practices, or anti-patterns for a specific pattern; the SKILL.md index carries only the one-line summaries.
 
-## Overview and scope
-
-See the compact register and usage guidance in [SKILL.md](../SKILL.md). This file carries the full per-pattern catalog with canonical forms, variants, and anti-patterns.
+**Version:** 2.0.0 — aligned with ist-gray-iac-ansible (verified December 2026).
+**Primary source:** ist-gray-iac-ansible skill (current documentation edition).
 
 ---
 
-## The 15 Patterns
+## Pattern 1: Role Composition
+**Purpose:** Layer playbooks to build up system capability using roles.
 
-### 1. Task Dispatcher Pattern
-**Purpose:** Decompose a role into composable subtask files.
+**Alignment:** ist-gray-iac-ansible R1, R3, PB1
+- Use roles to group related tasks; one responsibility per role; separate top-level playbooks by tier
 
 ```yaml
-# GOOD: main.yml as dispatcher
-- import_tasks:
-    file: subtask.yml
-  when: feature_flag|default(false)|bool == True
-  tags: ['feature']
+# base.yml - OS layer
+- name: Base system configuration
+  hosts: all
+  become: true
+  roles: [user, distro, common, network]
+
+# workstation.yml - Desktop layer
+- name: Workstation configuration
+  hosts: workstations
+  become: true
+  roles: [desktop, theme, applications]
+
+# full.yml - Complete system
+- name: Full system provisioning
+  import_playbook: base.yml
+  import_playbook: workstation.yml
 ```
 
-**Variants:**
-| Variant | Guard | Example |
-|---|---|---|
-| Explicit bool | `var\|default(false)\|bool == True` | llmops |
-| Bare boolean | `var\|bool` | nas |
-| Defined check | `var is defined` | common |
-
-**Anti-pattern:** Using three different dialects in the same codebase. Pick one.
+**Best practices:** each role does one thing; dependencies compose stacks, not accretion; avoid kitchen-sink "common" roles; playbooks orchestrate, business logic belongs in roles.
+**Anti-pattern:** duplicating role lists across playbooks without synchronization.
 
 ---
 
-### 2. Data-Driven Directory Creation
-**Purpose:** Create directories from a definitions list with overridable defaults.
+## Pattern 2: Tag-as-Select
+**Purpose:** Enable selective execution of tasks and roles using tags.
 
-```yaml
-# GOOD: identical filter chain everywhere
-- file:
-    dest: "{{ item.dest }}"
-    state: directory
-    owner: "{{ item.owner | default(some_default_owner) }}"
-    group: "{{ item.group | default(some_default_group) }}"
-    mode: "{{ item.mode | default(some_default_mode) }}"
-    recurse: "{{ item.recurse | default(some_default_recurse) }}"
-  with_items: "{{ definitions_list }}"
-```
-
-**Used by:** `common` (root dirs), `user` (home dirs), `llmops.yml` (data dirs), `theme` (root dirs).
-
-**Anti-pattern:** Copying the filter chain but changing the variable prefix (e.g., `root_directory_default_*` vs `home_directory_default_*` vs `data_directory_default_*`). Consider extracting a reusable variable namespace.
-
----
-
-### 3. Distro-Switching Pattern
-**Purpose:** Handle multiple Linux distributions in one role.
-
-| Dialect | Mechanism | When to Use |
-|---|---|---|
-| A: `include_vars` | `include_vars: file: vars/{{ ansible_distribution }}.yml` | Different variable sets per distro |
-| B: `when` guards | `when: ansible_distribution == 'X'` | Different tasks per distro |
-| C: Combined | Both A and B | Variables differ AND tasks differ |
-
-**Anti-pattern:** Using dialect B with hardcoded package lists in `main.yml` instead of `include_vars` (docker, libvirt, python). The package lists should live in `vars/Archlinux.yml` and `vars/AlmaLinux.yml`.
-
-**Rule:** If you have more than 2 `when: ansible_distribution ==` blocks in one file, switch to `include_vars`.
-
----
-
-### 4. Git Clone + Template + Docker Compose Pattern
-**Purpose:** Deploy a containerized service from source.
-
-```yaml
-# GOOD: full lifecycle
-- block:
-    - git: (clone repo)
-    - template: (Dockerfile, docker-compose.yml, .env)
-    - docker_compose: (stop → absent → create)
-  become: False
-```
-
-**Deployment completeness tiers:**
-| Tier | Actions | Services |
-|---|---|---|
-| Full lifecycle | clone → template → stop → teardown → create | flowise, chromadb |
-| Clone + template | clone → template (no lifecycle) | agenta, wavjourney, deepafx, label-studio |
-| Clone only | clone (no template, no start) | agnai, llmstack, anythingllm |
-
-**Anti-pattern:** Tier 3 (clone-only) — the service is never started. These are incomplete deployments.
-
----
-
-### 5. Pre-flight Check Block
-**Purpose:** Detect hardware or environment capabilities before roles execute.
-
-```yaml
-# GOOD: runs before any roles
-- block:
-    - shell: (detect capability)
-      register: result
-    - set_fact: (set variable based on result)
-  check_mode: False
-  tags: always
-```
-
-**Anti-pattern:** Only using this in `full.yml` but not in `base.yml` or `workstation.yml`. If the architecture variable is needed by roles, all playbooks that use those roles should detect it.
-
----
-
-### 6. Role Composition (Playbook Stacking)
-**Purpose:** Layer playbooks to build up system capability.
-
-```
-base.yml:        OS layer (user → distro → common → network → audio → docker → libvirt → python → ruby)
-workstation.yml: Desktop layer (desktop → theme → applications)
-full.yml:        Union of all layers
-llmops.yml:      Application layer (pre_tasks → llmops)
-```
-
-**Anti-pattern:** Duplicating role lists across playbooks instead of composing them. `full.yml` should be `include_playbook: base.yml` + `include_playbook: workstation.yml` if Ansible supported it. Since it doesn't, keep the lists in sync manually.
-
----
-
-### 7. Tag-as-Select Pattern
-**Purpose:** Enable selective execution of tasks and subtask groups.
+**Alignment:** ist-gray-iac-ansible PB8
+- Use tags for execution control; never for control flow or conditional logic (use `when:`)
 
 ```yaml
 # Convention: role name = primary tag
-- import_tasks: file: firewall.yml
-  tags: ['firewall']
+- name: Configure firewall
+  import_role:
+    name: firewall
+  tags: ['firewall', 'security']
 
-# Secondary tags for sub-features
-- import_tasks: file: groups.yml
-  tags: ['profile', 'shell']
+ansible-playbook playbooks/workstation.yml --tags "firewall,desktop"
 ```
 
-**Anti-pattern:** Missing tags on any task. Every `import_tasks`, `template`, `copy`, and `file` task should have at least one tag.
+**Best practices:** every `import_tasks`, `template`, `copy`, and `file` task has at least one tag; primary tag = role name; tag `pre_tasks`, `post_tasks`, and role dependencies (they are subject to tag filtering).
+**Anti-pattern:** using tags for conditional logic.
 
 ---
 
-### 8. Backup-on-Write Pattern
-**Purpose:** Preserve previous file state before overwriting.
+## Pattern 3: Block-as-Unit
+**Purpose:** Group related tasks with shared error handling, conditions, or privilege escalation.
+
+**Alignment:** ist-gray-iac-ansible PB3, T5, T10
 
 ```yaml
-template:
-  src: ...
-  dest: ...
-  backup: True
+- name: Install and configure NVIDIA drivers
+  block:
+    - name: Install NVIDIA driver package
+      ansible.builtin.dnf: { name: nvidia-driver, state: present }
+      become: true
+    - name: Configure CUDA
+      ansible.builtin.template: { src: cuda.conf.j2, dest: /etc/cuda.conf }
+      become: true
+  rescue:
+    - name: Handle installation failure
+      ansible.builtin.debug:
+        msg: "NVIDIA driver installation failed on {{ inventory_hostname }}"
+  always:
+    - name: Clean up temporary files
+      ansible.builtin.file: { path: /tmp/nvidia-install, state: absent }
+      become: true
 ```
 
-**Rule:** Every `template` and `copy` task that writes to a config file should have `backup: True` or `backup: yes`.
-
-**Anti-pattern:** Inconsistent use — some tasks have `backup: True`, others have `backup: yes`, some have neither.
+**Common block guards:** `become: true/false` (privilege scope); `check_mode: false` (always run); `when: ansible_facts['distribution'] == 'Fedora'` (distro-specific); `ignore_errors: true` (sparingly — prefer `failed_when`).
+**Anti-pattern:** blanket `ignore_errors: yes` on individual tasks.
 
 ---
 
-### 9. Block-as-Unit Pattern
-**Purpose:** Group related tasks with shared error handling or conditions.
+## Pattern 4: Conditional Feature Flags
+**Purpose:** Gate optional features behind variables with one consistent dialect.
+
+**Alignment:** ist-gray-iac-ansible V1, V3
+**Project standard dialect:** `var | default(false) | bool`
 
 ```yaml
-- block:
-    - name: task 1
-    - name: task 2
-  become: False          # or
-  ignore_errors: "{{ ansible_check_mode }}"  # or
-  when: ansible_distribution == 'X'
+# roles/feature/defaults/main.yml (overridable)
+feature_enabled: false
+feature_mode: "standard"
+
+# roles/feature/tasks/main.yml
+- name: Configure feature
+  import_tasks: configure.yml
+  when: feature_enabled | default(false) | bool
 ```
 
-**Common block guards:**
-| Guard | Purpose | Example |
-|---|---|---|
-| `become: False` | Non-root deployment | llmops, docker, desktop, audio |
-| `ignore_errors` | Check mode safety | user |
-| `check_mode: False` | Always run, even in check | full.yml pre-flight |
-| `when: distro` | Distro-specific packages | docker, libvirt, python |
+**Best practices:** pick one dialect per role; overridable config in `defaults/main.yml`; fixed internal data in `vars/main.yml`.
+**Anti-pattern:** mixing dialects (`var | bool`, `var is defined`, `var | default(false) | bool`) in the same role or codebase.
 
 ---
 
-### 10. Environment Injection Pattern
-**Purpose:** Set environment variables for all tasks in a playbook.
+## Pattern 5: Handler Notification
+**Purpose:** Trigger service restarts on configuration changes.
+
+**Alignment:** ist-gray-iac-ansible T6
 
 ```yaml
-environment:
-  PATH: "{{ ansible_env.PATH }}:/sbin:/bin:{{ path|join(':') }}"
-  PKG_CONFIG_PATH: "/usr/share/pkgconfig:/usr/lib/pkgconfig:/usr/local/lib/pkgconfig"
-  ZSH: "/usr/local/share/oh-my-zsh"
-  DISPLAY: ":0"
+# tasks: template with backup notifies the handler
+- name: Configure nginx
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/nginx.conf
+    backup: true
+  notify: restart nginx
+
+# handlers/main.yml
+- name: restart nginx
+  ansible.builtin.systemd: { name: nginx, state: restarted }
+  listen: "restart nginx"
 ```
 
-**Anti-pattern:** Copy-pasting the same `environment:` block across playbooks. Extract to a shared vars file or `group_vars/all.yml`.
+**Best practices:** handlers run at end of play; notifications are buffered; use `listen` groups instead of chaining handlers; `flush_handlers` forces immediate execution.
+**Anti-patterns:** dead handlers (declared but never notified) — remove them; chained handlers — use `listen` groups; inline service restarts — use handlers.
 
 ---
 
-### 11. Conditional Feature Flags Pattern
-**Purpose:** Gate optional features behind variables.
+## Pattern 6: Distro-Switching (ansible-core 2.20+)
+**Purpose:** Handle multiple Linux distributions in one role.
 
-| Pattern | Syntax | Example |
-|---|---|---|
-| Explicit bool | `var\|default(false)\|bool == True` | llmops, libvirt |
-| Bare boolean | `var\|bool` | applications, nas |
-| Defined check | `var is defined` | common, desktop |
-| Boolean variable | `var\|bool` in group_vars | workstation |
-
-**Anti-pattern:** Mixing dialects in the same role. Pick one per role, ideally explicit bool with `default(false)`.
-
----
-
-### 12. Post-task Lifecycle Pattern
-**Purpose:** Run cleanup, reboot, or firewall rules after all roles complete.
+**Alignment:** ist-gray-iac-ansible T11
+**BLOCKER:** injected fact variables are deprecated. In ansible-core 2.20 `INJECT_FACTS_AS_VARS` is deprecated; in 2.24 it defaults to `False` and injected access stops working. Always use the `ansible_facts` dictionary:
 
 ```yaml
-post_tasks:
-  - name: Cleanup
-    script: "/usr/local/bin/cleanup.sh"
-    when: cleanup is defined
-
-  - name: Reboot host
-    reboot:
-    async: 1
-    poll: 0
-    ignore_errors: True
-    when: reboot is defined
+# DEPRECATED (breaks in ansible-core 2.24): ansible_distribution, ansible_os_family, ansible_pkg_mgr
+# CURRENT: ansible_facts['distribution'], ansible_facts['os_family'], ansible_facts['pkg_mgr']
 ```
 
-**Anti-pattern:** Using `post_tasks` for firewall rules (llmops.yml) instead of putting them in the role. Firewall configuration belongs in a role, not a playbook post-task.
+**Dialect A — include_vars (variable differences):**
+```yaml
+- name: Load distribution-specific variables
+  include_vars: "vars/{{ ansible_facts['distribution'] }}.yml"
+```
+**Dialect B — when guards (task differences, ≤2 branches):**
+```yaml
+- name: Install Fedora-specific packages
+  ansible.builtin.dnf: { name: fedora-specific-package, state: present }
+  when: ansible_facts['distribution'] == 'Fedora'
+```
+**Dialect C — combined.**
+
+**Best practices:** more than 2 `when: ansible_facts['distribution'] ==` blocks in one file → switch to `include_vars`; test with ansible-core 2.20+.
+**Anti-pattern:** injected fact variables.
 
 ---
 
-### 13. Debug-as-Progress-Indicator Pattern
-**Purpose:** Print a message at role entry for log readability.
+## Pattern 7: Pre-flight Check
+**Purpose:** Detect hardware or environment capabilities before roles execute.
+
+**Alignment:** ist-gray-iac-ansible PB3, T9
 
 ```yaml
-- name: Starting docker tasks
-  debug:
-    msg: "Starting docker tasks"
+pre_tasks:
+  - name: Hardware and pre-flight capability inspection
+    tags: ['always']
+    block:
+      - name: Check for NVIDIA PCI hardware
+        ansible.builtin.command:
+          argv: [sh, -c, "lspci | grep -i nvidia"]
+        register: nvidia_hardware_check
+        changed_when: false
+        failed_when: false
+        check_mode: false
+      - name: Assert NVIDIA hardware present
+        ansible.builtin.assert:
+          that: nvidia_hardware_check.rc == 0
+          fail_msg: "NVIDIA hardware not detected on {{ inventory_hostname }}"
+          quiet: true
+    when: role_require_nvidia | default(false) | bool
 ```
 
-**Anti-pattern:** Inconsistent adoption — some roles have it (docker, audio, network, libvirt), others don't (user, distro, common, python, shell, desktop, theme). Standardize: every role should either have it or not.
+**Key attributes:** `check_mode: false` (runs even in check mode); `tags: ['always']`; `changed_when: false`; `failed_when: false` (use `assert` for validation).
+**Anti-pattern:** running pre-flight checks in only some playbooks that need them.
 
 ---
 
-### 14. Handler Notification Pattern
-**Purpose:** Trigger service restarts on config changes.
+## Verification Checklist (audit aid)
 
-```yaml
-# In task:
-template:
-  src: sshd_config.j2
-  dest: /etc/ssh/sshd_config
-  backup: True
-  notify: restart sshd
-
-# In handlers/main.yml:
-- name: restart sshd
-  systemd:
-    name: sshd
-    state: restarted
-```
-
-**Anti-pattern:** Dead handlers — handlers defined but never notified. Example: `reload firewalld` in llmops has no task that notifies it.
-
----
-
-### 15. Data-Driven Firewall Pattern
-**Purpose:** Manage firewall ports from a variable list.
-
-```yaml
-# GOOD: variable-driven
-firewalld:
-  port: "{{ item }}"
-  state: enabled
-  permanent: yes
-with_items: "{{ allowed_ports }}"
-```
-
-**Anti-pattern:** Hardcoding port lists in the playbook instead of `group_vars` or role defaults. Example: llmops.yml has 12 hardcoded port entries.
-
----
-
-## Per-Role Violation Matrix
-
-Use this to audit which patterns each role follows or violates.
-
-| Role | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | defs/vars |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| user | ✅ | ✅ | — | — | — | ✅ | ✅ | ⚠️ | ✅ | — | ✅ | — | ❌ | ❌ | — | ❌ |
-| distro | ✅ | — | ✅ | — | — | ✅ | ✅ | — | — | — | — | — | ❌ | ❌ | — | ⚠️ |
-| common | ✅ | ✅ | — | — | — | ✅ | ✅ | ✅ | — | — | ✅ | — | ❌ | ✅ | — | ✅ |
-| network | ✅ | — | — | — | — | ✅ | ✅ | — | — | — | — | — | ✅ | ✅ | — | ⚠️ |
-| audio | ✅ | — | ⚠️ | — | — | ✅ | ✅ | — | ✅ | — | — | — | ✅ | ✅ | — | ✅ |
-| docker | ✅ | — | ⚠️ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | ✅ | ✅ | — | ✅ |
-| libvirt | ✅ | — | ⚠️ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | ✅ | ❌ | — | ⚠️ |
-| python | — | — | ⚠️ | — | — | ✅ | ✅ | — | ✅ | — | — | — | ❌ | ❌ | — | — |
-| shell | ✅ | — | — | — | — | ✅ | ✅ | — | — | — | — | — | ❌ | ❌ | — | — |
-| desktop | ✅ | — | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | ❌ | ✅ | — | ✅ |
-| theme | ✅ | ✅ | ✅ | — | — | ✅ | ✅ | ✅ | ✅ | — | — | — | ❌ | ❌ | — | ✅ |
-| applications | ✅ | — | ✅ | — | — | ✅ | ✅ | — | ✅ | — | ✅ | — | ✅ | ❌ | — | ✅ |
-| nas | ✅ | — | — | — | — | — | ✅ | — | — | — | ⚠️ | — | ❌ | ❌ | — | ⚠️ |
-| llmops | ✅ | — | ⚠️ | ⚠️ | — | ✅ | ✅ | ✅ | ✅ | — | ✅ | — | ❌ | ❌ | ⚠️ | ❌ |
-
-**Column key:** 1=Dispatcher, 2=DataDirs, 3=DistroSwitch, 4=Git+Tmpl, 5=PreFlight, 6=Composition, 7=Tags, 8=Backup, 9=Block, 10=EnvInj, 11=Flags, 12=PostTask, 13=Debug, 14=Handler, 15=Firewall
-
----
-
-## Most Common Violations (ranked by frequency)
-
-| # | Violation | Roles | Fix |
-|---|---|---|---|
-| 1 | No debug entry message | 10/15 | Add `debug: msg: "Starting X tasks"` to every role or remove from all |
-| 2 | No handlers file | 8/15 | Create handlers or remove unused handler definitions |
-| 3 | defaults/vars inversion | user, llmops | Move overridable config to `defaults/main.yml` |
-| 4 | Distro-switching with hardcoded lists | docker, libvirt, python | Move package lists to `vars/{{ distro }}.yml` |
-| 5 | Feature flag dialect mixing | nas, llmops | Standardize on `var\|default(false)\|bool == True` |
-| 6 | Dead handler | llmops | Remove `reload firewalld` or add `notify` to firewall tasks |
-| 7 | Incomplete deployment | llmops | Add template + docker_compose lifecycle to agnai, llmstack, anythingllm |
-| 8 | Hardcoded firewall ports | llmops | Move to `group_vars` or role defaults |
-
----
-
-## Verification Checklist
-
-When auditing a role, check:
-
-- [ ] Every `import_tasks` has a `tags` list
-- [ ] Every `template`/`copy` has `backup: True`
-- [ ] `defaults/main.yml` contains overridable config; `vars/main.yml` contains internal-only data
-- [ ] Distro-switching uses consistent dialect across all tasks in the role
-- [ ] Feature flags use consistent syntax (`default(false)|bool == True` or `is defined`, not both)
-- [ ] No handlers are defined without a corresponding `notify`
-- [ ] No `post_tasks` in playbooks do work that belongs in a role
-- [ ] Container deployments include a full lifecycle (clone → template → start)
-- [ ] Debug entry message exists (or is consistently absent across all roles)
-- [ ] Firewall ports are variable-driven, not hardcoded
-- [ ] `environment:` blocks are shared, not copy-pasted
-- [ ] `group: devops` or other group references are declared in `defaults/` or validated
+- [ ] Roles composed logically; one responsibility per role (Pattern 1)
+- [ ] All tasks carry appropriate tags (Pattern 2)
+- [ ] Complex tasks use block/rescue/always (Pattern 3)
+- [ ] Feature flags use one dialect per role (Pattern 4)
+- [ ] Service restarts use handlers with `listen` groups (Pattern 5)
+- [ ] Distro-switching uses `ansible_facts` (Pattern 6)
+- [ ] Pre-flight checks validate the environment (Pattern 7)
+- [ ] FQCN modules; quoted file modes; no `state: latest`; no bare `include:`; no `sudo:`; ansible-lint clean; Molecule where configured
 
 ## Common Pitfalls
 
-1. **Empty `defaults/main.yml`.** If all config is in `vars/`, users cannot override anything without forking the role. Move user-facing config to `defaults/`.
-
-2. **Three dialects of feature flags.** Pick one project-wide: `var|default(false)|bool == True` is the most explicit.
-
-3. **Incomplete LLMOps deployments.** Cloning a repo without templating docker-compose or starting containers leaves the service non-functional.
-
-4. **Dead handlers.** A handler defined in `handlers/main.yml` that no task notifies is dead code. Remove it.
-
-5. **Hardcoded values in playbooks.** Port lists, paths, and group names in playbook `post_tasks` or `pre_tasks` should be in `group_vars/` or role defaults.
-
-6. **Copy-pasted environment blocks.** The same `environment:` block in `base.yml`, `workstation.yml`, and `full.yml` should be extracted to a shared vars file.
-
-7. **Inconsistent backup syntax.** `backup: True` and `backup: yes` both work, but mixing them makes the codebase look sloppy. Pick one.
-
-8. **Missing progress indicators.** Some roles print "Starting X tasks", others don't. Pick one convention and apply it everywhere.
+1. Empty `defaults/main.yml` — move user-facing config there so users can override without forking
+2. Mixed feature-flag dialects — pick one per role; standard: `var | default(false) | bool`
+3. Dead handlers — remove them or add the missing `notify`
+4. Injected fact variables — audit and fix before ansible-core 2.24
+5. Copy-pasted `environment:` blocks — extract to `group_vars` or role defaults
+6. Business logic in playbook `pre_tasks`/`post_tasks` — move to roles
+7. Non-idempotent roles — fix; they defeat check mode and cause spurious handler notifications
+8. Per-host variable sprawl — prefer group variables; avoid `hash_behavior: merge`

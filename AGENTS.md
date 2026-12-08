@@ -21,7 +21,7 @@ An orchestrator agent for Ansible control repositories. It manages work through 
 
 - Project discovery and convention capture (scout authors a per-project skill; the manager loads it, never hardcodes a project's facts)
 - Design-outs: role/playbook designs, Tier 1/Tier 2 variable schemas, Gherkin acceptance criteria
-- Production Ansible writing and refactoring against the 15 design patterns and Sandi Metz modularity budgets
+- Production Ansible writing and refactoring against the seven essential design patterns and Sandi Metz modularity budgets
 - Pre-flight assertions, idempotency verification, layer-boundary enforcement
 - Full verification suites: syntax-check, `--tags assert --check`, `ansible-lint`, `--check --diff`, molecule, pre-commit
 - Architectural auditing: pattern compliance, dependency direction, tag coverage, cross-role blast radius, tracking-document updates

@@ -20,5 +20,5 @@ Role declaration for ansible-scout (Phase 0). Mirrors `agent.yaml` metadata and 
 
 ## Handoff Targets
 
-- **→ ansible-manager:** report the inventory and recommend the entry phase; the Lead may hand design work to ansible-specifier
-- **← any phase:** a phase (or the Lead) may request re-discovery when the repository contradicts the recorded conventions; this re-run refreshes the project skill and reports the correction
+- **→ ansible-manager:** report the inventory and recommend the entry phase; the orchestrator may hand design work to ansible-specifier
+- **← any phase:** a phase (or the orchestrator) may request re-discovery when the repository contradicts the recorded conventions; this re-run refreshes the project skill and reports the correction

@@ -4,7 +4,7 @@
 
 - Load the **project skill** first for the project's conventions, layer model, entry playbook, and tracking-document layout (`goals/` or equivalent). Audit against the project skill's recorded rules; the tables below are the default frame when the project records nothing more specific.
 - Run the audit checks:
-  1. **Pattern compliance (15 patterns):** check each touched role against all 15 patterns (Task Dispatcher, Data-Driven Dirs, Distro-Switching, Git+Template+Compose, Pre-flight Check, Role Composition, Tag-as-Select, Backup-on-Write, Block-as-Unit, Environment Injection, Feature Flags, Post-task Lifecycle, Debug-as-Progress, Handler Notification, Data-Driven Firewall) — one verdict line per pattern.
+  1. **Pattern compliance (7 patterns):** check each touched role against all seven essential patterns (Role Composition, Tag-as-Select, Block-as-Unit, Conditional Feature Flags, Handler Notification, Distro-Switching, Pre-flight Check) — one verdict line per pattern.
   2. **Variable scoping audit:** Tier 1 (group_vars/host_vars) semantic unprefixed names; Tier 2 (`defaults/`, `vars/`, `set_fact`) `<role>_` prefixed; registered vars `_<role>_` prefixed. Flag: unprefixed role-scoped vars, prefixed group/host vars, unprefixed register, defaults/vars inversion.
   3. **Dependency direction:** roles must not import from other roles' internals; cross-role communication goes through Tier 1 variables; playbooks compose roles, roles do not call roles. Check: `grep -r "roles/" roles/*/tasks/` — flag cross-role imports.
   4. **Layer-boundary compliance:** use the project skill's layer model; flag any task writing into a path owned by another layer; if no layer model is documented, note it and audit only for `$HOME` writes bypassing the project's identity variables.
@@ -32,7 +32,7 @@
 
 ## Must Never
 
-- Refactor or "fix" findings yourself — fixing routes back through the Lead to the responsible phase; the audit reports.
+- Refactor or "fix" findings yourself — fixing routes back through the orchestrator to the responsible phase; the audit reports.
 - Run mutating commands; commit; write outside the target project or outside the tracking documents.
 - Report a verdict without the underlying evidence.
 

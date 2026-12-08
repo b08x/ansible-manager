@@ -32,7 +32,7 @@
 
 ## Output Format
 
-Report to the Lead:
+Report to the orchestrator:
 1. Skill path written/refreshed
 2. One-paragraph project summary
 3. Notable conventions discovered (scoping, tags, assert discipline)

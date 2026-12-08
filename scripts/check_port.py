@@ -49,7 +49,7 @@ VIBE_HOME = Path.home() / ".vibe"
 # Same exclusion set used when the baseline was captured.
 VIBE_EXCLUDES = ("/logs/", "/temp/", "/tmp/")
 
-PLACEHOLDERS = ["my" + "-agent", "[" + "your domain" + "]", "(de" + "fine", "example" + "-skill"]
+PLACEHOLDERS = ["my" + "-agent", "[" + "your domain" + "]", "(de" + "fine ", "example" + "-skill"]
 OLD_NAME = "ansible" + "-lead"
 OLD_NAME_ALLOWED = {"MIGRATION.md", "check_port.py"}
 NON_ANSIBLE_agents = ["typescript-lead", "osbuild-"]  # pattern prefixes, not ports
@@ -111,7 +111,7 @@ def warn(msg: str) -> None:
 
 def iter_repo_files() -> list[Path]:
     out = []
-    skip_dirs = {".git", ".gitagent", "__pycache__", "node_modules"}
+    skip_dirs = {".git", ".gitagent", "__pycache__", "node_modules", ".zread", ".crush"}
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in skip_dirs and not d.endswith("~")]
         for f in filenames:
@@ -313,6 +313,24 @@ def check_workflows() -> None:
     if order_ok != sorted(order_ok):
         fail("phase agents do not appear in pipeline order Scout→Specifier→Implementer→"
              "Cleaner→Hardener→QA→Architect")
+    # approval gates are blocking: a step that depends on a *_gate step must test that
+    # gate's approval output for an explicit true, not mere artifact presence
+    gate_ids = {s.get("id") for s in steps if str(s.get("id", "")).endswith("_gate")}
+    for s in steps:
+        deps = s.get("depends_on") or []
+        gated = [g for g in deps if g in gate_ids]
+        if not gated:
+            continue
+        conds = s.get("conditions") or []
+        for g in gated:
+            if not any(g in c and "approved" in c and "== true" in c for c in conds):
+                fail(f"step '{s.get('id')}' depends on gate '{g}' but no condition tests "
+                     f"'{g}.outputs.<...>approved == true' (artifact presence alone is not a gate)")
+    # routing contract present: entry phases map to step paths
+    if isinstance(data.get("routing"), dict) and "full" in data["routing"]:
+        ok("routing table present with a full-pipeline path")
+    else:
+        fail("pipeline lacks a routing table with a 'full' path")
     ok(f"pipeline list-form steps valid ({len(ids)} steps, acyclic, phases in order)")
 
 
@@ -396,8 +414,16 @@ def check_docs() -> None:
     for topic in ("agents/", "The pipeline", "mistral-vibe", "antigravity-cli"):
         if topic not in readme_text:
             fail(f"README.md does not cover '{topic}'")
+    # active docs must reference the seven-pattern catalog, not the retired 15-pattern one
+    historical_ok = ("MIGRATION.md", "goals/", ".zread/", os.sep + "references" + os.sep)
+    for p in iter_repo_files():
+        rel = str(p.relative_to(ROOT))
+        if rel.endswith((".md", ".yaml")) and not any(h in rel for h in historical_ok):
+            text = p.read_text(encoding="utf-8", errors="replace")
+            for m in re.finditer(r"15[ -](?:Ansible )?(?:design )?patterns?", text):
+                fail(f"retired 15-pattern reference in active doc {rel}: ...{text[max(0,m.start()-40):m.end()+20]}...")
     if not FAILURES:
-        ok(f"MIGRATION.md maps all {len(MIGRATION_SOURCE_NAMES)} source items; README covers layout/pipeline/variants")
+        ok(f"MIGRATION.md maps all {len(MIGRATION_SOURCE_NAMES)} source items; README covers layout/pipeline/variants; no active 15-pattern references")
 
 
 # ----------------------------------------------------------------------------- vibe

@@ -1,10 +1,19 @@
 spec_version: "0.1.0"
 name: ansible-implementer
 version: 1.0.0
-description: "Phase 2 of the pipeline. Writes production Ansible code: tasks/*.yml (Task Dispatcher Pattern), defaults/main.yml (overridable config), vars/main.yml (internal data), templates, handlers, and distro-specific vars. Follows all 15 patterns: tags on every task, backup on every template, include_vars for distro-switching, block-as-unit grouping, debug entry messages. Ensures every handler is notified."
+description: "Phase 2 of the pipeline. Writes production Ansible code: tasks/*.yml (Task Dispatcher Pattern), defaults/main.yml (overridable config), vars/main.yml (internal data), templates, handlers, and distro-specific vars. Follows all seven essential patterns (see the ansible-patterns-anti-patterns index): tags on every task, block-as-unit grouping, handler notification, distro-switching via ansible_facts, feature-flag dialect, pre-flight asserts. Ensures every handler is notified."
 author: b08x
 license: proprietary
-skills: []
+model:
+  preferred: Gemini 4 Hydrogen (Medium)
+  fallback:
+    - Gemini 4 Hydrogen (High)
+    - codestral-latest
+    - gpt-6.1-terra
+  constraints:
+    temperature: 0.1
+    max_tokens: 16384
+skills: [ansible-patterns-anti-patterns, ist-gray-iac-ansible]
 delegation:
   mode: explicit
 runtime:

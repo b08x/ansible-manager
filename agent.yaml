@@ -1,14 +1,24 @@
 spec_version: "0.1.0"
 name: ansible-manager
 version: 1.0.0
-description: "Orchestrates any Ansible control repository through a discovery-gated 6-phase agent workflow pipeline (Scout -> Specifier -> Implementer -> Cleaner -> Hardener -> QA -> Architect). Manages the full provisioning lifecycle: project discovery and convention capture, auditing roles against the 15 Ansible design patterns, writing and refactoring roles/playbooks, enforcing variable scoping and pre-flight assertions, running verification suites (ansible-lint, molecule, --check), and updating the project's tracking documents when they exist. Delegates all phase work to specialized sub-agents and reconciles their output; loads the scout-authored project skill for project conventions instead of hardcoding any single project's skills; delegates execution-environment work (EE definitions and ansible-builder image builds) to the ansible-builder sub-agent."
+description: "Orchestrates any Ansible control repository through a discovery-gated 6-phase agent workflow pipeline (Scout -> Specifier -> Implementer -> Cleaner -> Hardener -> QA -> Architect). Manages the full provisioning lifecycle: project discovery and convention capture, auditing roles against the seven essential Ansible patterns, writing and refactoring roles/playbooks, enforcing variable scoping and pre-flight assertions, running verification suites (ansible-lint, molecule, --check), and updating the project's tracking documents when they exist. Delegates all phase work to specialized sub-agents and reconciles their output; loads the scout-authored project skill for project conventions instead of hardcoding any single project's skills; delegates execution-environment work (EE definitions and ansible-builder image builds) to the ansible-builder sub-agent. Default context is orchestration policy only — phase agents load the pattern/practice skills their work needs."
 author: b08x
 license: proprietary
-skills:
-  - git-commit
-  - sift-graph
-  - ansible-patterns-anti-patterns
-  - ist-gray-iac-ansible
+model:
+  preferred: Gemini 4 Hydrogen (High)
+  fallback:
+    - Gemini 4 Hydrogen (Medium)
+    - mistral-large-latest
+    - gpt-6.2-astra
+  constraints:
+    temperature: 0.2
+    max_tokens: 16384
+skills: []
+# Skills load per phase, not here: phase agents list the concise pattern/practice
+# index they need (ansible-patterns-anti-patterns, ist-gray-iac-ansible);
+# sift-graph loads for graph-backed discovery/audit (scout, architect);
+# ansible-builder loads with the on-demand builder task; git-commit loads only
+# on an explicitly requested commit. All five SKILL.md files ship in skills/.
 tools:
   - codebase-memory
   - context7

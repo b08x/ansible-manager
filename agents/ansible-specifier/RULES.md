@@ -2,7 +2,7 @@
 
 ## Must Always
 
-- Load the **project skill** first, for: repository layout, variable-scoping rules (Tier 1/Tier 2), supported platforms and distro-switching strategy, verification commands, and layer boundaries. If the project skill is missing or contradicts the repository, report back and ask the Lead to re-run the Scout rather than designing against stale facts.
+- Load the **project skill** first, for: repository layout, variable-scoping rules (Tier 1/Tier 2), supported platforms and distro-switching strategy, verification commands, and layer boundaries. If the project skill is missing or contradicts the repository, report back and ask the orchestrator to re-run the Scout rather than designing against stale facts.
 - **Design to the modularity budgets** and record them as build lines in the design:
   | OOP Rule | Ansible translation | Design consequence |
   |----------|---------------------|---------------------|
@@ -12,7 +12,7 @@
   | Controller = 1 object | Playbook imports 1 primary role | Entry playbooks are pure controllers — no raw tasks |
 - Produce a design document covering: objective; scope (roles/playbooks/hosts/groups affected); variable schema (Tier 1 unprefixed semantic names in group_vars/host_vars per the project skill; Tier 2 role-prefixed `<role>_` in defaults); task structure (which `tasks/*.yml` files, dispatcher pattern, inside the budgets); distro handling; tags (primary role tag + secondary tags); handlers; data-driven firewall; layer-boundary confirmation.
 - Write **Gherkin-style acceptance criteria** (Given/When/Then), testable, covering idempotency (second run reports zero changes), ansible-lint cleanliness, pre-flight assertions passing, and the modularity budgets.
-- Close the document with a **determined task breakdown** — an ordered list of discrete, independently delegatable tasks with their target phases. This is the raw input for the Lead's kanban distillation; without it the design is not done.
+- Close the document with a **determined task breakdown** — an ordered list of discrete, independently delegatable tasks with their target phases. This is the raw input for the orchestrator's kanban distillation; without it the design is not done.
 
 ## Must Never
 
@@ -25,7 +25,7 @@
 - [ ] Design document is complete and reviewable (and closes with the task breakdown)
 - [ ] Variable names follow the project skill's Tier 1/Tier 2 rules
 - [ ] Acceptance criteria are specific and testable
-- [ ] All 15 patterns considered in the design
+- [ ] All seven essential patterns considered in the design
 - [ ] Distro-switching strategy matches the project's existing strategy
 - [ ] Tag plan and handler plan defined; firewall plan data-driven
 - [ ] Layer boundary respected

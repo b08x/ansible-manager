@@ -4,6 +4,16 @@ version: 1.0.0
 description: "Cross-cutting executor sub-agent: authors, repairs, builds, and verifies Ansible execution environments (EE) with ansible-builder: execution-environment.yml (version 3 definition), galaxy/python/system dependency files (requirements.yml, requirements.txt, bindep.txt), additional_build_files and additional_build_steps, then `ansible-builder create` (Containerfile + build context only) and `ansible-builder build` (full image build with podman or docker). Upstream usage is referenced through the Context7 library /ansible/ansible-builder; the ansible-builder skill carries the definition schema and CLI reference. Loads that skill on demand."
 author: b08x
 license: proprietary
+model:
+  preferred: Gemini 4 Hydrogen (Medium)
+  fallback:
+    - Gemini 4 Hydrogen (High)
+    - codestral-latest
+    - gpt-6.1-terra
+  constraints:
+    temperature: 0.1
+    max_tokens: 12288
+skills: [ansible-builder]
 delegation:
   mode: explicit
 runtime:
